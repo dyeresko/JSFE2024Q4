@@ -1,0 +1,54 @@
+
+$hover-color-button: #ffecec;
+$hover-color-text: #ff4646;
+
+body {
+margin-top: 0;
+}
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-left: 82px;
+padding-right: 82px;
+}
+.action-small {
+font-family: 'Montserrat', sans-serif;
+letter-spacing: 0.04em;
+font-size: 12px;
+font-weight: 600;
+line-height: 130%;
+text-transform: uppercase;
+}
+.logo {
+padding: 8px 20px;
+display: flex;
+align-items: center;
+width: 101px;
+}
+.icon {
+width: 24px;
+height: 24px;
+}
+.logo-text {
+padding-left: 8px;
+}
+menu {
+display: flex;
+margin: 12px;
+}
+
+header menu li {
+display: inline-block;
+padding: 12px 20px;
+}
+header menu li:hover{
+background-color: $hover-color-button;
+color: $hover-color-text;
+border-radius: 10px;
+}
+
+a, a:hover, a:visited, a:active, a:focus {
+    text-decoration: none;
+    color: inherit;
+}
