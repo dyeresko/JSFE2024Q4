@@ -1,0 +1,119 @@
+.hamburger {
+  display: none;
+}
+
+body {
+  margin-top: 0;
+}
+
+header {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 82px;
+  padding-right: 82px;
+}
+
+.logo {
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  width: 101px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.logo-text {
+  padding-left: 8px;
+}
+
+nav {
+  display: flex;
+}
+
+header nav div {
+  display: inline-block;
+  padding: 12px 20px;
+}
+
+header nav div:hover {
+  background-color: #ffecec;
+  color: #ff4646;
+  border-radius: 10px;
+}
+
+a, a:hover, a:visited, a:active, a:focus {
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero-section {
+  background: url("../src/images/snowball.png");
+}
+
+@media screen and (max-width: 768px) {
+  .hamburger {
+    display: flex;
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+  }
+  .hamburger-button {
+    appearance: none;
+    padding: 0;
+    margin: 0;
+    outline: 0;
+    pointer-events: none;
+    width: 20px;
+    height: 1px;
+    background: white;
+    border-radius: 1px;
+  }
+  .hamburger-button::before,
+  .hamburger-button::after {
+    content: "";
+    transform-origin: left center;
+    position: absolute;
+    width: 20px;
+    height: 1px;
+    background: black;
+    border-radius: 1px;
+  }
+  .hamburger-button::after {
+    transform: translateY(-3px);
+  }
+  .hamburger-button::before {
+    transform: translateY(3px);
+  }
+  .hamburger-button:checked::before {
+    rotate: -45deg;
+    top: 24px;
+    right: 17px;
+  }
+  .hamburger-button:checked::after {
+    rotate: 45deg;
+    top: 14px;
+    right: 17px;
+  }
+  header nav {
+    display: none;
+  }
+  header {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+}
+
+/*# sourceMappingURL=style.css.map */
