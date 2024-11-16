@@ -247,6 +247,7 @@ main {
     background: url("/christmas-shop/dist/images/snowflakes.png");
     background-size: cover;
     background-position: center;
+    overflow-x: hidden;
     color: white;
     gap: 20px;
     padding: 60px 82px;
@@ -254,7 +255,6 @@ main {
 
 .slider {
     display: flex;
-    overflow-x: hidden;
     justify-content: center;
     flex-flow: column wrap;
 }
@@ -403,11 +403,11 @@ main {
 
 .gift-text {
     flex: 1;
-    background-color: #fff;
+    background-color: white;
     border-radius: 20px;
-    padding: 19px 20px;
+    padding: 20px 20px;
     text-align: left;
-    gap: 12px;
+    gap: 8px;
 }
 
 .gift-text:hover {
