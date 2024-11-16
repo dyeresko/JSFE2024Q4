@@ -1,9 +1,46 @@
+.hero-section {
+  padding: 60px 8px 60px 8px;
+}
+
+.hero-section .button {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  text-transform: uppercase;
+  padding: 20px 32px;
+  background-color: #181C29;
+  border-radius: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 5.76px;
+  text-transform: uppercase;
+}
+
+.hero-section p {
+  margin: 0;
+  font-family: "Allura", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+}
+
 .hamburger {
   display: none;
 }
 
 body {
-  margin-top: 0;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 header {
@@ -33,6 +70,12 @@ header {
 }
 
 .logo-text {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  text-transform: uppercase;
   padding-left: 8px;
 }
 
@@ -57,7 +100,32 @@ a, a:hover, a:visited, a:active, a:focus {
 }
 
 .hero-section {
-  background: url("../src/images/snowball.png");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: column wrap;
+  background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/snowball.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-section-content {
+  color: white;
+  display: flex;
+  align-items: center;
+  padding-top: 60px;
+  padding-bottom: 60px;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+  flex-flow: column wrap;
+  gap: 12px;
+  max-width: 429px;
+}
+
+main {
+  background-color: #ff4646;
+  border-radius: 20px;
 }
 
 @media screen and (max-width: 768px) {

@@ -1,6 +1,8 @@
 
 $hover-color-button: #ffecec;
 $hover-color-text: #ff4646;
+$primary-color: #ff4646;
+$dark-color: #181C29;
 
 @mixin action-small {
     font-family: 'Montserrat', sans-serif;
@@ -8,6 +10,15 @@ $hover-color-text: #ff4646;
     font-size: 12px;
     font-weight: 600;
     line-height: 130%;
+    text-transform: uppercase;
+}
+
+@mixin header-1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 150%;
+    letter-spacing: 5.76px;
     text-transform: uppercase;
 }
 
@@ -20,12 +31,42 @@ $hover-color-text: #ff4646;
     text-transform: uppercase;
 }
 
+@mixin caption {
+    font-family: 'Allura', sans-serif;
+    letter-spacing: 0.05em;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 100%;
+}
+
+.hero-section {
+    padding: 60px 8px 60px 8px;
+}
+.hero-section .button {
+    margin: 0;
+    @include action-small;
+    padding: 20px 32px;
+    background-color: $dark-color;
+    border-radius: 20px;
+}
+
+h1 {
+    margin: 0;
+    @include header-1;
+}
+
+.hero-section p {
+    margin: 0;
+    @include caption;
+}
+
 .hamburger {
     display: none;
   }
 
 body {
-    margin-top: 0;
+    max-width: 1440px;
+    margin: 0 auto;
 }
 header {
     @include action-small;
@@ -49,6 +90,7 @@ header {
     height: 24px;
 }
 .logo-text {
+    @include action-small;
     padding-left: 8px;
 }
 nav {
@@ -99,7 +141,30 @@ a, a:hover, a:visited, a:active, a:focus {
 
 
 .hero-section {
-    background: url("../src/images/snowball.png");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-flow: column wrap;
+    background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/snowball.png");
+    background-size: cover;
+    background-position: center;
+}
+.hero-section-content {
+    color: white;
+    display: flex;
+    align-items: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    flex-flow: column wrap;
+    gap: 12px;
+    max-width: 429px;
+}
+main {
+    background-color: $primary-color;
+    border-radius: 20px;
 }
 
 @media screen  and (max-width: 768px) {
