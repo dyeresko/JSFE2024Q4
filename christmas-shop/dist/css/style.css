@@ -1,3 +1,7 @@
+*, ::before, ::after {
+  box-sizing: border-box;
+}
+
 .hero-section {
   padding: 60px 8px 60px 8px;
 }
@@ -5,7 +9,7 @@
 .hero-section .button {
   margin: 0;
   font-family: "Montserrat", sans-serif;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.6px;
   font-size: 12px;
   font-weight: 600;
   line-height: 130%;
@@ -13,6 +17,11 @@
   padding: 20px 32px;
   background-color: #181C29;
   border-radius: 20px;
+}
+
+.hero-section .button:hover {
+  background-color: white;
+  color: #181C29;
 }
 
 h1 {
@@ -45,7 +54,7 @@ body {
 
 header {
   font-family: "Montserrat", sans-serif;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.6px;
   font-size: 12px;
   font-weight: 600;
   line-height: 130%;
@@ -61,7 +70,6 @@ header {
   padding: 8px 20px;
   display: flex;
   align-items: center;
-  width: 101px;
 }
 
 .icon {
@@ -71,7 +79,7 @@ header {
 
 .logo-text {
   font-family: "Montserrat", sans-serif;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.6px;
   font-size: 12px;
   font-weight: 600;
   line-height: 130%;
@@ -121,6 +129,64 @@ a, a:hover, a:visited, a:active, a:focus {
   flex-flow: column wrap;
   gap: 12px;
   max-width: 429px;
+}
+
+.about-caption {
+  color: #ff4646;
+  font-family: "Allura", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+}
+
+.about-text-content .header {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 152%;
+  letter-spacing: 3.9px;
+  text-transform: uppercase;
+}
+
+.about-text-content .about-paragraph {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 148%;
+}
+
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-flow: column wrap;
+  background: url("/christmas-shop/dist/images/snowflakes.png");
+  background-size: cover;
+  background-position: center;
+  padding: 60px 82px;
+}
+
+.about-section-content {
+  display: flex;
+  background-color: white;
+  border-radius: 20px;
+  text-align: left;
+  max-width: 1276px;
+}
+
+.about-text-content {
+  flex-basis: 50%;
+  padding: 160px 152px 160px 60px;
+  gap: 20px;
+}
+
+.santa-image {
+  flex-basis: 50%;
+  background: url("/christmas-shop/dist/images/santa.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
 }
 
 main {
