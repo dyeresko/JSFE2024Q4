@@ -6,10 +6,6 @@ html, body {
   box-sizing: border-box;
 }
 
-.hero-section {
-  padding: 60px 8px 60px 8px;
-}
-
 .hero-section .button {
   margin: 0;
   font-family: "Montserrat", sans-serif;
@@ -114,6 +110,7 @@ a, a:hover, a:visited, a:active, a:focus {
 .hero-section {
   display: flex;
   align-items: center;
+  padding: 60px 8px 60px 8px;
   justify-content: center;
   flex-flow: column wrap;
   background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/snowball.png");
@@ -292,62 +289,6 @@ a, a:hover, a:visited, a:active, a:focus {
 main {
   background-color: #ff4646;
   border-radius: 20px;
-}
-
-@media screen and (max-width: 768px) {
-  .hamburger {
-    display: flex;
-    z-index: 1;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-  }
-  .hamburger-button {
-    appearance: none;
-    padding: 0;
-    margin: 0;
-    outline: 0;
-    pointer-events: none;
-    width: 20px;
-    height: 1px;
-    background: white;
-    border-radius: 1px;
-  }
-  .hamburger-button::before,
-  .hamburger-button::after {
-    content: "";
-    transform-origin: left center;
-    position: absolute;
-    width: 20px;
-    height: 1px;
-    background: black;
-    border-radius: 1px;
-  }
-  .hamburger-button::after {
-    transform: translateY(-3px);
-  }
-  .hamburger-button::before {
-    transform: translateY(3px);
-  }
-  .hamburger-button:checked::before {
-    rotate: -45deg;
-    top: 24px;
-    right: 17px;
-  }
-  .hamburger-button:checked::after {
-    rotate: 45deg;
-    top: 14px;
-    right: 17px;
-  }
-  header nav {
-    display: none;
-  }
-  header {
-    padding-left: 0px;
-    padding-right: 0px;
-  }
 }
 
 /*# sourceMappingURL=style.css.map */
