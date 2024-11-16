@@ -1,3 +1,7 @@
+html, body {
+  overflow-x: hidden;
+}
+
 *, ::before, ::after {
   box-sizing: border-box;
 }
@@ -187,6 +191,102 @@ a, a:hover, a:visited, a:active, a:focus {
   background-size: cover;
   background-position: center;
   border-radius: 20px;
+}
+
+.slider-section {
+  background: url("/christmas-shop/dist/images/snowflakes.png");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  gap: 20px;
+  padding: 60px 8px;
+}
+
+.slider {
+  display: flex;
+  justify-content: center;
+  flex-flow: column wrap;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slider-caption {
+  font-family: "Allura", sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  margin: 0;
+}
+
+.slider-header h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 152%;
+  letter-spacing: 3.9px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  padding-left: 82px;
+  padding-bottom: 20px;
+  gap: 20px;
+}
+
+.slider-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 0 82px;
+}
+
+.slider-button {
+  border: 1px white solid;
+  border-radius: 20px;
+  padding: 15px;
+  background-color: #ff4646;
+}
+
+.slider-row p {
+  font-family: "Montserrat", sans-serif;
+  font-size: 80px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.slider-row div {
+  width: 200px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+}
+
+.snowman-image {
+  background: url("/christmas-shop/dist/images/snowman.png");
+}
+
+.christmas-tree-image {
+  background: url(/christmas-shop/dist/images/christmas-trees.png);
+}
+
+.christmas-tree-ball-image {
+  background-image: url(/christmas-shop/dist/images/christmas-tree-ball.png);
+}
+
+.fairytale-house-image {
+  background-image: url(/christmas-shop/dist/images/fairytale-house.png);
 }
 
 main {

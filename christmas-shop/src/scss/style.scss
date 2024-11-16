@@ -4,7 +4,12 @@ $hover-color-text: #ff4646;
 $primary-color: #ff4646;
 $dark-color: #181C29;
 
-
+@mixin slider-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 80px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
 
 @mixin action-small {
     font-family: 'Montserrat', sans-serif;
@@ -55,6 +60,10 @@ $dark-color: #181C29;
     font-size: 24px;
     font-weight: 400;
     line-height: 100%;
+}
+
+html, body {
+    overflow-x: hidden;
 }
 
 *, ::before, ::after {
@@ -233,10 +242,99 @@ a, a:hover, a:visited, a:active, a:focus {
     border-radius: 20px;
 }
 
+.slider-section {
+    background: url("/christmas-shop/dist/images/snowflakes.png");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    gap: 20px;
+    padding: 60px 8px;
+}
+
+.slider {
+    display: flex;
+    justify-content: center;
+    flex-flow: column wrap;
+}
+
+
+.slider-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+}
+.slider-caption {
+    @include caption;
+    margin: 0;
+}
+.slider-header h2 {
+    @include header-2;
+    margin: 0;
+}
+
+.slider-row {
+    display: flex;
+    align-items: center;
+    padding-left: 82px;
+    padding-bottom: 20px;
+    gap: 20px;
+}
+
+.slider-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 0 82px;
+}
+
+
+
+.slider-button {
+    border: 1px white solid;
+    border-radius: 20px;
+    padding: 15px;
+    background-color: $primary-color;
+}
+
+
+.slider-row p{
+    @include slider-text;
+    margin: 0;
+}
+
+.slider-row div {
+    width: 200px;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+.snowman-image {
+    background: url("/christmas-shop/dist/images/snowman.png");
+}
+
+.christmas-tree-image {
+    background: url(/christmas-shop/dist/images/christmas-trees.png);
+}
+
+.christmas-tree-ball-image {
+    background-image: url(/christmas-shop/dist/images/christmas-tree-ball.png);
+}
+
+.fairytale-house-image {
+    background-image: url(/christmas-shop/dist/images/fairytale-house.png);
+}
+
 main {
     background-color: $primary-color;
     border-radius: 20px;
 }
+
+
+
 
 @media screen  and (max-width: 768px) {
     .hamburger {
