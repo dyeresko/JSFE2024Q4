@@ -7,6 +7,7 @@ $content-background-color: #ECF3F8;
 $tag-purple-color: #4361FF;
 $tag-pink-color: #FF43F7;
 $tag-green-color: #06A44F;
+$tab-hover-color: #ff6b6b;
 
 
 
@@ -87,7 +88,20 @@ $tag-green-color: #06A44F;
     line-height: 100%;
 }
 
+html {
+    scroll-behavior: smooth;
+  }
 
+svg path {
+    transition: all 0.5s ease;
+}
+a {
+    transition: all 0.5s ease;
+}
+
+h3 {
+    transition: all 0.5s ease;
+}
 
 *, ::before, ::after {
     box-sizing: border-box;
@@ -99,6 +113,7 @@ $tag-green-color: #06A44F;
     padding: 20px 32px;
     background-color: $dark-color;
     border-radius: 20px;
+    transition: all 0.5s ease;
 }
 .button:hover {
     background-color: white;
@@ -126,6 +141,8 @@ header {
     align-items: center;
     padding-left: 82px;
     padding-right: 82px;
+    padding-top: 12px;
+    padding-bottom: 12px;
 }
 
 
@@ -145,13 +162,14 @@ header {
 }
 nav {
     display: flex;
+    gap: 8px;
 }
 
-header nav div {
+header nav a {
     display: inline-block;
     padding: 12px 20px;
 }
-header nav div:hover{
+header nav a:hover{
     background-color: $hover-color-button;
     color: $hover-color-text;
     border-radius: 10px;
@@ -305,6 +323,7 @@ main {
 
 .slider-button.right {
     cursor: pointer;
+    transition: all 0.5s ease;
 }
 
 .slider-button.right:hover {
@@ -351,7 +370,7 @@ main {
     background: url("/christmas-shop/dist/images/snowflakes.png");
     background-size: cover;
     background-position: center;
-    padding: 60px 82px;
+    padding: 63px 82px;
 }
 .gifts-content {
     max-width: 1276px;
@@ -380,6 +399,7 @@ main {
 
 .gift-items {
     display: flex;
+    color: black;
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
@@ -390,7 +410,8 @@ main {
 }
 
 .card {
-    max-width: 300px;
+    width: 310px;
+    height: 342px;
     display: flex;
     flex-flow: column;
     border-radius: 20px;
@@ -398,6 +419,7 @@ main {
 }
 
 .gift-text {
+    max-height: 112px;
     flex: 1;
     background-color: white;
     border-radius: 20px;
@@ -518,4 +540,165 @@ main {
     width: 1px;
     height: 20px;
     background-color: rgba(255, 255, 255, 0.4);
+}
+
+
+footer {
+    padding: 60px 82px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 1276px;
+    gap: 60px;
+}
+
+.footer-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.footer-card {
+    display: flex;
+    width: 417px;
+    background-color: $content-background-color;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.bottom-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.socials {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.social-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+}
+
+.footer-card-header {
+    @include action-large;
+}
+
+.footer-card-description {
+    @include header-3;
+}
+
+.copyright {
+    @include paragraph;
+}
+
+
+.social-caption {
+    @include caption;
+}
+
+.footer-card:hover  {
+    color: $primary-color;
+}
+
+.social-link:hover {
+    svg {
+        path {
+            stroke: $primary-color;
+        }
+    }
+}
+
+.social-caption:hover {
+    color: $primary-color;
+}
+
+.gift-tab {
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
+    background-color: $hover-color-button;
+    border-radius: 10px;
+}
+
+.gift-tab div {
+    color: $primary-color;
+}
+
+.gifts-main {
+    max-width: 1440px;
+    background: url("/christmas-shop/dist/images/garland.png");
+    background-size: contain;
+    background-position: top;
+    background-color: $primary-color;
+    background-repeat: no-repeat;
+}
+
+
+
+.gift-cards-content {
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gift-cards-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    max-width: 426px;
+    padding-top: 60px;
+}
+
+.gift-cards-content .tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.tabs a{
+    @include action-small;
+    padding: 12px 20px;
+}
+
+.all-tab {
+    pointer-events: none;
+    cursor: default;
+    text-decoration: none;
+    background-color: $tab-hover-color;
+    border-radius: 10px;
+}
+
+.tabs a:hover {
+    background-color: $tab-hover-color;
+    border-radius: 10px;
+}
+
+.gift-cards-content {
+    padding-bottom: 60px;
 }

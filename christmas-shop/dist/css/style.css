@@ -10,7 +10,7 @@ a {
   transition: all 0.5s ease;
 }
 
-.button {
+h3 {
   transition: all 0.5s ease;
 }
 
@@ -29,6 +29,7 @@ a {
   padding: 20px 32px;
   background-color: #181C29;
   border-radius: 20px;
+  transition: all 0.5s ease;
 }
 
 .button:hover {
@@ -72,6 +73,8 @@ header {
   align-items: center;
   padding-left: 82px;
   padding-right: 82px;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .logo {
@@ -97,9 +100,10 @@ header {
 
 nav {
   display: flex;
+  gap: 8px;
 }
 
-header nav div {
+header nav a {
   display: inline-block;
   padding: 12px 20px;
 }
@@ -276,10 +280,7 @@ main {
 
 .slider-button.right {
   cursor: pointer;
-}
-
-.slider-button.right {
-  transition: all 1s ease;
+  transition: all 0.5s ease;
 }
 
 .slider-button.right:hover {
@@ -325,7 +326,7 @@ main {
   background: url("/christmas-shop/dist/images/snowflakes.png");
   background-size: cover;
   background-position: center;
-  padding: 60px 82px;
+  padding: 63px 82px;
 }
 
 .gifts-content {
@@ -365,6 +366,7 @@ main {
 
 .gift-items {
   display: flex;
+  color: black;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
@@ -375,7 +377,8 @@ main {
 }
 
 .card {
-  max-width: 300px;
+  width: 310px;
+  height: 342px;
   display: flex;
   flex-flow: column;
   border-radius: 20px;
@@ -383,6 +386,7 @@ main {
 }
 
 .gift-text {
+  max-height: 112px;
   flex: 1;
   background-color: white;
   border-radius: 20px;
@@ -391,11 +395,10 @@ main {
   gap: 8px;
 }
 
-h3 {
-  transition: all 0.5s ease;
+.gift-text:hover {
+  cursor: pointer;
 }
-
-.card:hover div h3 {
+.gift-text:hover h3 {
   color: #ff4646;
 }
 
@@ -634,6 +637,79 @@ footer {
 
 .social-caption:hover {
   color: #ff4646;
+}
+
+.gift-tab {
+  pointer-events: none;
+  cursor: default;
+  text-decoration: none;
+  background-color: #ffecec;
+  border-radius: 10px;
+}
+
+.gift-tab div {
+  color: #ff4646;
+}
+
+.gifts-main {
+  max-width: 1440px;
+  background: url("/christmas-shop/dist/images/garland.png");
+  background-size: contain;
+  background-position: top;
+  background-color: #ff4646;
+  background-repeat: no-repeat;
+}
+
+.gift-cards-content {
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gift-cards-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  text-align: center;
+  max-width: 426px;
+  padding-top: 60px;
+}
+
+.gift-cards-content .tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.tabs a {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0.6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  text-transform: uppercase;
+  padding: 12px 20px;
+}
+
+.all-tab {
+  pointer-events: none;
+  cursor: default;
+  text-decoration: none;
+  background-color: #ff6b6b;
+  border-radius: 10px;
+}
+
+.tabs a:hover {
+  background-color: #ff6b6b;
+  border-radius: 10px;
+}
+
+.gift-cards-content {
+  padding-bottom: 60px;
 }
 
 /*# sourceMappingURL=style.css.map */
