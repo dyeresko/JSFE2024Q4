@@ -678,6 +678,7 @@ footer {
 .gift-cards-content .tabs {
     display: flex;
     flex-direction: row;
+    padding-bottom: 60px;
     gap: 8px;
 }
 
@@ -699,6 +700,3 @@ footer {
     border-radius: 10px;
 }
 
-.gift-cards-content {
-    padding-bottom: 60px;
-}
