@@ -93,14 +93,14 @@ $tag-green-color: #06A44F;
     box-sizing: border-box;
 }
 
-.hero-section .button {
+.button {
     margin: 0;
     @include action-small;
     padding: 20px 32px;
     background-color: $dark-color;
     border-radius: 20px;
 }
-.hero-section .button:hover {
+.button:hover {
     background-color: white;
     color: $dark-color;
 }
@@ -114,10 +114,6 @@ h1 {
     margin: 0;
     @include caption;
 }
-
-.hamburger {
-    display: none;
-  }
 
 body {
     max-width: 1440px;
@@ -440,4 +436,86 @@ main {
 .gift-text h3 {
     margin: 0;
     @include header-3;
+}
+
+.cta-section {
+    background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/forest.png");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 8px;
+}
+
+.cta-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 8px 60px 8px;
+}
+
+.cta-text {
+    display: flex;
+    align-items: center;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    flex-flow: column wrap;
+    gap: 20px;
+    max-width: 429px;
+}
+
+
+.cta-text h2 {
+    @include header-2;
+    margin: 0;
+}
+
+.new-year-timer {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    flex-flow: column wrap;
+    gap: 8px;
+}
+
+.new-year-timer-caption {
+    margin: 0;
+    @include caption;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba($color: #ffffff, $alpha: 0.4);
+    border-radius: 20px;
+    padding: 8px 12px 12px 12px;
+}
+
+.timer-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+}
+
+.num {
+    @include header-2;
+    margin: 0;
+}
+.time-unit {
+    @include header-4;
+    margin: 0;
+}
+
+.separator {
+    content: "";
+    width: 1px;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.4);
 }
