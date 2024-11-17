@@ -667,6 +667,7 @@ footer {
   align-items: center;
   flex-direction: column;
   gap: 20px;
+  padding-bottom: 60px;
 }
 
 .gift-cards-header {
@@ -682,6 +683,7 @@ footer {
 .gift-cards-content .tabs {
   display: flex;
   flex-direction: row;
+  padding-bottom: 60px;
   gap: 8px;
 }
 
@@ -706,10 +708,6 @@ footer {
 .tabs a:hover {
   background-color: #ff6b6b;
   border-radius: 10px;
-}
-
-.gift-cards-content {
-  padding-bottom: 60px;
 }
 
 /*# sourceMappingURL=style.css.map */
