@@ -1,5 +1,6 @@
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 svg path {
@@ -182,7 +183,7 @@ main {
   background: url("../images/snowflakes.png");
   background-size: cover;
   background-position: center;
-  padding: 60px 82px;
+  padding: 60px 0px;
 }
 
 .about-section-content {
