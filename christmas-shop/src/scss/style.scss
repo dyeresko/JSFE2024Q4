@@ -241,11 +241,12 @@ main {
     border-radius: 20px;
     text-align: left;
     max-width: 1276px;
+    max-height: 528px;
 
 }
 .about-text-content {
     flex-basis: 50%;
-    padding: 160px 152px 160px 60px;
+    padding: 135px 152px 160px 60px;
     gap: 20px;
 }
 
@@ -265,6 +266,7 @@ main {
     color: white;
     gap: 20px;
     padding: 60px 82px;
+    padding-bottom: 40px;
 }
 
 .slider {
@@ -287,7 +289,10 @@ main {
 }
 
 .slider-content {
+    display: flex;
+    flex-direction: column;
     max-width: 1276px;
+    gap: 20px;
 }
 .slider-header h2 {
     @include header-2;
@@ -428,7 +433,9 @@ main {
     gap: 8px;
 }
 
-.gift-text:hover {
+
+
+.card:hover {
     h3 {
         color: $primary-color
     }
@@ -465,7 +472,7 @@ main {
     background-size: cover;
     background-position: center;
     color: white;
-    padding: 60px 8px;
+    padding: 57px 8px;
 }
 
 .cta-content {
@@ -679,9 +686,10 @@ footer {
 .gift-cards-content .tabs {
     display: flex;
     flex-direction: row;
-    padding-bottom: 60px;
     gap: 8px;
 }
+
+
 
 .tabs a{
     @include action-small;
