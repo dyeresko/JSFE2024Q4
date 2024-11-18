@@ -130,7 +130,7 @@ main {
   padding: 60px 8px 60px 8px;
   justify-content: center;
   flex-flow: column wrap;
-  background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/snowball.png");
+  background: url("../images/snowflakes.png"), url("../images/snowball.png");
   background-size: cover;
   background-position: center;
 }
@@ -179,7 +179,7 @@ main {
   align-items: center;
   justify-content: center;
   flex-flow: column wrap;
-  background: url("/christmas-shop/dist/images/snowflakes.png");
+  background: url("../images/snowflakes.png");
   background-size: cover;
   background-position: center;
   padding: 60px 82px;
@@ -201,14 +201,14 @@ main {
 
 .santa-image {
   flex-basis: 50%;
-  background: url("/christmas-shop/dist/images/santa.png");
+  background: url("../images/santa.png");
   background-size: cover;
   background-position: center;
   border-radius: 20px;
 }
 
 .slider-section {
-  background: url("/christmas-shop/dist/images/snowflakes.png");
+  background: url("../images/snowflakes.png");
   background-size: cover;
   background-position: center;
   overflow-x: hidden;
@@ -307,23 +307,23 @@ main {
 }
 
 .snowman-image {
-  background: url("/christmas-shop/dist/images/snowman.png");
+  background: url("../images/snowman.png");
 }
 
 .christmas-tree-image {
-  background: url(/christmas-shop/dist/images/christmas-trees.png);
+  background: url("../images/christmas-trees.png");
 }
 
 .christmas-tree-ball-image {
-  background-image: url(/christmas-shop/dist/images/christmas-tree-ball.png);
+  background-image: url("../images/christmas-tree-ball.png");
 }
 
 .fairytale-house-image {
-  background-image: url(/christmas-shop/dist/images/fairytale-house.png);
+  background-image: url("../images/fairytale-house.png");
 }
 
 .gifts-section {
-  background: url("/christmas-shop/dist/images/snowflakes.png");
+  background: url("../images/snowflakes.png");
   background-size: cover;
   background-position: center;
   padding: 63px 82px;
@@ -436,7 +436,7 @@ main {
 }
 
 .cta-section {
-  background: url("/christmas-shop/dist/images/snowflakes.png"), url("/christmas-shop/dist/images/forest.png");
+  background: url("../images/snowflakes.png"), url("../images/forest.png");
   background-size: cover;
   background-position: center;
   color: white;
@@ -653,7 +653,7 @@ footer {
 
 .gifts-main {
   max-width: 1440px;
-  background: url("/christmas-shop/dist/images/garland.png");
+  background: url("../images/garland.png");
   background-size: contain;
   background-position: top;
   background-color: #ff4646;
