@@ -88,6 +88,14 @@ $tab-hover-color: #ff6b6b;
     line-height: 100%;
 }
 
+@media screen and (max-width: 768px) {
+    .header {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+}
+
+
 html {
     scroll-behavior: smooth;
     overflow-x: hidden;
@@ -709,3 +717,10 @@ footer {
     background-color: $tab-hover-color;
     border-radius: 10px;
 }
+
+@media screen and (max-width: 768px) {
+    header {
+      padding-right: 8px;
+      padding-left: 8px;
+    }
+  }
