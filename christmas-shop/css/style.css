@@ -1,9 +1,7 @@
-@media screen and (max-width: 768px) {
-  .header {
-    padding-right: 8px;
-    padding-left: 8px;
-  }
+.burger-icon {
+  display: none;
 }
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
@@ -37,11 +35,6 @@ h3 {
   background-color: #181C29;
   border-radius: 20px;
   transition: all 0.5s ease;
-}
-
-.button:hover {
-  background-color: white;
-  color: #181C29;
 }
 
 h1 {
@@ -115,12 +108,6 @@ header nav a {
   padding: 12px 20px;
 }
 
-header nav a:hover {
-  background-color: #ffecec;
-  color: #ff4646;
-  border-radius: 10px;
-}
-
 a, a:hover, a:visited, a:active, a:focus {
   text-decoration: none;
   color: inherit;
@@ -163,6 +150,7 @@ main {
   font-size: 24px;
   font-weight: 400;
   line-height: 100%;
+  margin: 0;
 }
 
 .about-text-content .header {
@@ -170,8 +158,9 @@ main {
   font-size: 24px;
   font-weight: 600;
   line-height: 152%;
-  letter-spacing: 3.9px;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
+  margin: 0;
 }
 
 .about-text-content .about-paragraph {
@@ -179,13 +168,13 @@ main {
   font-size: 16px;
   font-weight: 400;
   line-height: 148%;
+  margin: 0;
 }
 
 .about-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-flow: column wrap;
   background: url("../images/snowflakes.png");
   background-size: cover;
   background-position: center;
@@ -202,8 +191,10 @@ main {
 }
 
 .about-text-content {
+  display: flex;
+  flex-direction: column;
   flex-basis: 50%;
-  padding: 135px 152px 160px 60px;
+  padding: 160px 152px 160px 60px;
   gap: 20px;
 }
 
@@ -223,7 +214,6 @@ main {
   color: white;
   gap: 20px;
   padding: 60px 82px;
-  padding-bottom: 40px;
 }
 
 .slider {
@@ -261,7 +251,7 @@ main {
   font-size: 24px;
   font-weight: 600;
   line-height: 152%;
-  letter-spacing: 3.9px;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
   margin: 0;
 }
@@ -269,7 +259,6 @@ main {
 .slider-row {
   display: flex;
   align-items: center;
-  padding-bottom: 20px;
   gap: 20px;
 }
 
@@ -293,13 +282,6 @@ main {
 .slider-button.right {
   cursor: pointer;
   transition: all 0.5s ease;
-}
-
-.slider-button.right:hover {
-  background-color: white;
-}
-.slider-button.right:hover svg path {
-  stroke: #ff4646;
 }
 
 .slider-row p {
@@ -371,7 +353,7 @@ main {
   font-size: 24px;
   font-weight: 600;
   line-height: 152%;
-  letter-spacing: 3.9px;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
   margin: 0;
 }
@@ -405,13 +387,6 @@ main {
   padding: 20px 20px;
   text-align: left;
   gap: 8px;
-}
-
-.card:hover {
-  cursor: pointer;
-}
-.card:hover h3 {
-  color: #ff4646;
 }
 
 .for-work {
@@ -453,6 +428,7 @@ main {
   background-position: center;
   color: white;
   padding: 57px 8px;
+  padding-bottom: 60px;
 }
 
 .cta-content {
@@ -471,7 +447,7 @@ main {
   justify-content: center;
   text-align: center;
   flex-flow: column wrap;
-  gap: 20px;
+  gap: 17px;
   max-width: 429px;
 }
 
@@ -480,7 +456,7 @@ main {
   font-size: 24px;
   font-weight: 600;
   line-height: 152%;
-  letter-spacing: 3.9px;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
   margin: 0;
 }
@@ -492,7 +468,7 @@ main {
   justify-content: center;
   text-align: center;
   flex-flow: column wrap;
-  gap: 8px;
+  gap: 9px;
 }
 
 .new-year-timer-caption {
@@ -510,7 +486,7 @@ main {
   align-items: center;
   background-color: rgba(255, 255, 255, 0.4);
   border-radius: 20px;
-  padding: 8px 12px 12px 12px;
+  padding: 9px 12px 9px 12px;
 }
 
 .timer-item {
@@ -526,7 +502,7 @@ main {
   font-size: 24px;
   font-weight: 600;
   line-height: 152%;
-  letter-spacing: 3.9px;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
   margin: 0;
 }
@@ -639,18 +615,6 @@ footer {
   line-height: 100%;
 }
 
-.footer-card:hover {
-  color: #ff4646;
-}
-
-.social-link:hover svg path {
-  stroke: #ff4646;
-}
-
-.social-caption:hover {
-  color: #ff4646;
-}
-
 .gift-tab {
   pointer-events: none;
   cursor: default;
@@ -721,10 +685,99 @@ footer {
   border-radius: 10px;
 }
 
-@media screen and (max-width: 768px) {
+@media (hover: hover) {
+  .button:hover {
+    background-color: white;
+    color: #181C29;
+  }
+  header nav a:hover {
+    background-color: #ffecec;
+    color: #ff4646;
+    border-radius: 10px;
+  }
+  .slider-button.right:hover {
+    background-color: white;
+  }
+  .slider-button.right:hover svg path {
+    stroke: #ff4646;
+  }
+  .card:hover {
+    cursor: pointer;
+  }
+  .card:hover h3 {
+    color: #ff4646;
+  }
+  .footer-card:hover {
+    color: #ff4646;
+  }
+  .social-link:hover svg path {
+    stroke: #ff4646;
+  }
+  .social-caption:hover {
+    color: #ff4646;
+  }
+}
+@media screen and (max-width: 900px) {
   header {
     padding-right: 8px;
     padding-left: 8px;
+  }
+  .burger-icon {
+    display: inline;
+  }
+  nav {
+    display: none;
+  }
+  .about-text-content {
+    padding: 106px 60px;
+  }
+  .about-section {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .slider-section {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .gifts-section {
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 62px;
+  }
+  footer {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .footer-card {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 380px) {
+  .about-section-content {
+    flex-direction: column;
+    max-height: 880px;
+  }
+  .about-text-content {
+    flex-basis: auto;
+    padding: 60px 20px;
+  }
+  .santa-image {
+    flex-basis: auto;
+    height: 528px;
+  }
+  .cta-content {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+  .gift-cards-content .tabs {
+    gap: 0px;
+  }
+  .tabs a {
+    padding: 12px 8px;
+  }
+  .gift-cards-header {
+    padding-left: 8px;
+    padding-right: 8px;
   }
 }
 
