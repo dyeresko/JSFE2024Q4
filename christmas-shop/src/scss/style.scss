@@ -243,6 +243,7 @@ main {
     text-align: left;
     max-width: 1276px;
     max-height: 528px;
+    min-height: 528px;
 
 }
 .about-text-content {
@@ -685,7 +686,6 @@ footer {
     background-color: $tab-hover-color;
     border-radius: 10px;
 }
-
 
 
 @media (hover: hover) {
