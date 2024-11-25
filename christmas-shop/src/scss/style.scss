@@ -419,13 +419,15 @@ main {
 }
 
 .gift-text {
+    display: flex;
+    flex-direction: column;
     max-height: 112px;
     flex: 1;
     background-color: white;
     border-radius: 20px;
     padding: 20px 20px;
     text-align: left;
-    gap: 8px;
+    gap: 5px;
 }
 
 
@@ -448,7 +450,7 @@ main {
 .gift-text h4 {
     margin: 0;
     @include header-4;
-    margin-bottom: 10px;
+
 }
 
 .gift-text h3 {
