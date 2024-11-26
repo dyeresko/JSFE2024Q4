@@ -684,13 +684,14 @@ footer {
     border-radius: 10px;
 }
 
-.tabs a:hover {
-    background-color: $tab-hover-color;
-    border-radius: 10px;
-}
+
 
 
 @media (hover: hover) {
+    .tabs a:hover {
+        background-color: $tab-hover-color;
+        border-radius: 10px;
+    }
     .button:hover {
         background-color: white;
         color: $dark-color;
@@ -766,7 +767,7 @@ footer {
     }
   }
 
-  @media screen and (max-width: 380px) {
+  @media screen and (max-width: 600px) {
     .about-section-content {
         flex-direction: column;
         max-height: 880px;
