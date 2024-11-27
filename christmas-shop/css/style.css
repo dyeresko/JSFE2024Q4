@@ -718,16 +718,18 @@ footer {
     color: #ff4646;
   }
 }
-@media screen and (max-width: 900px) {
-  header {
-    padding-right: 8px;
-    padding-left: 8px;
+@media screen and (max-width: 768px) {
+  nav {
+    display: none;
   }
   .burger-icon {
     display: inline;
   }
-  nav {
-    display: none;
+}
+@media screen and (max-width: 900px) {
+  header {
+    padding-right: 8px;
+    padding-left: 8px;
   }
   .about-text-content {
     padding: 106px 60px;
