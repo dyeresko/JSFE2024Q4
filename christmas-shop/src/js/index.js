@@ -1,6 +1,16 @@
 window.onload = function() {
     burgerClickHandler();
     navbarClickHandler();
+    OnResize();
+}
+
+
+function OnResize() {
+    window.addEventListener("resize", (e) => {
+        if (window.innerWidth > 768) {
+            closeMenu();
+        }
+    })
 }
 
 
