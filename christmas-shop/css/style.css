@@ -15,6 +15,10 @@ a {
   transition: all 0.5s ease;
 }
 
+.tab {
+  transition: all 0.5s ease;
+}
+
 h3 {
   transition: all 0.5s ease;
 }
@@ -664,7 +668,7 @@ footer {
   gap: 8px;
 }
 
-.tabs a {
+.tab {
   font-family: "Montserrat", sans-serif;
   letter-spacing: 0.6px;
   font-size: 12px;
@@ -672,9 +676,11 @@ footer {
   line-height: 130%;
   text-transform: uppercase;
   padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-.all-tab {
+.tab-selected {
   pointer-events: none;
   cursor: default;
   text-decoration: none;
@@ -683,9 +689,8 @@ footer {
 }
 
 @media (hover: hover) {
-  .tabs a:hover {
+  .tab:hover {
     background-color: #ff6b6b;
-    border-radius: 10px;
   }
   .button:hover {
     background-color: white;
@@ -782,6 +787,9 @@ footer {
     padding-left: 8px;
     padding-right: 8px;
   }
+}
+.hidden {
+  display: none;
 }
 
 /*# sourceMappingURL=style.css.map */
