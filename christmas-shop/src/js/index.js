@@ -1,26 +1,105 @@
+
 window.onload = function() {
     burgerClickHandler();
     navbarClickHandler();
-    OnResize();
+    onResize();
+    sliderButtonClickHandler();
+    createTimer();
 }
 
 
-function OnResize() {
+
+function createTimer() {
+    const newYear = new Date("2025-01-01");
+    let now = new Date();
+    const diffTime = (newYear - now);
+    document.querySelector(".days").innerText = Math.floor((diffTime / 1000) / (24 * 3600));
+    document.querySelector(".hours").innerText = Math.floor((diffTime / 1000) % (24 * 3600) / 3600);
+    document.querySelector(".minutes").innerText = Math.floor(((diffTime / 1000) % 3600) / 60);
+    document.querySelector(".seconds").innerText = Math.floor((diffTime / 1000) % 60);
+    setInterval(() => {
+        let now = new Date();
+        const diffTime = (newYear - now);
+
+        document.querySelector(".days").innerText = Math.floor((diffTime / 1000) / (24 * 3600));
+        document.querySelector(".hours").innerText = Math.floor((diffTime / 1000) % (24 * 3600) / 3600);
+        document.querySelector(".minutes").innerText = Math.floor(((diffTime / 1000) % 3600) / 60);
+        document.querySelector(".seconds").innerText = Math.floor((diffTime / 1000) % 60);
+
+    }, 1000);
+}
+
+
+function sliderButtonClickHandler() {
+    let slider = document.querySelector(".slider-row");
+    let currentPosition = 0;
+    let clickCount = 0;
+    let widthOfSlider = slider.offsetWidth;
+    let visibleArea = document.querySelector(".slider-content").offsetWidth;
+    let numberOfClicks = 3;
+    let distanceToMoveSlider = (widthOfSlider - visibleArea) / numberOfClicks;
+    if (window.innerWidth < 769) {
+        numberOfClicks = 6;
+    }
+    window.addEventListener("resize", (e) => {
+        currentPosition = 0;
+        clickCount = 0;
+        slider.style.transform = `translateX(${currentPosition}px)`;
+        document.querySelector(".slider-button.left").classList.add("disabled-button");
+        document.querySelector(".slider-button.right").classList.remove("disabled-button");
+        widthOfSlider = slider.offsetWidth;
+        visibleArea = document.querySelector(".slider-content").offsetWidth;
+        if (window.innerWidth < 769) {
+            numberOfClicks = 6;
+        } else {
+            numberOfClicks = 3;
+        }
+        distanceToMoveSlider = (widthOfSlider - visibleArea) / numberOfClicks;
+    });
+    document.querySelector(".slider-buttons").addEventListener("click", (e) => {
+        if (e.target.classList.contains("right")) {
+            currentPosition = currentPosition - distanceToMoveSlider;
+            console.log(currentPosition);
+            slider.style.transform = `translateX(${currentPosition}px)`;
+            clickCount++;
+        }
+        if (clickCount >= numberOfClicks) {
+            document.querySelector(".slider-button.right").classList.add("disabled-button");
+        } else {
+            document.querySelector(".slider-button.right").classList.remove("disabled-button");
+        }
+        if (e.target.classList.contains("left")) {
+            currentPosition = currentPosition + distanceToMoveSlider;
+            slider.style.transform = `translateX(${currentPosition}px)`;
+            clickCount--;
+        }
+        if (clickCount <= 0) {
+            document.querySelector(".slider-button.left").classList.add("disabled-button");
+        } else {
+            document.querySelector(".slider-button.left").classList.remove("disabled-button");
+        }
+    });
+}
+
+function onResize() {
     window.addEventListener("resize", (e) => {
         if (window.innerWidth > 768) {
             closeMenu();
         }
-    })
+    });
 }
 
 
 function navbarClickHandler() {
     document.querySelector(".navigation-content").addEventListener("click", (e) => {
-        if (e.target.innerText !== "GIFTS")
+        if (e.target.classList.contains("nav-item"))
         {
-            closeMenu();
+            if (e.target.innerText !== "GIFTS")
+            {
+                closeMenu();
+            }
         }
-    })
+    });
 }
 
 function burgerClickHandler() {
@@ -31,7 +110,7 @@ function burgerClickHandler() {
         } else if (burgerImage.classList.contains("close")) {
             closeMenu();
         }
-    })
+    });
 }
 
 function displayMenu() {
@@ -45,7 +124,7 @@ function displayMenu() {
         burgerImage.classList.remove("hidden-burger");
         burgerImage.classList.remove("open");
         burgerImage.classList.add("close");
-    }, 500)
+    }, 500);
 }
 
 function closeMenu() {
@@ -59,5 +138,5 @@ function closeMenu() {
         burgerImage.classList.remove("hidden-burger");
         burgerImage.classList.remove("close");
         burgerImage.classList.add("open");
-    }, 500)
+    }, 500);
 }
