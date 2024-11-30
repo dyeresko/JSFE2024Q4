@@ -118,10 +118,10 @@ function onResize() {
 
 function navbarClickHandler() {
     document.querySelector(".navigation-content").addEventListener("click", (e) => {
+        console.log(e.target);
         if (e.target.classList.contains("nav-item"))
         {
-            if (e.target.innerText !== "GIFTS")
-            {
+            if (e.target.innerText !== "GIFTS") {
                 closeMenu();
             }
         }
