@@ -1,3 +1,7 @@
+import {createCard} from './card.js';
+import {cardData} from './cardData.js';
+
+
 
 window.onload = function() {
     burgerClickHandler();
@@ -5,8 +9,30 @@ window.onload = function() {
     onResize();
     sliderButtonClickHandler();
     createTimer();
+    renderGiftCardsToDom();
 }
 
+
+function generateCards(cardData) {
+    let cards = []
+    for (let i = 0; i < 4; i++) {
+        cards.push(createCard(cardData[Math.floor(Math.random() * 35)]));
+    }
+    return cards;
+}
+
+function renderGiftCardsToDom() {
+    let giftCards = getGiftItemsContainer();
+    for (let card of generateCards(cardData)) {
+        giftCards.append(card.generateCard());
+    }
+}
+
+function getGiftItemsContainer() {
+    const giftItemsContainer = document.querySelector(".gift-items");
+    giftItemsContainer.innerHTML = "";
+    return giftItemsContainer;
+}
 
 
 function createTimer() {

@@ -1,8 +1,34 @@
+import {createCard} from './card.js';
+import {cardData} from './cardData.js';
+
 window.onload = function() {
     tabsClickHandler();
     burgerClickHandler();
     navbarClickHandler();
     OnResize();
+    renderGiftCardsToDom();
+}
+
+
+function generateCards(cardData) {
+    let cards = []
+    for (let card of cardData) {
+        cards.push(createCard(card));
+    }
+    return cards;
+}
+
+function renderGiftCardsToDom() {
+    let giftCards = getGiftItemsContainer();
+    for (let card of generateCards(cardData)) {
+        giftCards.append(card.generateCard());
+    }
+}
+
+function getGiftItemsContainer() {
+    const giftItemsContainer = document.querySelector(".gift-items");
+    giftItemsContainer.innerHTML = "";
+    return giftItemsContainer;
 }
 
 function OnResize() {
