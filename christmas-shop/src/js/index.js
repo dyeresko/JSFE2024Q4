@@ -1,15 +1,17 @@
-import {createCard} from './card.js';
-import {cardData} from './cardData.js';
+import { createCard } from './card.js';
+import { cardData } from './cardData.js';
+import { createModal } from './modal.js';
 
 
 
-window.onload = function() {
+window.onload = function () {
     burgerClickHandler();
     navbarClickHandler();
     onResize();
     sliderButtonClickHandler();
     createTimer();
     renderGiftCardsToDom();
+    cardClickHandler();
 }
 
 
@@ -119,8 +121,7 @@ function onResize() {
 function navbarClickHandler() {
     document.querySelector(".navigation-content").addEventListener("click", (e) => {
         console.log(e.target);
-        if (e.target.classList.contains("nav-item"))
-        {
+        if (e.target.classList.contains("nav-item")) {
             if (e.target.innerText !== "GIFTS") {
                 closeMenu();
             }
@@ -165,4 +166,24 @@ function closeMenu() {
         burgerImage.classList.remove("close");
         burgerImage.classList.add("open");
     }, 500);
+}
+
+
+function cardClickHandler() {
+    document.querySelector(".gift-items").addEventListener("click", (e) => {
+        if (e.target.closest(".card")) {
+            let clickedCardId = e.target.closest(".card").getAttribute("data-id");
+            let clickedCardData = getCardId(clickedCardId);
+            generateCardModal(createCard(clickedCardData).generateModalCard());
+        }
+    });
+}
+
+function getCardId(id) {
+    return cardData.find(card => card.id == id);
+}
+
+function generateCardModal(content) {
+    let modal = createModal();
+    modal.generateModal(content);
 }

@@ -278,7 +278,7 @@ export const cardData = [
         image: "./images/gift-for-health.png",
         category: "for health",
         cardName: "Healthy Snacker",
-        description: "Always picks fruit, even when chocolate is within arm’s reach.",
+        description: "Always picks fruit, even when chocolate is within arm's reach.",
         superpowers: {
             live: "+400",
             create: "+300",
@@ -317,7 +317,7 @@ export const cardData = [
         image: "./images/gift-for-harmony.png",
         category: "for harmony",
         cardName: "joy charger",
-        description: "Finds joy in the little things—even in a build that finishes unexpectedly fast.",
+        description: "Finds joy in the little things-even in a build that finishes unexpectedly fast.",
         superpowers: {
             live: "+200",
             create: "+200",
@@ -330,7 +330,7 @@ export const cardData = [
         image: "./images/gift-for-harmony.png",
         category: "for harmony",
         cardName: "error laugher",
-        description: "Laughs at code errors like they’re jokes instead of getting angry.",
+        description: "Laughs at code errors like they're jokes instead of getting angry.",
         superpowers: {
             live: "+300",
             create: "+200",
@@ -343,7 +343,7 @@ export const cardData = [
         image: "./images/gift-for-harmony.png",
         category: "for harmony",
         cardName: "bug acceptance guru",
-        description: "Accepts bugs as part of the journey to perfection — it’s just another task.",
+        description: "Accepts bugs as part of the journey to perfection - it's just another task.",
         superpowers: {
             live: "+300",
             create: "+200",
@@ -408,7 +408,7 @@ export const cardData = [
         image: "./images/gift-for-harmony.png",
         category: "for harmony",
         cardName: "empathy guru",
-        description: "Feels the team’s mood and can lift everyone’s spirits.",
+        description: "Feels the team's mood and can lift everyone's spirits.",
         superpowers: {
             live: "+500",
             create: "+200",
@@ -447,7 +447,7 @@ export const cardData = [
         image: "./images/gift-for-harmony.png",
         category: "for harmony",
         cardName: "coder healer",
-        description: "Can support a colleague in their darkest hour, even if it’s a 500 error.",
+        description: "Can support a colleague in their darkest hour, even if it's a 500 error.",
         superpowers: {
             live: "+300",
             create: "+200",

@@ -454,13 +454,13 @@ svg {
 
 
 
-.gift-text h4 {
+.category {
     margin: 0;
     @include header-4;
 
 }
 
-.gift-text h3 {
+.card-name {
     margin: 0;
     @include header-3;
 }
@@ -700,6 +700,8 @@ footer {
 
 .overlay {
     display: flex;
+    top: 0;
+    right: 0;
     justify-content: center;
     align-items: center;
     position: fixed;
@@ -710,16 +712,58 @@ footer {
 
 .modal-card-image {
     height: 230px;
+    object-fit: cover;
+}
+
+.modal-card-description {
+    margin: 0;
+    @include paragraph;
+}
+
+.modal-card-superpowers-header {
+    margin: 0;
+    @include header-4;
+}
+.modal-card-superpowers-p {
+    margin: 0;
+    @include paragraph;
 }
 
 .modal-card {
-    width: 400px;
-    height: 342px;
+    max-width: 400px;
     display: flex;
     position: relative;
     flex-flow: column;
     border-radius: 20px;
     background-color: $content-background-color;
+    margin-right: 8px;
+    margin-left: 8px;
+}
+
+.superpowers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.snowflakes {
+    display: flex;
+    gap: 10px;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 .modal-gift-text {
     display: flex;
@@ -729,7 +773,13 @@ footer {
     border-radius: 20px;
     padding: 20px 20px;
     text-align: left;
-    gap: 5px;
+    gap: 20px;
+}
+
+.modal-gift-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .modal-close-icon {
