@@ -7,6 +7,22 @@ window.onload = function() {
     navbarClickHandler();
     OnResize();
     renderGiftCardsToDom();
+    scrollHandler();
+}
+
+function scrollHandler() {
+    window.addEventListener("scroll", () => {
+        const scrollUpButton = document.querySelector(".scroll-to-top-button");
+        if (window.innerWidth <= 768) {
+            if (document.documentElement.scrollTop >= 300) {
+                scrollUpButton.style.bottom = "8px";
+            } else if (document.documentElement.scrollTop < 300) {
+                scrollUpButton.style.bottom = "-100vh";
+            }
+        } else {
+            scrollUpButton.style.bottom = "-100vh";
+        }
+    });
 }
 
 

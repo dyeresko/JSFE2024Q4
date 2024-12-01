@@ -8,7 +8,7 @@ $tag-purple-color: #4361FF;
 $tag-pink-color: #FF43F7;
 $tag-green-color: #06A44F;
 $tab-hover-color: #ff6b6b;
-
+$overlay-color: rgba(24, 28, 41, 0.8);
 
 
 @mixin slider-text {
@@ -698,6 +698,46 @@ footer {
     display: none;
 }
 
+.overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: $overlay-color;
+}
+
+.modal-card-image {
+    height: 230px;
+}
+
+.modal-card {
+    width: 400px;
+    height: 342px;
+    display: flex;
+    position: relative;
+    flex-flow: column;
+    border-radius: 20px;
+    background-color: $content-background-color;
+}
+.modal-gift-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px 20px;
+    text-align: left;
+    gap: 5px;
+}
+
+.modal-close-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+}
 
 @media (hover: hover) {
     .tab:hover {
@@ -748,6 +788,25 @@ footer {
 .hidden-burger {
     opacity: 0;
 }
+
+.scroll-to-top-button {
+    display: flex;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px, solid, $primary-color;
+    cursor: pointer;
+    position: fixed;
+    z-index: 999;
+    background-color: white;
+    width: 52px;
+    height: 52px;
+    bottom: -100vh;
+    right: 8px;
+    transition: all 0.5s ease-in-out;
+}
+
 
 @media screen and (max-width: 768px) {
     nav {
