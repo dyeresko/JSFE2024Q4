@@ -52,7 +52,8 @@ function getGiftItemsContainer() {
 function OnResize() {
     window.addEventListener("resize", (e) => {
         if (window.innerWidth > 768) {
-            closeMenu();
+            let hamburgerButton = document.querySelector(".hamburger-button");
+            closeMenu(hamburgerButton);
         }
     })
 }
@@ -60,7 +61,8 @@ function OnResize() {
 function navbarClickHandler() {
     document.querySelector(".navigation-content").addEventListener("click", (e) => {
         if (e.target.innerText == "CONTACTS") {
-            closeMenu();
+            let hamburgerButton = document.querySelector(".hamburger-button");
+            closeMenu(hamburgerButton);
         }
     })
 }
