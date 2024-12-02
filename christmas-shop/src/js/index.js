@@ -117,8 +117,9 @@ function sliderButtonClickHandler() {
 
 function onResize() {
     window.addEventListener("resize", (e) => {
+        let hamburgerButton = document.querySelector(".hamburger-button");
         if (window.innerWidth > 768) {
-            closeMenu();
+            closeMenu(hamburgerButton);
         }
     });
 }
