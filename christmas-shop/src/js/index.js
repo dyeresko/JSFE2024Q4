@@ -120,10 +120,10 @@ function onResize() {
 
 function navbarClickHandler() {
     document.querySelector(".navigation-content").addEventListener("click", (e) => {
-        console.log(e.target);
+        let hamburgerButton = document.querySelector(".hamburger-button");
         if (e.target.classList.contains("nav-item")) {
             if (e.target.innerText !== "GIFTS") {
-                closeMenu();
+                closeMenu(hamburgerButton);
             }
         }
     });
