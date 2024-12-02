@@ -67,42 +67,59 @@ function navbarClickHandler() {
 
 function burgerClickHandler() {
     document.querySelector(".burger-icon").addEventListener("click", (e) => {
-        let burgerImage = document.querySelector(".burger-image");
-        if (burgerImage.classList.contains("open")) {
-            displayMenu();
-        } else if (burgerImage.classList.contains("close")) {
-            closeMenu();
+        let hamburgerButton = document.querySelector(".hamburger-button");
+        if (hamburgerButton.classList.contains("open")) {
+            displayMenu(hamburgerButton);
+        } else if (hamburgerButton.classList.contains("close")) {
+            closeMenu(hamburgerButton);
         }
-    })
+    });
 }
 
-function displayMenu() {
-    let burgerImage = document.querySelector(".burger-image")
-    burgerImage.classList.add("hidden-burger");
+function animateBurgerOpenToOpen() {
+    let hamburgerButtonAfter = document.querySelector(".hamburger-button-top");
+    let hamburgerButtonBefore = document.querySelector(".hamburger-button-bottom");
+    hamburgerButtonAfter.style.rotate = "";
+    hamburgerButtonAfter.style.transform = "";
+    hamburgerButtonAfter.style.top = "";
+    hamburgerButtonBefore.style.rotate = "";
+    hamburgerButtonBefore.style.transform = "";
+    hamburgerButtonBefore.style.top = "";
+
+}
+
+
+function animateBurgerOpenToClose() {
+    let hamburgerButtonAfter = document.querySelector(".hamburger-button-top");
+    let hamburgerButtonBefore = document.querySelector(".hamburger-button-bottom");
+    hamburgerButtonAfter.style.rotate = "45deg";
+    hamburgerButtonAfter.style.transform = "scaleX(calc(20 / 14.65))";
+    hamburgerButtonAfter.style.top = "31px";
+    hamburgerButtonBefore.style.rotate = "-45deg";
+    hamburgerButtonBefore.style.transform = "scaleX(calc(20 / 14.65))";
+    hamburgerButtonBefore.style.top = "31px";
+
+}
+
+
+function displayMenu(hamburgerButton) {
     let navigationMenu = document.querySelector(".navigation-menu");
     navigationMenu.style.right = 0;
     document.documentElement.style.overflowY = "hidden";
-    setTimeout(() => {
-        burgerImage.src = "./images/BurgerClose.svg";
-        burgerImage.classList.remove("hidden-burger");
-        burgerImage.classList.remove("open");
-        burgerImage.classList.add("close");
-    }, 500)
+    hamburgerButton.classList.add("close");
+    hamburgerButton.classList.remove("open");
+    animateBurgerOpenToClose();
 }
 
-function closeMenu() {
-    let burgerImage = document.querySelector(".burger-image")
-    burgerImage.classList.add("hidden-burger");
+function closeMenu(hamburgerButton) {
     let navigationMenu = document.querySelector(".navigation-menu");
+    hamburgerButton.classList.remove("close");
+    hamburgerButton.classList.add("open");
     navigationMenu.style.right = "-100vw";
     document.documentElement.style.overflowY = "scroll";
-    setTimeout(() => {
-        burgerImage.src = "./images/Burger.svg";
-        burgerImage.classList.remove("hidden-burger");
-        burgerImage.classList.remove("close");
-        burgerImage.classList.add("open");
-    }, 500)
+    animateBurgerOpenToOpen();
 }
+
 
 function tabsClickHandler() {
     document.querySelector(".tabs").addEventListener("click", (e) => {

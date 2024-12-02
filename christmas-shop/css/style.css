@@ -1,5 +1,26 @@
+.hamburger-button-top,
+.hamburger-button-bottom {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 1px;
+  background: black;
+  border-radius: 1px;
+  transition: all 0.5s ease-in-out;
+}
+
+.hamburger-button-top {
+  transform: translateY(-4px);
+}
+
+.hamburger-button-bottom {
+  transform: translateY(4px);
+}
+
 .burger-icon {
   display: none;
+  padding: 20px;
+  margin-right: 20px;
 }
 
 html {
@@ -832,10 +853,6 @@ footer {
     color: #ff4646;
   }
 }
-.burger-image {
-  transition: opacity 0.5s ease-in-out;
-}
-
 .hidden-burger {
   opacity: 0;
 }
@@ -858,12 +875,20 @@ footer {
   transition: all 0.5s ease-in-out;
 }
 
+.hamburger-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 @media screen and (max-width: 768px) {
   nav {
     display: none;
   }
   .burger-icon {
-    display: inline;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
   }
   .navigation-menu {
