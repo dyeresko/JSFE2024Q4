@@ -17,8 +17,14 @@ window.onload = function () {
 
 function generateCards(cardData) {
     let cards = []
+    let usedCardsIDs = [];
     for (let i = 0; i < 4; i++) {
-        cards.push(createCard(cardData[Math.floor(Math.random() * 35)]));
+        let randomNumber = Math.floor(Math.random() * 35);
+        while (usedCardsIDs.includes(randomNumber)) {
+            randomNumber = Math.floor(Math.random() * 35);
+        }
+        usedCardsIDs.push(randomNumber);
+        cards.push(createCard(cardData[randomNumber]));
     }
     return cards;
 }
@@ -191,6 +197,7 @@ function cardClickHandler() {
             let clickedCardId = e.target.closest(".card").getAttribute("data-id");
             let clickedCardData = getCardId(clickedCardId);
             generateCardModal(createCard(clickedCardData).generateModalCard());
+            document.documentElement.style.overflowY = "hidden";
         }
     });
 }

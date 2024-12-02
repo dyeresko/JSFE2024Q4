@@ -649,16 +649,17 @@ footer {
 
 
 .gift-tab {
+    
     pointer-events: none;
     cursor: default;
     text-decoration: none;
     background-color: $hover-color-button;
     border-radius: 10px;
 }
-
 .gift-tab div {
     color: $primary-color;
 }
+
 
 .gifts-main {
     max-width: 1440px;
