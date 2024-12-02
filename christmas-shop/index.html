@@ -25,10 +25,22 @@
             <a href="./index.html#best"><div>best</div></a>
             <a href="./index.html#contacts"><div>contacts</div></a>
         </nav>
-        <object class="burger-icon" type="image/svg+xml" data="./images/Burger.svg">
-            Your browser does not support SVG
-        </object>
+        <span class="burger-icon">
+            <div class="hamburger-button open">
+
+                <div class="hamburger-button-top"></div>
+                <div class="hamburger-button-bottom"></div>
+            </div>
+        </span>
     </header>
+    <div class="navigation-menu">
+        <div class="navigation-content">
+            <a class="nav-item" href="./gifts.html">gifts</a>
+            <a class="nav-item" href="./index.html#about">about</a>
+            <a class="nav-item" href="./index.html#best">best</a>
+            <a class="nav-item" href="./index.html#contacts">contacts</a>
+        </div>
+    </div>
     <main>
         <section class="hero-section">
             <div class="hero-section-content">
@@ -67,7 +79,7 @@
                     </div>
                 </div>
                 <div class="slider-buttons">
-                    <button class="slider-button left">
+                    <button class="slider-button left disabled-button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="20" viewBox="0 0 24 20" fill="currentColor">
                             <path d="M18.5 12H6M6 12L12 6M6 12L12 18" stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="currentColor"></path>
                         </svg>
@@ -127,22 +139,22 @@
                         <p class="new-year-timer-caption">The New Year is Coming Soon...</p>
                         <div class="timer">
                             <div class="timer-item">
-                                <div class="num">47</div>
+                                <div class="num days"></div>
                                 <div class="time-unit">days</div>
                             </div>
                             <div class="separator"></div>
                             <div class="timer-item">
-                                <div class="num">5</div>
+                                <div class="num hours"></div>
                                 <div class="time-unit">hours</div>
                             </div>
                             <div class="separator"></div>
                             <div class="timer-item">
-                                <div class="num">34</div>
+                                <div class="num minutes"></div>
                                 <div class="time-unit">minutes</div>
                             </div>
                             <div class="separator"></div>
                             <div class="timer-item">
-                                <div class="num">12</div>
+                                <div class="num seconds"></div>
                                 <div class="time-unit">seconds</div>
                             </div>
                         </div>
@@ -201,5 +213,6 @@
             </div>
         </div>
     </footer>
+    <script src="./src/js/index.js" type="module"></script>
 </body>
 </html>

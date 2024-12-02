@@ -8,7 +8,7 @@ $tag-purple-color: #4361FF;
 $tag-pink-color: #FF43F7;
 $tag-green-color: #06A44F;
 $tab-hover-color: #ff6b6b;
-
+$overlay-color: rgba(24, 28, 41, 0.8);
 
 
 @mixin slider-text {
@@ -89,8 +89,31 @@ $tab-hover-color: #ff6b6b;
 }
 
 
+.hamburger-button-top,
+.hamburger-button-bottom {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 1px;
+    background: black;
+    border-radius: 1px;
+    transition: all 0.5s ease-in-out;
+}
+
+.hamburger-button-top {
+    transform: translateY(-4px);
+}
+.hamburger-button-bottom {
+    transform: translateY(4px);
+}
+
+
+
 .burger-icon {
     display: none;
+    padding: 20px;
+    margin-right: 20px;
+    
 }
 
 html {
@@ -104,6 +127,8 @@ svg path {
 a {
     transition: all 0.5s ease;
 }
+
+
 
 h3 {
     transition: all 0.5s ease;
@@ -305,6 +330,7 @@ main {
 .slider-row {
     display: flex;
     align-items: center;
+    transition: transform 0.3s ease-in-out;
     gap: 20px;
 }
 
@@ -321,18 +347,20 @@ main {
     border-radius: 20px;
     padding: 15px;
     background-color: $primary-color;
-}
-
-
-.slider-button.left {
-    opacity: 0.4;
-}
-
-.slider-button.right {
     cursor: pointer;
     transition: all 0.5s ease;
 }
 
+
+.disabled-button {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+}
+
+svg {
+    pointer-events: none;
+}
 
 
 .slider-row p{
@@ -447,13 +475,13 @@ main {
 
 
 
-.gift-text h4 {
+.category {
     margin: 0;
     @include header-4;
 
 }
 
-.gift-text h3 {
+.card-name {
     margin: 0;
     @include header-3;
 }
@@ -671,12 +699,15 @@ footer {
 
 
 
-.tabs a{
+.tab {
     @include action-small;
     padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.5s ease;
 }
 
-.all-tab {
+.tab-selected {
     pointer-events: none;
     cursor: default;
     text-decoration: none;
@@ -684,24 +715,115 @@ footer {
     border-radius: 10px;
 }
 
+.navigation-menu {
+    display: none;
+}
 
+.overlay {
+    display: flex;
+    top: 0;
+    right: 0;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: $overlay-color;
+}
 
+.modal-card-image {
+    height: 230px;
+    object-fit: cover;
+}
+
+.modal-card-description {
+    margin: 0;
+    @include paragraph;
+}
+
+.modal-card-superpowers-header {
+    margin: 0;
+    @include header-4;
+}
+.modal-card-superpowers-p {
+    margin: 0;
+    @include paragraph;
+}
+
+.modal-card {
+    max-width: 400px;
+    display: flex;
+    position: relative;
+    flex-flow: column;
+    border-radius: 20px;
+    background-color: $content-background-color;
+    margin-right: 8px;
+    margin-left: 8px;
+}
+
+.superpowers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.score {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.snowflakes {
+    display: flex;
+    gap: 10px;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.modal-gift-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px 20px;
+    text-align: left;
+    gap: 20px;
+}
+
+.modal-gift-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-close-icon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+}
 
 @media (hover: hover) {
-    .tabs a:hover {
+    .tab:hover {
         background-color: $tab-hover-color;
-        border-radius: 10px;
     }
     .button:hover {
         background-color: white;
         color: $dark-color;
     }
-    header nav a:hover{
+    header nav a:hover, .navigation-content a:hover {
         background-color: $hover-color-button;
         color: $hover-color-text;
         border-radius: 10px;
     }
-    .slider-button.right:hover {
+    .slider-button:hover {
         background-color: white;
         svg {
             path {
@@ -730,12 +852,70 @@ footer {
     }
 }
 
+
+.hidden-burger {
+    opacity: 0;
+}
+
+.scroll-to-top-button {
+    display: flex;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px, solid, $primary-color;
+    cursor: pointer;
+    position: fixed;
+    z-index: 999;
+    background-color: white;
+    width: 52px;
+    height: 52px;
+    bottom: -100vh;
+    right: 8px;
+    transition: all 0.5s ease-in-out;
+}
+
+.hamburger-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 @media screen and (max-width: 768px) {
     nav {
         display: none;
     }
     .burger-icon {
-        display: inline;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+    }
+    .navigation-menu {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100vh;
+        right: -200vw;
+        transition: right 1s;
+        position: fixed;
+        z-index: 999;
+        background-color: white;
+    }
+    .navigation-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    .navigation-content a:last-child {
+        margin-bottom: 76.6px;
+    }
+    .navigation-content a {
+        @include action-large;
+        padding: 12px 20px;
     }
 }
 
@@ -797,4 +977,11 @@ footer {
         padding-left: 8px;
         padding-right: 8px;
     }
+    .navigation-content a:last-child {
+        margin-bottom: 299.6px;
+    }
+}
+
+.hidden {
+    display: none;
 }
