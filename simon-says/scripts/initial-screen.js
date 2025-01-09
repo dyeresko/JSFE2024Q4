@@ -1,0 +1,39 @@
+import { createElement } from "./utility.js";
+
+export function createInitialScreen() {
+  const startScreen = createElement({element: "div", classes: ["start-screen"]});
+  const startButton = createElement({element: "button", text: "Start", classes: [], parent: startScreen});
+  const difficultiesLabel = createElement({element: "label", text: "Select difficulty", classes: [], parent: startScreen})
+  difficultiesLabel.htmlFor = "difficulty";
+  const difficulties = createDifficultySelection(startScreen);
+  const keyboard = createKeyboard(startScreen);
+  return startScreen;
+}
+
+function createDifficultySelection(parent) {
+  const selectList = createElement({element: "select", classes: [], id: "difficulty", parent: parent});
+  const difficulties = ["Easy", "Medium", "Hard"];
+  for (let i = 0; i < difficulties.length; i += 1) {
+    const listOption = createElement({element: "option", text: `${difficulties[i]}`, classes: [], parent: selectList});
+    listOption.value = difficulties[i].toLowerCase();
+  }
+  return selectList;
+}
+
+function createKeyboard(parent) {
+  const digits = "0123456789";
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const keyboardElement = createElement({element: "div", classes: ["keyboard"], parent: parent});
+  const digitsElement = createElement({element: "div", classes: ["digits"], parent: keyboardElement});
+  const lettersElement = createElement({element: "div", classes: ["letters", "letters_hidden"], parent: keyboardElement});
+  for (let i = 0; i < digits.length; i += 1) {
+    const digitElement = createElement({element: "button", classes: [], parent: digitsElement, text: digits[i]});
+    digitElement.setAttribute("data-digit", digits[i]);
+  }
+  for (let i = 0; i < letters.length; i += 1) {
+    const letterElement = createElement({element: "button", classes: [], parent: lettersElement, text: letters[i]});
+    letterElement.setAttribute("data-letter", letters[i]);
+  }
+  return keyboardElement;
+}
+
