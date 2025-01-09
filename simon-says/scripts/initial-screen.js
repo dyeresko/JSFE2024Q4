@@ -7,6 +7,7 @@ export function createInitialScreen() {
   difficultiesLabel.htmlFor = "difficulty";
   const difficulties = createDifficultySelection(startScreen);
   const keyboard = createKeyboard(startScreen);
+  toggleKeyboardVisibilityBySelect(keyboard, difficulties);
   return startScreen;
 }
 
@@ -35,5 +36,24 @@ function createKeyboard(parent) {
     letterElement.setAttribute("data-letter", letters[i]);
   }
   return keyboardElement;
+}
+
+function toggleKeyboardVisibilityBySelect(keyboard, select) {
+  const digits = keyboard.querySelector(".digits");
+  const letters = keyboard.querySelector(".letters");
+  select.addEventListener("change", (e) => {
+    if (e.target.value === "easy") {
+      digits.classList.remove("digits_hidden");
+      letters.classList.add("letters_hidden");
+    }
+    if (e.target.value === "medium") {
+      digits.classList.remove("letters_hidden");
+      letters.classList.add("digits_hidden");
+    }
+    if (e.target.value === "hard") {
+      digits.classList.remove("digits_hidden");
+      letters.classList.remove("letters_hidden");
+    }
+  })
 }
 
