@@ -17,8 +17,8 @@ function startGame() {
   userInput.type = "text";
   userInput.readOnly = true;
   gameUI.prepend(userInput);
-  let stringToType = generateString(4, difficulty.value);
-  displayStringWithInterval(userInput, stringToType);
+  let stringToType = generateString(2, difficulty.value);
+  displayStringWithInterval(stringToType);
 }
 
 

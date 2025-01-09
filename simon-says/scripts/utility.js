@@ -37,20 +37,19 @@ export function generateString(length, difficulty) {
   return res;
 }
 
-export function displayStringWithInterval(userInput, string) {
+export function displayStringWithInterval(string) {
   let i = 0;
   const inputs = document.querySelectorAll(".input");
   for (let i = 0; i < inputs.length; i += 1) {
     inputs[i].disabled = true;
   }
   const timer = setInterval(() => {
-    if (i - 1 >= 0) {
-      document.querySelector(`[data-char="${string[i - 1]}"]`).classList.remove("button_selected");
-    }
     if (i < string.length) {
-      userInput.value += string[i];
       document.querySelector(`[data-char="${string[i]}"]`).classList.add("button_selected");
       i += 1;
+      setTimeout(() => {
+        document.querySelector(`[data-char="${string[i - 1]}"]`).classList.remove("button_selected");
+      }, 300);
     } else {
       clearInterval(timer);
       for (let i = 0; i < inputs.length; i += 1) {
@@ -58,4 +57,11 @@ export function displayStringWithInterval(userInput, string) {
       }
     }
   }, 1000)
+}
+
+export function isKeySelected() {
+  return [...document
+    .querySelectorAll(".keyboard__button")]
+    .some(element => element.classList
+      .contains("button_selected"));
 }
