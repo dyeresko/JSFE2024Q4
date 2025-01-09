@@ -47,8 +47,8 @@ function toggleKeyboardVisibilityBySelect(keyboard, select) {
       letters.classList.add("letters_hidden");
     }
     if (e.target.value === "medium") {
-      digits.classList.remove("letters_hidden");
-      letters.classList.add("digits_hidden");
+      letters.classList.remove("letters_hidden");
+      digits.classList.add("digits_hidden");
     }
     if (e.target.value === "hard") {
       digits.classList.remove("digits_hidden");
