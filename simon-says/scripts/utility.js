@@ -20,8 +20,7 @@ function randomInt(a, b) {
 }
 
 
-export function generateString(length, difficulty) {
-  let res = "";
+export function getAllowedCharacters(difficulty) {
   let allowedCharacters = "";
   if (difficulty == "easy") {
     allowedCharacters = "0123456789";
@@ -30,6 +29,12 @@ export function generateString(length, difficulty) {
   } else {
     allowedCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
   }
+  return allowedCharacters;
+}
+
+export function generateString(length, difficulty) {
+  const allowedCharacters = getAllowedCharacters(difficulty)
+  let res = "";
   for (let i = 0; i < length; i += 1) {
     let index = randomInt(0, allowedCharacters.length - 1);
     res += allowedCharacters[index];

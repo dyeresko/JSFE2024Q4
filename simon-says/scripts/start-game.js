@@ -1,5 +1,6 @@
 import { createElement, generateString, displayStringWithInterval} from "./utility.js";
-
+const difficulty = document.querySelector(".select-difficulty");
+export var stringToType;
 export function startClickHandler() {
   document.querySelector(".button_start").addEventListener("click", startGame)
 }
@@ -17,7 +18,7 @@ function startGame() {
   userInput.type = "text";
   userInput.readOnly = true;
   gameUI.prepend(userInput);
-  let stringToType = generateString(2, difficulty.value);
+  stringToType = generateString(2, difficulty.value);
   displayStringWithInterval(stringToType);
 }
 
