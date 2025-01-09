@@ -14,3 +14,48 @@ export function createElement(options) {
   }
   return element;
 }
+
+function randomInt(a, b) {
+  return Math.floor(Math.random() * (a - b + 1) + b);
+}
+
+
+export function generateString(length, difficulty) {
+  let res = "";
+  let allowedCharacters = "";
+  if (difficulty == "easy") {
+    allowedCharacters = "0123456789";
+  } else if (difficulty == "medium"){
+    allowedCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  } else {
+    allowedCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  }
+  for (let i = 0; i < length; i += 1) {
+    let index = randomInt(0, allowedCharacters.length - 1);
+    res += allowedCharacters[index];
+  }
+  return res;
+}
+
+export function displayStringWithInterval(userInput, string) {
+  let i = 0;
+  const inputs = document.querySelectorAll(".input");
+  for (let i = 0; i < inputs.length; i += 1) {
+    inputs[i].disabled = true;
+  }
+  const timer = setInterval(() => {
+    if (i - 1 >= 0) {
+      document.querySelector(`[data-char="${string[i - 1]}"]`).classList.remove("button_selected");
+    }
+    if (i < string.length) {
+      userInput.value += string[i];
+      document.querySelector(`[data-char="${string[i]}"]`).classList.add("button_selected");
+      i += 1;
+    } else {
+      clearInterval(timer);
+      for (let i = 0; i < inputs.length; i += 1) {
+        inputs[i].disabled = false;
+      }
+    }
+  }, 1000)
+}

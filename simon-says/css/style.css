@@ -1,3 +1,10 @@
+.button_hidden {
+  display: none;
+}
+.button_selected {
+  background-color: #008CBA;
+}
+
 .letters_hidden {
   display: none;
 }

@@ -1,18 +1,18 @@
 import { createElement } from "./utility.js";
 
 export function createInitialScreen() {
-  const startScreen = createElement({element: "div", classes: ["start-screen"]});
-  const startButton = createElement({element: "button", text: "Start", classes: [], parent: startScreen});
-  const difficultiesLabel = createElement({element: "label", text: "Select difficulty", classes: [], parent: startScreen})
-  difficultiesLabel.htmlFor = "difficulty";
-  const difficulties = createDifficultySelection(startScreen);
-  const keyboard = createKeyboard(startScreen);
+  const startScreen = createElement({element: "div", classes: ["game-screen"]});
+  const gameManager = createElement({element: "div", classes: ["game-manager"], parent: startScreen})
+  const gameUI = createElement({element: "div", classes: ["game-user-interface"], parent: startScreen})
+  const difficulties = createDifficultySelection(gameManager);
+  const keyboard = createKeyboard(gameUI);
+  const startButton = createElement({element: "button", text: "Start", classes: ["button", "button_start"], parent: gameUI});
   toggleKeyboardVisibilityBySelect(keyboard, difficulties);
   return startScreen;
 }
 
 function createDifficultySelection(parent) {
-  const selectList = createElement({element: "select", classes: [], id: "difficulty", parent: parent});
+  const selectList = createElement({element: "select", classes: ["select-difficulty"], id: "difficulty", parent: parent});
   const difficulties = ["Easy", "Medium", "Hard"];
   for (let i = 0; i < difficulties.length; i += 1) {
     const listOption = createElement({element: "option", text: `${difficulties[i]}`, classes: [], parent: selectList});
@@ -28,12 +28,12 @@ function createKeyboard(parent) {
   const digitsElement = createElement({element: "div", classes: ["digits"], parent: keyboardElement});
   const lettersElement = createElement({element: "div", classes: ["letters", "letters_hidden"], parent: keyboardElement});
   for (let i = 0; i < digits.length; i += 1) {
-    const digitElement = createElement({element: "button", classes: [], parent: digitsElement, text: digits[i]});
-    digitElement.setAttribute("data-digit", digits[i]);
+    const digitElement = createElement({element: "button", classes: ["input", "button", "keyboard__button"], parent: digitsElement, text: digits[i]});
+    digitElement.setAttribute("data-char", digits[i]);
   }
   for (let i = 0; i < letters.length; i += 1) {
-    const letterElement = createElement({element: "button", classes: [], parent: lettersElement, text: letters[i]});
-    letterElement.setAttribute("data-letter", letters[i]);
+    const letterElement = createElement({element: "button", classes: ["input", "button", "keyboard__button"], parent: lettersElement, text: letters[i]});
+    letterElement.setAttribute("data-char", letters[i]);
   }
   return keyboardElement;
 }
