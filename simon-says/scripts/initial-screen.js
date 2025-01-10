@@ -2,13 +2,17 @@ import { createElement } from "./utility.js";
 import { startClickHandler } from "./start-game.js";
 
 export function createInitialScreen(difficulty = "easy") {
-  document.body.innerHTML = "";
+  const existingGameScreen = document.querySelector(".game-screen");
+  if (existingGameScreen) {
+    existingGameScreen.remove();
+  };
   const startScreen = createElement({element: "div", classes: ["game-screen"], parent: document.body});
   const gameManager = createElement({element: "div", classes: ["game-manager"], parent: startScreen})
   const gameUI = createElement({element: "div", classes: ["game-user-interface"], parent: startScreen})
   const difficulties = createDifficultySelection(gameManager);
   difficulties.value = difficulty;
   const keyboard = createKeyboard(gameUI);
+  inintalToggleKeyboardVisibility(keyboard, difficulties);
   const startButton = createElement({element: "button", text: "Start", classes: ["button", "button_start"], parent: gameUI});
   toggleKeyboardVisibilityBySelect(keyboard, difficulties);
   startClickHandler();
@@ -40,6 +44,24 @@ function createKeyboard(parent) {
   }
   return keyboardElement;
 }
+
+function inintalToggleKeyboardVisibility(keyboard, select) {
+  const digits = keyboard.querySelector(".digits");
+  const letters = keyboard.querySelector(".letters");
+  if (select.value === "easy") {
+    digits.classList.remove("digits_hidden");
+    letters.classList.add("letters_hidden");
+  }
+  if (select.value === "medium") {
+    letters.classList.remove("letters_hidden");
+    digits.classList.add("digits_hidden");
+  }
+  if (select.value === "hard") {
+    digits.classList.remove("digits_hidden");
+    letters.classList.remove("letters_hidden");
+  }
+}
+
 
 function toggleKeyboardVisibilityBySelect(keyboard, select) {
   const digits = keyboard.querySelector(".digits");
