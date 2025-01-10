@@ -42,7 +42,10 @@ export function generateString(length, difficulty) {
   return res;
 }
 
-export function displayStringWithInterval(string) {
+export function displayStringWithInterval(string, ...callbacks) {
+  if (callbacks[1]) {
+    callbacks[1]();
+  }
   let i = 0;
   const inputs = document.querySelectorAll(".input");
   for (let i = 0; i < inputs.length; i += 1) {
@@ -59,6 +62,9 @@ export function displayStringWithInterval(string) {
       clearInterval(timer);
       for (let i = 0; i < inputs.length; i += 1) {
         inputs[i].disabled = false;
+      }
+      if (callbacks[0]) {
+        callbacks[0]();
       }
     }
   }, 1000)
