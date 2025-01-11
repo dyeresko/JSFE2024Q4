@@ -53,6 +53,48 @@ function isKeyValid(key) {
   return allowedCharacters.includes(key);
 }
 
+function getKeyFromKeyCode(key) {
+  const keyCodesMap = {
+    Digit0: "0",
+    Digit1: "1",
+    Digit2: "2",
+    Digit3: "3",
+    Digit4: "4",
+    Digit5: "5",
+    Digit6: "6",
+    Digit7: "7",
+    Digit8: "8",
+    Digit9: "9",
+    KeyA: "A",
+    KeyB: "B",
+    KeyC: "C",
+    KeyD: "D",
+    KeyE: "E",
+    KeyF: "F",
+    KeyG: "G",
+    KeyH: "H",
+    KeyI: "I",
+    KeyJ: "J",
+    KeyK: "K",
+    KeyL: "L",
+    KeyM: "M",
+    KeyN: "N",
+    KeyO: "O",
+    KeyP: "P",
+    KeyQ: "Q",
+    KeyR: "R",
+    KeyS: "S",
+    KeyT: "T",
+    KeyU: "U",
+    KeyV: "V",
+    KeyW: "W",
+    KeyX: "X",
+    KeyY: "Y",
+    KeyZ: "Z"
+  }
+  return keyCodesMap[key] || "Invalid";
+}
+
 function clickButtonHandler() {
   let isWonOrLost = true;
   const buttonStart = document.querySelector(".button_start");
@@ -62,7 +104,7 @@ function clickButtonHandler() {
   function addEventListener() {
     document.addEventListener("keydown", (e) => {
       if (buttonStart.classList.contains("button_hidden") && isWonOrLost) {
-        const char = e.code[e.code.length - 1];
+        const char = getKeyFromKeyCode(e.code);
         const key = document.querySelector(`[data-char="${char}"]`);
         if (key && !isKeySelected() && isKeyValid(char)) {
           isWonOrLost = insertLetterInField(char);
@@ -100,7 +142,6 @@ function clickButtonHandler() {
       document.querySelector(".round-counter").textContent = gameInfo.round;
       gameInfo.stringToType = generateString(2 * gameInfo.round, difficulty.value);
       displayStringWithInterval(gameInfo.stringToType);
-      console.log(gameInfo.stringToType);
     });
   }
   addEventListener();
