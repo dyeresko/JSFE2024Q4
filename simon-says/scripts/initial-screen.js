@@ -6,14 +6,17 @@ export function createInitialScreen(difficulty = "easy") {
   if (existingGameScreen) {
     existingGameScreen.remove();
   };
-  const startScreen = createElement({element: "div", classes: ["game-screen"], parent: document.body});
+  const wrapper = createElement({element: "div", classes: ["wrapper"], parent: document.body});
+  const startScreen = createElement({element: "div", classes: ["game-screen"], parent: wrapper});
   const gameManager = createElement({element: "div", classes: ["game-manager"], parent: startScreen})
   const gameUI = createElement({element: "div", classes: ["game-user-interface"], parent: startScreen})
-  const difficulties = createDifficultySelection(gameManager);
+  const wrapper1 = createElement({element: "div", classes: ["wrapper", "game-manager-wrapper-1"], parent: gameManager});
+  createElement({element: "div", classes: ["wrapper", "game-manager-wrapper-2"], parent: gameManager});
+  const difficulties = createDifficultySelection(wrapper1);
   difficulties.value = difficulty;
   const keyboard = createKeyboard(gameUI);
-  inintalToggleKeyboardVisibility(keyboard, difficulties);
-  const startButton = createElement({element: "button", text: "Start", classes: ["button", "button_start"], parent: gameUI});
+  initialToggleKeyboardVisibility(keyboard, difficulties);
+  createElement({element: "button", text: "Start", classes: ["button", "button_start"], parent: gameUI});
   toggleKeyboardVisibilityBySelect(keyboard, difficulties);
   startClickHandler();
 }
@@ -45,7 +48,7 @@ function createKeyboard(parent) {
   return keyboardElement;
 }
 
-function inintalToggleKeyboardVisibility(keyboard, select) {
+function initialToggleKeyboardVisibility(keyboard, select) {
   const digits = keyboard.querySelector(".digits");
   const letters = keyboard.querySelector(".letters");
   if (select.value === "easy") {

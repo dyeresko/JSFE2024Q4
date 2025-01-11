@@ -26,20 +26,28 @@ function insertLetterInField(letter) {
       repeatSequence.classList.add("button_hidden");
       document.querySelector(".next").classList.remove("button_hidden");
       userFeedback.textContent = "Your sequence is correct!";
+      userFeedback.className = "user-feedback";
+      userFeedback.classList.add("correct");
     } else {
       repeatSequence.disabled = true;
       userFeedback.textContent = "You completed the game!";
+      userFeedback.className = "user-feedback";
+      userFeedback.classList.add("win");
     }
     return false;
   }
   if (inputField.value == "") {
     if (letter !== gameInfo.stringToType[0]) {
       userFeedback.textContent = "Incorrect character, try again!"
+      userFeedback.className = "user-feedback";
+      userFeedback.classList.add("incorrect");
       return false;
     }
   }
   if (inputField.value + letter !== gameInfo.stringToType.slice(0, (inputField.value + letter).length)) {
+    userFeedback.className = "user-feedback";
     userFeedback.textContent = "Incorrect character, try again!"
+    userFeedback.classList.add("incorrect");
     return false;
   }
 

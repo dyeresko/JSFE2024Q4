@@ -1,20 +1,138 @@
+.game-manager {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+}
 
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin-right: 8px;
+  margin-left: 8px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.select-difficulty {
+  font-size: 2vw;
+}
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 1200px;
+}
+
+.user-feedback {
+  font-size: 2vw;
+}
+
+.incorrect {
+  color: red;
+}
+.win {
+  color: goldenrod;
+}
+.correct {
+  color: green;
+}
+
+.new-game, .repeat-sequence, .next, .button_start {
+  transition: all 0.3s ease-in-out;
+  &:disabled {
+    &:hover {
+      color: beige;
+      background-color: #008CBA;
+    }
+    cursor: default;
+  }
+  &:hover {
+    color: black;
+    background-color: #4ed2fd;
+  }
+  background-color: #008CBA;
+  border: none;
+  border-radius: 5px;
+  color: beige;
+  font-size: 2vw;
+  padding: 6px;
+  padding-right: 10px;
+  padding-left: 10px;
+  cursor: pointer;
+}
+
+.round-counter {
+  font-size: 2vw;
+}
+
+.keyboard__button {
+  &:disabled {
+    cursor: default;
+  }
+  background-color: white;
+  width: 7vw;
+  font-size: 3vw;
+  cursor: pointer;
+}
+
+.digits, .letters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  &_hidden {
+    display: none;
+  }
+}
+
+
+.user-sequence {
+  font-size: 3vw;
+  text-align: center;
+}
+
+.game-user-interface {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-screen {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border: 3px, solid, #008CBA;
+  padding: 10px;
+  gap: 12px;
+}
+.game-manager-wrapper-1, .game-manager-wrapper-2 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
 .button {
   &_hidden {
     display: none;
   }
   &_selected {
+    color: beige;
+    border: 1px black solid;
     background-color: #008CBA;
   }
 }
-.letters {
-  &_hidden {
-    display: none;
-  }
-}
 
-.digits {
-  &_hidden {
-    display: none;
-  }
-}
