@@ -1,6 +1,6 @@
 import { createElement, generateString, displayStringWithInterval} from "./utility.js";
 import { processUserInteraction } from "./interaction.js";
-export const gameInfo = {stringToType: "", round: 1};
+export const gameInfo = {stringToType: "", round: 1, canType: false};
 export function startClickHandler() {
   document.querySelector(".button_start").addEventListener("click", startGame)
 }
@@ -22,7 +22,7 @@ function startGame() {
   gameUI.prepend(userFeedback);
   gameUI.prepend(userInput);
   gameInfo.stringToType = generateString(2 * gameInfo.round, difficulty.value);
-  displayStringWithInterval(gameInfo.stringToType);
+  displayStringWithInterval(gameInfo);
   processUserInteraction();
 }
 

@@ -42,8 +42,9 @@ export function generateString(length, difficulty) {
   return res;
 }
 
-export function displayStringWithInterval(string, ...callbacks) {
-  console.log(string);
+export function displayStringWithInterval(gameInfo, ...callbacks) {
+  console.log(gameInfo.stringToType);
+  gameInfo.canType = false;
   if (callbacks[1]) {
     callbacks[1]();
   }
@@ -53,11 +54,11 @@ export function displayStringWithInterval(string, ...callbacks) {
     inputs[i].disabled = true;
   }
   const timer = setInterval(() => {
-    if (i < string.length) {
-      document.querySelector(`[data-char="${string[i]}"]`).classList.add("button_selected");
+    if (i < gameInfo.stringToType.length) {
+      document.querySelector(`[data-char="${gameInfo.stringToType[i]}"]`).classList.add("button_selected");
       i += 1;
       setTimeout(() => {
-        document.querySelector(`[data-char="${string[i - 1]}"]`).classList.remove("button_selected");
+        document.querySelector(`[data-char="${gameInfo.stringToType[i - 1]}"]`).classList.remove("button_selected");
       }, 300);
     } else {
       clearInterval(timer);
@@ -67,6 +68,7 @@ export function displayStringWithInterval(string, ...callbacks) {
       if (callbacks[0]) {
         callbacks[0]();
       }
+      gameInfo.canType = true;
     }
   }, 1000)
 }

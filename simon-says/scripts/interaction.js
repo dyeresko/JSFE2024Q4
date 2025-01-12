@@ -20,8 +20,8 @@ function insertLetterInField(letter) {
   const inputField = document.querySelector(".user-sequence");
   const userFeedback = document.querySelector(".user-feedback");
   const repeatSequence = document.querySelector(".repeat-sequence");
-  if (inputField.value + letter == gameInfo.stringToType) {
-    inputField.value += letter;
+  inputField.value += letter;
+  if (inputField.value == gameInfo.stringToType) {
     if (gameInfo.round < 5) {
       repeatSequence.classList.add("button_hidden");
       document.querySelector(".next").classList.remove("button_hidden");
@@ -36,22 +36,12 @@ function insertLetterInField(letter) {
     }
     return false;
   }
-  if (inputField.value == "") {
-    if (letter !== gameInfo.stringToType[0]) {
-      userFeedback.textContent = "Incorrect character, try again!"
-      userFeedback.className = "user-feedback";
-      userFeedback.classList.add("incorrect");
-      return false;
-    }
-  }
-  if (inputField.value + letter !== gameInfo.stringToType.slice(0, (inputField.value + letter).length)) {
+  if (inputField.value !== gameInfo.stringToType.slice(0, inputField.value.length)) {
     userFeedback.className = "user-feedback";
-    userFeedback.textContent = "Incorrect character, try again!"
+    userFeedback.textContent = "Your sequence is incorrect!"
     userFeedback.classList.add("incorrect");
     return false;
   }
-
-  inputField.value += letter;
   return true;
 }
 
@@ -114,7 +104,7 @@ function clickButtonHandler() {
       if (buttonStart.classList.contains("button_hidden") && isWonOrLost) {
         const char = getKeyFromKeyCode(e.code);
         const key = document.querySelector(`[data-char="${char}"]`);
-        if (key && !isKeySelected() && isKeyValid(char)) {
+        if (key && !isKeySelected() && isKeyValid(char) && gameInfo.canType) {
           isWonOrLost = insertLetterInField(char);
           highlightKey(key);
         }
@@ -123,14 +113,14 @@ function clickButtonHandler() {
     document.querySelector(".keyboard").addEventListener("mousedown", (e) => {
       if (buttonStart.classList.contains("button_hidden") && isWonOrLost) {
         const key = e.target;
-        if (key.classList.contains("keyboard__button") && !isKeySelected()) {
+        if (key.classList.contains("keyboard__button") && !isKeySelected() && gameInfo.canType) {
           isWonOrLost = insertLetterInField(key.textContent);
           highlightKey(key);
         }
       }
     });
     document.querySelector(".repeat-sequence").addEventListener("click", (e) => {
-      displayStringWithInterval(gameInfo.stringToType, () => {
+      displayStringWithInterval(gameInfo, () => {
         e.target.disabled = true;
       }, () => {
         userFeedback.textContent = "";
@@ -149,7 +139,7 @@ function clickButtonHandler() {
       gameInfo.round += 1;
       document.querySelector(".round-counter").textContent = gameInfo.round;
       gameInfo.stringToType = generateString(2 * gameInfo.round, difficulty.value);
-      displayStringWithInterval(gameInfo.stringToType);
+      displayStringWithInterval(gameInfo);
     });
   }
   addEventListener();
