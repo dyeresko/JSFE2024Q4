@@ -19,21 +19,20 @@ function randomInt(a, b) {
   return Math.floor(Math.random() * (a - b + 1) + b);
 }
 
-
 export function getAllowedCharacters(difficulty) {
   let allowedCharacters = "";
   if (difficulty == "easy") {
     allowedCharacters = "0123456789";
-  } else if (difficulty == "medium"){
+  } else if (difficulty == "medium") {
     allowedCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   } else {
-    allowedCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    allowedCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   }
   return allowedCharacters;
 }
 
 export function generateString(length, difficulty) {
-  const allowedCharacters = getAllowedCharacters(difficulty)
+  const allowedCharacters = getAllowedCharacters(difficulty);
   let res = "";
   for (let i = 0; i < length; i += 1) {
     let index = randomInt(0, allowedCharacters.length - 1);
@@ -55,10 +54,14 @@ export function displayStringWithInterval(gameInfo, ...callbacks) {
   }
   const timer = setInterval(() => {
     if (i < gameInfo.stringToType.length) {
-      document.querySelector(`[data-char="${gameInfo.stringToType[i]}"]`).classList.add("button_selected");
+      document
+        .querySelector(`[data-char="${gameInfo.stringToType[i]}"]`)
+        .classList.add("button_selected");
       i += 1;
       setTimeout(() => {
-        document.querySelector(`[data-char="${gameInfo.stringToType[i - 1]}"]`).classList.remove("button_selected");
+        document
+          .querySelector(`[data-char="${gameInfo.stringToType[i - 1]}"]`)
+          .classList.remove("button_selected");
       }, 300);
     } else {
       clearInterval(timer);
@@ -70,12 +73,11 @@ export function displayStringWithInterval(gameInfo, ...callbacks) {
       }
       gameInfo.canType = true;
     }
-  }, 1000)
+  }, 1000);
 }
 
 export function isKeySelected() {
-  return [...document
-    .querySelectorAll(".keyboard__button")]
-    .some(element => element.classList
-      .contains("button_selected"));
+  return [...document.querySelectorAll(".keyboard__button")].some((element) =>
+    element.classList.contains("button_selected"),
+  );
 }

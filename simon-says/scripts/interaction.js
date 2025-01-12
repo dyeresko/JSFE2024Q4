@@ -1,4 +1,9 @@
-import { isKeySelected, getAllowedCharacters, displayStringWithInterval, generateString} from "./utility.js";
+import {
+  isKeySelected,
+  getAllowedCharacters,
+  displayStringWithInterval,
+  generateString,
+} from "./utility.js";
 import { createInitialScreen } from "./initial-screen.js";
 import { gameInfo } from "./start-game.js";
 
@@ -36,9 +41,11 @@ function insertLetterInField(letter) {
     }
     return false;
   }
-  if (inputField.value !== gameInfo.stringToType.slice(0, inputField.value.length)) {
+  if (
+    inputField.value !== gameInfo.stringToType.slice(0, inputField.value.length)
+  ) {
     userFeedback.className = "user-feedback";
-    userFeedback.textContent = "Your sequence is incorrect!"
+    userFeedback.textContent = "Your sequence is incorrect!";
     userFeedback.classList.add("incorrect");
     return false;
   }
@@ -88,8 +95,8 @@ function getKeyFromKeyCode(key) {
     KeyW: "W",
     KeyX: "X",
     KeyY: "Y",
-    KeyZ: "Z"
-  }
+    KeyZ: "Z",
+  };
   return keyCodesMap[key] || "Invalid";
 }
 
@@ -99,6 +106,7 @@ function clickButtonHandler() {
   const userFeedback = document.querySelector(".user-feedback");
   const userSequence = document.querySelector(".user-sequence");
   const nextButton = document.querySelector(".next");
+  const difficulty = document.querySelector(".select-difficulty");
   function addEventListener() {
     document.addEventListener("keydown", (e) => {
       if (buttonStart.classList.contains("button_hidden") && isWonOrLost) {
@@ -113,32 +121,47 @@ function clickButtonHandler() {
     document.querySelector(".keyboard").addEventListener("mousedown", (e) => {
       if (buttonStart.classList.contains("button_hidden") && isWonOrLost) {
         const key = e.target;
-        if (key.classList.contains("keyboard__button") && !isKeySelected() && gameInfo.canType) {
+        if (
+          key.classList.contains("keyboard__button") &&
+          !isKeySelected() &&
+          gameInfo.canType
+        ) {
           isWonOrLost = insertLetterInField(key.textContent);
           highlightKey(key);
         }
       }
     });
-    document.querySelector(".repeat-sequence").addEventListener("click", (e) => {
-      displayStringWithInterval(gameInfo, () => {
-        e.target.disabled = true;
-      }, () => {
-        userFeedback.textContent = "";
-        isWonOrLost = true;
-        if (userSequence.value.length > 0) {
-          userSequence.value = "";
-        }
+    document
+      .querySelector(".repeat-sequence")
+      .addEventListener("click", (e) => {
+        displayStringWithInterval(
+          gameInfo,
+          () => {
+            e.target.disabled = true;
+          },
+          () => {
+            userFeedback.textContent = "";
+            isWonOrLost = true;
+            if (userSequence.value.length > 0) {
+              userSequence.value = "";
+            }
+          },
+        );
       });
-    });
-    nextButton.addEventListener("click", (e) => {
-      document.querySelector(".repeat-sequence").classList.remove("button_hidden");
+    nextButton.addEventListener("click", () => {
+      document
+        .querySelector(".repeat-sequence")
+        .classList.remove("button_hidden");
       nextButton.classList.add("button_hidden");
       isWonOrLost = true;
       userSequence.value = "";
       userFeedback.textContent = "";
       gameInfo.round += 1;
       document.querySelector(".round-counter").textContent = gameInfo.round;
-      gameInfo.stringToType = generateString(2 * gameInfo.round, difficulty.value);
+      gameInfo.stringToType = generateString(
+        2 * gameInfo.round,
+        difficulty.value,
+      );
       displayStringWithInterval(gameInfo);
     });
   }
@@ -146,10 +169,9 @@ function clickButtonHandler() {
 }
 
 function clickNewGameHandler(newGameButton, difficulty) {
-  newGameButton.addEventListener("click", (e) => {
+  newGameButton.addEventListener("click", () => {
     gameInfo.round = 1;
     gameInfo.stringToType = "";
     createInitialScreen(difficulty.value);
-  })
+  });
 }
-

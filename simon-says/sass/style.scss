@@ -42,12 +42,15 @@ body {
   color: green;
 }
 
-.new-game, .repeat-sequence, .next, .button_start {
+.new-game,
+.repeat-sequence,
+.next,
+.button_start {
   transition: all 0.3s ease-in-out;
   &:disabled {
     &:hover {
       color: beige;
-      background-color: #008CBA;
+      background-color: #008cba;
     }
     cursor: default;
   }
@@ -55,7 +58,7 @@ body {
     color: black;
     background-color: #4ed2fd;
   }
-  background-color: #008CBA;
+  background-color: #008cba;
   border: none;
   border-radius: 5px;
   color: beige;
@@ -80,7 +83,8 @@ body {
   cursor: pointer;
 }
 
-.digits, .letters {
+.digits,
+.letters {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -90,7 +94,6 @@ body {
     display: none;
   }
 }
-
 
 .user-sequence {
   font-size: 3vw;
@@ -117,11 +120,12 @@ body {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  border: 3px, solid, #008CBA;
+  border: 3px, solid, #008cba;
   padding: 10px;
   gap: 12px;
 }
-.game-manager-wrapper-1, .game-manager-wrapper-2 {
+.game-manager-wrapper-1,
+.game-manager-wrapper-2 {
   display: flex;
   justify-content: space-between;
   width: 100%;
@@ -133,7 +137,6 @@ body {
   &_selected {
     color: beige;
     border: 1px black solid;
-    background-color: #008CBA;
+    background-color: #008cba;
   }
 }
-
