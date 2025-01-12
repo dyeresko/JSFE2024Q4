@@ -43,6 +43,7 @@ export function generateString(length, difficulty) {
 }
 
 export function displayStringWithInterval(string, ...callbacks) {
+  console.log(string);
   if (callbacks[1]) {
     callbacks[1]();
   }
