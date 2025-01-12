@@ -33,6 +33,7 @@ function insertLetterInField(letter) {
       userFeedback.textContent = "Your sequence is correct!";
       userFeedback.className = "user-feedback";
       userFeedback.classList.add("correct");
+      inputField.classList.add("correct");
     } else {
       repeatSequence.disabled = true;
       userFeedback.textContent = "You completed the game!";
@@ -47,6 +48,7 @@ function insertLetterInField(letter) {
     userFeedback.className = "user-feedback";
     userFeedback.textContent = "Your sequence is incorrect!";
     userFeedback.classList.add("incorrect");
+    inputField.classList.add("incorrect");
     return false;
   }
   return true;
@@ -140,6 +142,7 @@ function clickButtonHandler() {
             e.target.disabled = true;
           },
           () => {
+            userSequence.classList.remove("incorrect");
             userFeedback.textContent = "";
             isWonOrLost = true;
             if (userSequence.value.length > 0) {
@@ -155,6 +158,7 @@ function clickButtonHandler() {
       nextButton.classList.add("button_hidden");
       isWonOrLost = true;
       userSequence.value = "";
+      userSequence.classList.remove("correct");
       userFeedback.textContent = "";
       gameInfo.round += 1;
       document.querySelector(".round-counter").textContent = gameInfo.round;

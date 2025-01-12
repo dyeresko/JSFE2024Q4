@@ -109,8 +109,13 @@ body {
 }
 
 .user-sequence {
-  font-size: 3vw;
+  border: 0;
+  font-size: 5vw;
   text-align: center;
+  cursor: default;
+}
+.user-sequence:focus {
+  outline: none;
 }
 
 .game-user-interface {
