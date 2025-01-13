@@ -64,14 +64,16 @@ body {
 .repeat-sequence:disabled,
 .next:disabled,
 .button_start:disabled {
+  color: rgb(207, 207, 182);
+  background-color: #006485;
   cursor: default;
 }
 .new-game:disabled:hover,
 .repeat-sequence:disabled:hover,
 .next:disabled:hover,
 .button_start:disabled:hover {
-  color: beige;
-  background-color: #008cba;
+  color: rgb(207, 207, 182);
+  background-color: #006485;
 }
 .new-game:hover,
 .repeat-sequence:hover,

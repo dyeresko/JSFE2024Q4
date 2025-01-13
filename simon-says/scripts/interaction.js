@@ -161,7 +161,8 @@ function clickButtonHandler() {
       userSequence.classList.remove("correct");
       userFeedback.textContent = "";
       gameInfo.round += 1;
-      document.querySelector(".round-counter").textContent = gameInfo.round;
+      document.querySelector(".round-counter").textContent =
+        `Round: ${gameInfo.round}/5`;
       gameInfo.stringToType = generateString(
         2 * gameInfo.round,
         difficulty.value,

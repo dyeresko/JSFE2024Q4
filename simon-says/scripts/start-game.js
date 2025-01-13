@@ -17,7 +17,7 @@ function startGame() {
   createElement({
     element: "div",
     classes: ["round-counter"],
-    text: "1",
+    text: `Round: ${gameInfo.round}/5`,
     parent: gameManager.querySelector(".game-manager-wrapper-1"),
   });
   createElement({
