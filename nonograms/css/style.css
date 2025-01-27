@@ -1,8 +1,48 @@
+.user-interface {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.win-message {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: green;
+}
+
+.hidden {
+  display: none;
+}
+
+.tip-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.board-wrapper {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: end;
+}
+
 .board {
   display: flex;
   flex-direction: column;
-  width: 500px;
-  height: 500px;
+  width: 300px;
+  height: 300px;
   border: 2px solid black;
 }
 
@@ -12,9 +52,30 @@
   height: 100%;
 }
 
+.top-clue {
+  display: flex;
+  flex-direction: row;
+  width: 300px;
+  height: 180px;
+  border: 1px solid black;
+  border-bottom: none;
+  text-align: center;
+}
+
+.left-clue {
+  display: flex;
+  flex-direction: column;
+  width: 180px;
+  height: 300px;
+  border: 1px solid black;
+  border-right: none;
+  text-align: center;
+}
+
 .cell {
   border: 1px solid black;
   width: 100%;
+  height: 100%;
 }
 
 .selected {
@@ -24,8 +85,28 @@
   display: block;
   border: 1px solid white;
   content: " ";
-  width: 98%;
-  height: 98%;
+  width: 97%;
+  height: 97%;
+}
+
+.tip-left-group {
+  display: flex;
+  flex-direction: row;
+}
+
+.tip-top-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 /*# sourceMappingURL=style.css.map */
