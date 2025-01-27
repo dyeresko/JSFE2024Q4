@@ -1,3 +1,27 @@
-body {
-  color: white;
+.board {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  height: 500px;
+  border: 2px solid black;
+}
+.row {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.cell {
+  border: 1px solid black;
+  width: 100%;
+}
+.selected {
+  &::before {
+    display: block;
+    border: 1px solid white;
+    content: " ";
+    width: 98%;
+    height: 98%;
+  }
+  background-color: black;
 }
