@@ -47,6 +47,7 @@ export class BoardController {
     });
     const selectTemplate = document.querySelector(".select-template");
     this.renderBoard(this.templates[1]);
+    const boardWrapper = document.querySelector(".board-wrapper");
     selectTemplate.addEventListener("change", (e) => {
       const boardWrapper = document.querySelector(".board-wrapper");
       if (boardWrapper) {
@@ -55,6 +56,14 @@ export class BoardController {
       this.renderBoard(this.templates[e.target.value]);
     });
     document.querySelector(".start-button").addEventListener("click", (e) => {
+      this.updateBoard();
+    });
+    document.querySelector(".restart-button").addEventListener("click", (e) => {
+      const boardWrapper = document.querySelector(".board-wrapper");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      this.renderBoard(this.templates[selectTemplate.value]);
       this.updateBoard();
     });
   }

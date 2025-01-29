@@ -56,8 +56,9 @@ export class BoardView {
     const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
     this.createTemplateSelection(userInterface);
     createElement({element: "button", classes: ["start-button"], parent: userInterface, text: "Start"});
+    createElement({element: "button", classes: ["restart-button"], parent: userInterface, text: "Restart"});
     createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "Congratulations! You have solved the puzzle!"});
-    
+
   }
 
   createTemplateSelection(parent) {
