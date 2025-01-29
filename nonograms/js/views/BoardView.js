@@ -1,8 +1,5 @@
 export class BoardView {
   renderCells(board) {
-    const wrapper = createElement({classes: ["wrapper"], element: "div", parent: document.body});
-    const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
-    createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "Congratulations! You have solved the puzzle!"});
     const gameBoard = createElement({classes: ["game-board"], element: "div", parent: document.body});
     const boardElement = createElement({classes: ["board"], element: "div", parent: gameBoard});
     for (let i = 0; i < board.size; i += 1) {
@@ -53,6 +50,34 @@ export class BoardView {
         k -= 1;
       }
     }
+  }
+  renderStartMenu(board) {
+    const wrapper = createElement({classes: ["wrapper"], element: "div", parent: document.body});
+    const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
+    this.createTemplateSelection(userInterface);
+    createElement({element: "button", classes: ["start-button"], parent: userInterface, text: "Start"});
+    createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "Congratulations! You have solved the puzzle!"});
+    
+  }
+
+  createTemplateSelection(parent) {
+    const selectList = createElement({
+      element: "select",
+      classes: ["select-template"],
+      id: "template",
+      parent: parent,
+    });
+    const templates = ["Template 1", "Template 2", "Template 3", "Template 4", "Template 5",];
+    for (let i = 0; i < templates.length; i += 1) {
+      const listOption = createElement({
+        element: "option",
+        text: `${templates[i]}`,
+        classes: [],
+        parent: selectList,
+      });
+      listOption.value = templates[i].split(" ")[1];
+    }
+    return selectList;
   }
 }
 
