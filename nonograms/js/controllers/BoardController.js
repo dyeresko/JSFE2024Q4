@@ -3,6 +3,9 @@ import { Board } from "../models/Board.js";
 export class BoardController {
   board;
   boardView;
+  isPlaying = true;
+  isGameStarted= false;
+  stopTimer = false;
   templates = {1: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
     2: [[0, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
      3: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
@@ -23,6 +26,41 @@ export class BoardController {
 
   renderBoardView() {
     this.boardView.renderStartMenu(this.board);
+  }
+
+  startStopWatch(boardController) {
+    console.log(boardController.stopTimer);
+    if (!boardController.stopTimer) {
+      const stopWatch = document.querySelector(".stop-watch");
+      let hours, minutes, seconds;
+      [hours, minutes, seconds] = stopWatch.textContent.split(":");
+      hours = +hours;
+      minutes = +minutes;
+      seconds = +seconds;
+      seconds += 1;
+      if (seconds == 60) {
+        minutes += 1;
+        seconds = 0;
+      }
+      if (+minutes == 60) {
+        hours += 1;
+        minutes = 0;
+      }
+      let stringHours = hours;
+      let stringMinutes = minutes;
+      let stringSeconds = seconds;
+      if (seconds < 10) {
+        stringSeconds = "0" + stringSeconds;
+      }
+      if (minutes < 10) {
+        stringMinutes = "0" + stringMinutes;
+      }
+      if (hours < 10) {
+        stringHours = "0" + stringHours;
+      }
+      stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`
+      return setTimeout(() => boardController.startStopWatch(boardController), 1000);
+    }
   }
 
   isWon() {
@@ -47,7 +85,6 @@ export class BoardController {
     });
     const selectTemplate = document.querySelector(".select-template");
     this.renderBoard(this.templates[1]);
-    const boardWrapper = document.querySelector(".board-wrapper");
     selectTemplate.addEventListener("change", (e) => {
       const boardWrapper = document.querySelector(".board-wrapper");
       if (boardWrapper) {
@@ -65,24 +102,42 @@ export class BoardController {
       }
       this.renderBoard(this.templates[selectTemplate.value]);
       this.updateBoard();
+      this.stopTimer = false;
+      this.isGameStarted = false;
+      const winMessage = document.querySelector(".win-message");
+      winMessage.classList.add("hidden");
+      winMessage.textContent = "Congratulations! You have solved the puzzle in ";
+
     });
   }
 
   updateBoard() {
     document.querySelector(".board").addEventListener("contextmenu", (e) => {
       if (e.target.classList.contains("game-cell")) {
+        if (!this.isGameStarted) {
+          this.startStopWatch(this);
+          this.isGameStarted = true;
+        }
           const cell = e.target;
           const cellRow = +cell.getAttribute("data-row");
           const cellCol = +cell.getAttribute("data-col");
           this.setCellToWhite(cellRow, cellCol);
-          cell.classList.remove("selected");
-          cell.classList.add("cross");
+          if (cell.classList.contains("cross")) {
+            cell.classList.remove("cross");
+          } else {
+            cell.classList.remove("selected");
+            cell.classList.add("cross");
+          }
       }
       return false;
     });
     document.querySelector(".board").addEventListener("click", (e) => {
       if (!this.isWon()) {
         if (e.target.classList.contains("game-cell")) {
+          if (!this.isGameStarted) {
+            this.startStopWatch(this);
+            this.isGameStarted = true;
+          }
           const cell = e.target;
           const cellRow = +cell.getAttribute("data-row");
           const cellCol = +cell.getAttribute("data-col");
@@ -97,7 +152,12 @@ export class BoardController {
         }
       }
       if (this.isWon()) {
-        document.querySelector(".win-message").classList.remove("hidden");
+        const stopWatch = document.querySelector(".stop-watch");
+        const winMessage = document.querySelector(".win-message");
+        winMessage.textContent += document.querySelector(".stop-watch").textContent;
+        this.stopTimer = true;
+        stopWatch.textContent = "00:00:00";
+        winMessage.classList.remove("hidden");
       }
     })
   }
