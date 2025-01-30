@@ -3,9 +3,7 @@ import { Board } from "../models/Board.js";
 export class BoardController {
   board;
   boardView;
-  isPlaying = true;
   isGameStarted= false;
-  stopTimer = false;
   activeStopWatches = [];
   templates = {1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
     2: [[1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1]],
@@ -30,39 +28,37 @@ export class BoardController {
   }
 
   startStopWatch(boardController) {
-    if (!boardController.stopTimer) {
-      const stopWatch = document.querySelector(".stop-watch");
-      let hours, minutes, seconds;
-      [hours, minutes, seconds] = stopWatch.textContent.split(":");
-      hours = +hours;
-      minutes = +minutes;
-      seconds = +seconds;
-      seconds += 1;
-      if (seconds == 60) {
-        minutes += 1;
-        seconds = 0;
-      }
-      if (+minutes == 60) {
-        hours += 1;
-        minutes = 0;
-      }
-      let stringHours = hours;
-      let stringMinutes = minutes;
-      let stringSeconds = seconds;
-      if (seconds < 10) {
-        stringSeconds = "0" + stringSeconds;
-      }
-      if (minutes < 10) {
-        stringMinutes = "0" + stringMinutes;
-      }
-      if (hours < 10) {
-        stringHours = "0" + stringHours;
-      }
-      stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`
-      let id = setTimeout(() => boardController.startStopWatch(boardController), 1000);
-      boardController.activeStopWatches.push(id);
-      return id;
+    const stopWatch = document.querySelector(".stop-watch");
+    let hours, minutes, seconds;
+    [hours, minutes, seconds] = stopWatch.textContent.split(":");
+    hours = +hours;
+    minutes = +minutes;
+    seconds = +seconds;
+    seconds += 1;
+    if (seconds == 60) {
+      minutes += 1;
+      seconds = 0;
     }
+    if (+minutes == 60) {
+      hours += 1;
+      minutes = 0;
+    }
+    let stringHours = hours;
+    let stringMinutes = minutes;
+    let stringSeconds = seconds;
+    if (seconds < 10) {
+      stringSeconds = "0" + stringSeconds;
+    }
+    if (minutes < 10) {
+      stringMinutes = "0" + stringMinutes;
+    }
+    if (hours < 10) {
+      stringHours = "0" + stringHours;
+    }
+    stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`
+    let id = setTimeout(() => boardController.startStopWatch(boardController), 1000);
+    boardController.activeStopWatches.push(id);
+    return id;
   }
 
   isWon() {
@@ -75,12 +71,31 @@ export class BoardController {
     }
     return true;
   }
+  
+  hideWinMessage() {
+    const winMessage = document.querySelector(".win-message");
+    const congrats = document.querySelector(".congrats");
+    winMessage.classList.add("hidden");
+    congrats.classList.add("hidden");
+    winMessage.textContent = "You have solved the puzzle in ";
+  }
+
   renderBoard(template) {
     this.board = new Board(5, template);
     this.boardView.renderCells(this.board);
     this.boardView.renderTips(this.board);
   }
-
+  clearTimeouts() {
+    for (let i = 0; i < this.activeStopWatches.length; i += 1) {
+      clearTimeout(this.activeStopWatches[i]);
+    }
+    this.activeStopWatches = [];
+  }
+  clearStopWatch() {
+    const stopWatch = document.querySelector(".stop-watch");
+    this.clearTimeouts();
+    stopWatch.textContent = "00:00:00";
+  }
   startGame() {
     document.addEventListener("contextmenu", function(event) {
       event.preventDefault();
@@ -95,7 +110,13 @@ export class BoardController {
       this.renderBoard(this.templates[e.target.value]);
     });
     document.querySelector(".start-button").addEventListener("click", (e) => {
+      let sound = new Audio("./sounds/cross.mp3");
+      sound.volume = 0;
+      sound.play();
+      this.isGameStarted = false;
+      this.hideWinMessage();
       this.updateBoard();
+      this.clearStopWatch();
     });
     document.querySelector(".restart-button").addEventListener("click", (e) => {
       const boardWrapper = document.querySelector(".board-wrapper");
@@ -104,16 +125,12 @@ export class BoardController {
       }
       this.renderBoard(this.templates[selectTemplate.value]);
       this.updateBoard();
-      this.stopTimer = false;
       this.isGameStarted = false;
-      const winMessage = document.querySelector(".win-message");
-      winMessage.classList.add("hidden");
-      winMessage.textContent = "Congratulations! You have solved the puzzle in ";
+      this.hideWinMessage();
     });
     document.querySelector(".continue-button").addEventListener("click", (e) => {
-      for (let i = 0; i < this.activeStopWatches.length; i += 1) {
-        clearTimeout(this.activeStopWatches[i]);
-      }
+      this.hideWinMessage();
+      this.clearTimeouts();
       const save = JSON.parse(localStorage.getItem("board"));
       const boardWrapper = document.querySelector(".board-wrapper");
       if (boardWrapper) {
@@ -160,6 +177,7 @@ export class BoardController {
         const sound = new Audio("./sounds/cross.mp3");
         sound.play();
         if (!this.isGameStarted) {
+          this.clearTimeouts();
           this.startStopWatch(this);
           this.isGameStarted = true;
         }
@@ -183,6 +201,7 @@ export class BoardController {
       if (!this.isWon()) {
         if (e.target.classList.contains("game-cell")) {
           if (!this.isGameStarted) {
+            this.clearTimeouts();
             this.startStopWatch(this);
             this.isGameStarted = true;
           }
@@ -204,13 +223,14 @@ export class BoardController {
         }
       }
       if (this.isWon()) {
+        document.querySelector(".save-button").disabled = true;
         const levelWinSound = new Audio("./sounds/level-win.mp3");
         levelWinSound.play();
-        const stopWatch = document.querySelector(".stop-watch");
         const winMessage = document.querySelector(".win-message");
         winMessage.textContent += document.querySelector(".stop-watch").textContent;
-        this.stopTimer = true;
-        stopWatch.textContent = "00:00:00";
+        this.clearStopWatch();
+        const congrats = document.querySelector(".congrats");
+        congrats.classList.remove("hidden");
         winMessage.classList.remove("hidden");
       }
     })

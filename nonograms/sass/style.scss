@@ -13,7 +13,7 @@
   flex-direction: column;
 }
 
-.win-message {
+.win-message, .congrats {
   @include font();
   color: green;
 }
