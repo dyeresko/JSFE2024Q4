@@ -6,11 +6,12 @@ export class BoardController {
   isPlaying = true;
   isGameStarted= false;
   stopTimer = false;
-  templates = {1: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
-    2: [[0, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
-     3: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
-      4: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],
-       5: [[1, 0, 1, 0, 1], [0, 1, 1, 0, 1], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1], [1, 1, 0, 1, 1]],}
+  activeStopWatches = [];
+  templates = {1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
+    2: [[1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1]],
+     3: [[0, 1, 0, 1, 1], [1, 1, 1, 0, 0], [0, 0, 1, 1, 1], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]],
+      4: [[1, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 0, 0]],
+       5: [[0, 0, 0, 1, 1], [1, 0, 1, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [0, 1, 0, 0, 0]],}
   constructor(board, boardView) {
     this.board = board;
     this.boardView = boardView;
@@ -29,7 +30,6 @@ export class BoardController {
   }
 
   startStopWatch(boardController) {
-    console.log(boardController.stopTimer);
     if (!boardController.stopTimer) {
       const stopWatch = document.querySelector(".stop-watch");
       let hours, minutes, seconds;
@@ -59,7 +59,9 @@ export class BoardController {
         stringHours = "0" + stringHours;
       }
       stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`
-      return setTimeout(() => boardController.startStopWatch(boardController), 1000);
+      let id = setTimeout(() => boardController.startStopWatch(boardController), 1000);
+      boardController.activeStopWatches.push(id);
+      return id;
     }
   }
 
@@ -107,11 +109,52 @@ export class BoardController {
       const winMessage = document.querySelector(".win-message");
       winMessage.classList.add("hidden");
       winMessage.textContent = "Congratulations! You have solved the puzzle in ";
-
     });
+    document.querySelector(".continue-button").addEventListener("click", (e) => {
+      for (let i = 0; i < this.activeStopWatches.length; i += 1) {
+        clearTimeout(this.activeStopWatches[i]);
+      }
+      const save = JSON.parse(localStorage.getItem("board"));
+      const boardWrapper = document.querySelector(".board-wrapper");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      this.renderBoard(save.board.templateCells);
+      const cells = document.querySelectorAll(".game-cell");
+      for (const cell of cells) {
+        const cellRow = +cell.getAttribute("data-row");
+        const cellCol = +cell.getAttribute("data-col");
+        if (save.board.gameCells[cellRow][cellCol] === 1) {
+          this.setCellToBlack(cellRow, cellCol);
+          cell.classList.add("selected");
+        }
+        for (let i = 0; i < save.crossIndexes.length; i += 1) {
+          if (cellRow === save.crossIndexes[i][0] && cellCol === save.crossIndexes[i][1]) {
+            cell.classList.add("cross");
+          }
+        }
+      }
+      document.querySelector(".stop-watch").textContent = save.time;
+      this.stopTimer = false;
+      this.startStopWatch(this);
+      this.isGameStarted = true;
+      this.updateBoard();
+    })
+    document.querySelector(".save-button").addEventListener("click", (e) => {
+      const cells = document.querySelectorAll(".game-cell");
+      const crossIndexes = [];
+      for (const cell of cells) {
+        const cellRow = +cell.getAttribute("data-row");
+        const cellCol = +cell.getAttribute("data-col");
+        if (cell.classList.contains("cross")) {
+          crossIndexes.push([cellRow, cellCol]);
+        }
+      }
+      localStorage.setItem("board",  JSON.stringify({board: this.board, time: document.querySelector(".stop-watch").textContent, crossIndexes: crossIndexes}));
+    })
   }
 
-  updateBoard() {
+  gameBoardRightClickHandler() {
     document.querySelector(".board").addEventListener("contextmenu", (e) => {
       if (e.target.classList.contains("game-cell")) {
         const sound = new Audio("./sounds/cross.mp3");
@@ -133,6 +176,9 @@ export class BoardController {
       }
       return false;
     });
+  }
+
+  gameBoardClickHandler() {
     document.querySelector(".board").addEventListener("click", (e) => {
       if (!this.isWon()) {
         if (e.target.classList.contains("game-cell")) {
@@ -169,4 +215,10 @@ export class BoardController {
       }
     })
   }
+
+  updateBoard() {
+    this.gameBoardRightClickHandler();
+    this.gameBoardClickHandler();
+  }
 }
+

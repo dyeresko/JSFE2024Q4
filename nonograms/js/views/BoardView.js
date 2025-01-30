@@ -11,6 +11,7 @@ export class BoardView {
       }
     }
   }
+
   renderTips(board) {
     const gameBoard = document.querySelector(".game-board");
     const wrapper = document.querySelector(".wrapper");
@@ -59,6 +60,8 @@ export class BoardView {
     createElement({element: "button", classes: ["restart-button"], parent: userInterface, text: "Restart"});
     createElement({element: "div", classes: ["stop-watch"], parent: userInterface, text: "00:00:00"});
     createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "Congratulations! You have solved the puzzle in "});
+    createElement({element: "button", classes: ["continue-button"], parent: userInterface, text: "Continue last game"});
+    createElement({element: "button", classes: ["save-button"], parent: userInterface, text: "Save"});
 
   }
 
