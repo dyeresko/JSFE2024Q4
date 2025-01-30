@@ -114,6 +114,8 @@ export class BoardController {
   updateBoard() {
     document.querySelector(".board").addEventListener("contextmenu", (e) => {
       if (e.target.classList.contains("game-cell")) {
+        const sound = new Audio("./sounds/cross.mp3");
+        sound.play();
         if (!this.isGameStarted) {
           this.startStopWatch(this);
           this.isGameStarted = true;
@@ -142,9 +144,13 @@ export class BoardController {
           const cellRow = +cell.getAttribute("data-row");
           const cellCol = +cell.getAttribute("data-col");
           if (cell.classList.contains("selected")) {
+            const emptyCellSound = new Audio("./sounds/empty-cell.mp3");
+            emptyCellSound.play();
             this.setCellToWhite(cellRow, cellCol);
             cell.classList.remove("selected");
           } else {
+            const gameCellSound = new Audio("./sounds/game-cell.mp3");
+            gameCellSound.play();
             cell.classList.remove("cross");
             this.setCellToBlack(cellRow, cellCol);
             cell.classList.add("selected");
@@ -152,6 +158,8 @@ export class BoardController {
         }
       }
       if (this.isWon()) {
+        const levelWinSound = new Audio("./sounds/level-win.mp3");
+        levelWinSound.play();
         const stopWatch = document.querySelector(".stop-watch");
         const winMessage = document.querySelector(".win-message");
         winMessage.textContent += document.querySelector(".stop-watch").textContent;
