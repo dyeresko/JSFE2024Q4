@@ -13,7 +13,6 @@ export class BoardView {
   }
 
   renderTips(board) {
-    console.log(board.tips);
     const gameBoard = document.querySelector(".game-board");
     const wrapper = document.querySelector(".wrapper");
     const topClue = createElement({classes: ["top-clue", "white-top-clue"], element: "div", parent: gameBoard});
@@ -35,7 +34,10 @@ export class BoardView {
       let k = board.tips[1][i].length - 1;
       const topTipGroup = createElement({classes: ["cell", "tip-top-group", "white-cell"], element: "div", parent: topClue});
       for (let j = 0; j < maxTopClueLength; j += 1) {
-        cells.push(createElement({classes: ["tip-cell"], element: "div", parent: topTipGroup}));
+        const tipCell = createElement({classes: ["tip-cell"], element: "div", parent: topTipGroup});
+        const height = document.querySelector(".game-cell").offsetHeight;
+        tipCell.style.height = `${height}px`;
+        cells.push(tipCell);
       }
       for (let j = 0; j < board.tips[1][i].length; j += 1) {
         cells[cells.length - 1 - j].textContent =  board.tips[1][i][k];
@@ -45,7 +47,10 @@ export class BoardView {
       k = board.tips[0][i].length - 1;
       const leftTipGroup = createElement({classes: ["cell", "tip-left-group", "white-cell"], element: "div", parent: leftClue});
       for (let j = 0; j < maxLeftClueLength; j += 1) {
-        cells.push(createElement({classes: ["tip-cell"], element: "div", parent: leftTipGroup}));
+        const tipCell = createElement({classes: ["tip-cell"], element: "div", parent: leftTipGroup});
+        const width = document.querySelector(".game-cell").offsetWidth;
+        tipCell.style.width = `${width}px`;
+        cells.push(tipCell);
       }
       for (let j = 0; j < board.tips[0][i].length; j += 1) {
         cells[cells.length - 1 - j].textContent =  board.tips[0][i][k];
@@ -62,10 +67,13 @@ export class BoardView {
   renderStartMenu(board) {
     const wrapper = createElement({classes: ["wrapper"], element: "div", parent: document.body});
     const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
-    this.createTemplateSelection(userInterface);
     createElement({element: "button", classes: ["dark-mode-switch", "button"], parent: userInterface, text: "Dark mode (on/off)"});
-    const buttonWrapperForStartRestart = createElement({element: "div", classes: ["button-wrapper"], parent: userInterface});
-    const buttonWrapperForContinueSave = createElement({element: "div", classes: ["button-wrapper"], parent: userInterface});
+    const selectWrapper = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
+    this.createModeSelection(selectWrapper);
+    this.createTemplateSelection(selectWrapper);
+    
+    const buttonWrapperForStartRestart = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
+    const buttonWrapperForContinueSave = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
     createElement({element: "button", classes: ["restart-button", "button"], parent: buttonWrapperForStartRestart, text: "Restart"});
     createElement({element: "button", classes: ["start-button", "button"], parent: buttonWrapperForStartRestart, text: "Start"});
     createElement({element: "button", classes: ["continue-button", "button"], parent: buttonWrapperForContinueSave, text: "Continue"});
@@ -74,6 +82,26 @@ export class BoardView {
     createElement({classes: ["congrats", "hidden"], element: "div", parent: userInterface, text: "Congratulations!"});
     createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "You have solved the puzzle in "});
 
+  }
+
+  createModeSelection(parent) {
+    const selectList = createElement({
+      element: "select",
+      classes: ["select-template", "white-select-template"],
+      id: "template",
+      parent: parent,
+    });
+    const templates = ["5x5", "10x10", "15x15"];
+    for (let i = 0; i < templates.length; i += 1) {
+      const listOption = createElement({
+        element: "option",
+        text: `${templates[i]}`,
+        classes: [],
+        parent: selectList,
+      });
+      listOption.value = templates[i].split("x")[0];
+    }
+    return selectList;
   }
 
   createTemplateSelection(parent) {

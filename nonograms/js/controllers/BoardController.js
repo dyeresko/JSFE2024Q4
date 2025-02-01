@@ -6,11 +6,163 @@ export class BoardController {
   isDarkMode = false;
   isGameStarted= false;
   activeStopWatches = [];
-  templates = {1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
-    2: [[1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1]],
-     3: [[0, 1, 0, 1, 1], [1, 1, 1, 0, 0], [0, 0, 1, 1, 1], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]],
-      4: [[1, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 0, 0]],
-       5: [[0, 0, 0, 1, 1], [1, 0, 1, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [0, 1, 0, 0, 0]],}
+  templates = {5: {
+                1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
+                2: [[1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1]],
+                3: [[0, 1, 0, 1, 1], [1, 1, 1, 0, 0], [0, 0, 1, 1, 1], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]],
+                4: [[1, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 0, 0]],
+                5: [[0, 0, 0, 1, 1], [1, 0, 1, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [0, 1, 0, 0, 0]]
+              },
+              10: {
+                1: [
+                [1, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+                [0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
+                [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
+                [0, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+                [1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+                [1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+                [1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+                [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                [1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
+              ],
+                2: [
+                  [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+                  [0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
+                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                  [0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+                  [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+                  [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+                  [0, 1, 0, 0, 0, 0, 1, 0, 1, 0],
+                  [0, 1, 0, 0, 1, 1, 0, 0, 1, 0],
+                  [0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+                ],
+                3: [
+                  [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+                  [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 1],
+                  [0, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [1, 0, 1, 1, 1, 1, 1, 0, 0, 1],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+                ],
+                4: [
+                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+                  [1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
+                  [1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+                  [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
+                  [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
+                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+                  [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+                  [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+              ],
+                5: [
+                  [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+                  [0, 0, 0, 0, 0, 0, 1, 1, 1, 0],
+                  [0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
+                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              ]
+              },
+              15: {
+                1: [
+                [1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1],
+                [1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
+                [0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
+                [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1],
+                [0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0],
+                [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
+                [0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+                [0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+                [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+              ],
+                2: [
+                  [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+                  [0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+                  [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
+                  [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
+                  [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1],
+                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+                  [0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
+                  [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0],
+                  [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0],
+                  [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+                ],
+                3: [
+                  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+                  [1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1],
+                  [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1],
+                  [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+                  [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1],
+                  [1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+                ],
+                4:[
+                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+                  [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+                  [1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+                  [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+                ],
+                5: [
+                  [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+                  [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0],
+                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+                  [1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0],
+                  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+                  [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1],
+                  [0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0],
+                  [0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0],
+                  [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+                ]
+              }
+    }
   constructor(board, boardView) {
     this.board = board;
     this.boardView = boardView;
@@ -81,8 +233,8 @@ export class BoardController {
     winMessage.textContent = "You have solved the puzzle in ";
   }
 
-  renderBoard(template) {
-    this.board = new Board(5, template);
+  renderBoard(mode, template) {
+    this.board = new Board(mode, template);
     this.boardView.renderCells(this.board);
     this.boardView.renderTips(this.board);
   }
@@ -99,13 +251,15 @@ export class BoardController {
   }
 
   darkModeButtonHandler() {
-    const selectTemplate = document.querySelector(".select-template");
+    const selectTemplate = document.querySelectorAll(".select-template");
     document.querySelector(".dark-mode-switch").addEventListener("click", () => {
       if (!this.isDarkMode) {
         this.isDarkMode = true;
         document.body.classList.add("dark-mode-background");
         const buttons = document.querySelectorAll(".button");
-        selectTemplate.classList.add("dark-mode-background");
+        for (let i = 0; i < selectTemplate.length; i += 1) {
+          selectTemplate[i].classList.add("dark-mode-background");
+        }
         document.querySelector(".board").classList.add("dark-mode-board");
         document.querySelector(".board").classList.remove("white-board");
         const cells = document.querySelectorAll(".cell");
@@ -129,7 +283,9 @@ export class BoardController {
         this.isDarkMode = false;
         document.body.classList.remove("dark-mode-background");
         const buttons = document.querySelectorAll(".dark-mode-button");
-        selectTemplate.classList.remove("dark-mode-background");
+        for (let i = 0; i < selectTemplate.length; i += 1) {
+          selectTemplate[i].classList.remove("dark-mode-background");
+        }
         document.querySelector(".board").classList.remove("dark-mode-board");
         document.querySelector(".board").classList.add("white-board");
         const cells = document.querySelectorAll(".cell");
@@ -158,16 +314,34 @@ export class BoardController {
     document.addEventListener("contextmenu", function(event) {
       event.preventDefault();
     });
-    const selectTemplate = document.querySelector(".select-template");
-    this.renderBoard(this.templates[1]);
-    selectTemplate.addEventListener("change", (e) => {
+    const selectTemplate = document.querySelectorAll(".select-template");
+    this.renderBoard(5, this.templates[5][1]);
+    selectTemplate[0].addEventListener("change", (e) => {
+      this.hideWinMessage();
       const boardWrapper = document.querySelector(".board-wrapper");
       if (boardWrapper) {
         boardWrapper.remove();
       }
-      this.renderBoard(this.templates[e.target.value]);
+      this.renderBoard(+e.target.value, this.templates[+e.target.value][1]);
+      selectTemplate[1].value = 1;
+    });
+    selectTemplate[1].addEventListener("change", (e) => {
+      this.hideWinMessage();
+      const boardWrapper = document.querySelector(".board-wrapper");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      console.log(+selectTemplate[0].value);
+      console.log(e.target.value);
+      this.renderBoard(+selectTemplate[0].value, this.templates[+selectTemplate[0].value][e.target.value]);
     });
     document.querySelector(".start-button").addEventListener("click", (e) => {
+      const boardWrapper = document.querySelector(".board-wrapper");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      this.renderBoard(+selectTemplate[0].value, this.templates[+selectTemplate[0].value][+selectTemplate[1].value]);
+      document.querySelector(".save-button").disabled = false;
       let sound = new Audio("./sounds/cross.mp3");
       sound.volume = 0;
       sound.play();
@@ -181,7 +355,7 @@ export class BoardController {
       if (boardWrapper) {
         boardWrapper.remove();
       }
-      this.renderBoard(this.templates[selectTemplate.value]);
+      this.renderBoard(+selectTemplate[0].value, this.templates[selectTemplate.value]);
       this.updateBoard();
       this.isGameStarted = false;
       this.hideWinMessage();
@@ -194,7 +368,7 @@ export class BoardController {
       if (boardWrapper) {
         boardWrapper.remove();
       }
-      this.renderBoard(save.board.templateCells);
+      this.renderBoard(+selectTemplate[0].value, save.board.templateCells);
       const cells = document.querySelectorAll(".game-cell");
       for (const cell of cells) {
         const cellRow = +cell.getAttribute("data-row");
@@ -274,7 +448,13 @@ export class BoardController {
             const emptyCellSound = new Audio("./sounds/empty-cell.mp3");
             emptyCellSound.play();
             this.setCellToWhite(cellRow, cellCol);
-            cell.classList.remove("selected");
+            if (this.isDarkMode) {
+              cell.classList.remove("dark-selected");
+              cell.classList.remove("selected");
+            } else {
+              cell.classList.remove("white-selected");
+              cell.classList.remove("selected");
+            }
           } else {
             const gameCellSound = new Audio("./sounds/game-cell.mp3");
             gameCellSound.play();
