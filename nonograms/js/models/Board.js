@@ -53,5 +53,6 @@ export class Board {
       colTips.push(coltTip);
     }
     this.tips.push(colTips);
+    
   }
 }

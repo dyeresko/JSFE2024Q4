@@ -2,8 +2,119 @@
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+@mixin button {
+  font-size: 1.2em;
+  border-radius: 5px;
+  cursor: pointer;
+}
+@mixin board {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  height: 300px;
+}
+
+@mixin dark-mode{
+  background-color: $dark-mode-background-color;
+  color: white;
+}
+
+@mixin cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+}
+
+@mixin left-clue {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 300px;
+  width: 100%;
+  text-align: center;
+  border-right: none;
+}
+
+@mixin top-clue {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: end;
+  min-width: 300px;
+  height: 100%;
+  text-align: center;
+  border-bottom: none;
+}
+
+@mixin selected {
+  &::before {
+    display: block;
+    border: 1px solid white;
+    content: "";
+    width: 98%;
+    height: 98%;
+  }
+}
+
+$dark-mode-background-color: #2C2C2E;
+$dark-mode-selected-color: #97a6c3;
+
 * {
   box-sizing: border-box;
+}
+
+.select-template {
+  font-size: 1.2em;
+}
+
+.dark-mode-background {
+  @include dark-mode();
+}
+
+.dark-mode-button {
+  @include button();
+  @include dark-mode();
+  border-color: white;
+}
+
+.dark-mode-board {
+  @include board();
+  border: 2px solid white;
+}
+
+.dark-mode-cell {
+  @include cell();
+  border: 1px solid white;
+}
+
+
+.dark-top-clue {
+  border: 2px solid white;
+  @include top-clue();
+}
+.dark-left-clue {
+  border: 2px solid white;
+  @include left-clue();
+}
+
+.dark-selected {
+  @include selected();
+  background-color: $dark-mode-selected-color;
+}
+
+.button {
+  @include button();
+  background-color: white;
+}
+
+.button-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 .user-interface {
@@ -11,6 +122,7 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  gap: 8px
 }
 
 .win-message, .congrats {
@@ -38,11 +150,8 @@
   justify-content: center;
   align-items: end;
 }
-.board {
-  display: flex;
-  flex-direction: column;
-  width: 300px;
-  height: 300px;
+.white-board {
+  @include board();
   border: 2px solid black;
 }
 .row {
@@ -50,61 +159,45 @@
   flex-direction: row;
   height: 100%;
 }
-.top-clue {
-  display: flex;
-  flex-direction: row;
-  max-width: 300px;
-  height: 100%;
-  border: 1px solid black;
-  border-bottom: none;
-  text-align: center;
+.white-top-clue {
+  border: 2px solid black;
+  @include top-clue();
 }
-.left-clue {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-height: 300px;
-  border: 1px solid black;
-  border-right: none;
-  text-align: center;
+.white-left-clue {
+  border: 2px solid black;
+  @include left-clue();
 }
-.cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.white-cell {
+  @include cell();
   border: 1px solid black;
-  text-align: center;
-  width: 100%;
-  height: 100%;
 }
-.selected {
-  &::before {
-    display: block;
-    border: 1px solid white;
-    content: " ";
-    width: 97%;
-    height: 97%;
-  }
+
+.white-selected {
+  @include selected();
   background-color: black;
 }
 
 .tip-left-group {
-  max-height: 60px;
+  flex-grow: 1;
+  gap: 12px;
+  width: 100%;
   display: flex;
   flex-direction: row;
 }
 .tip-top-group {
-  max-width: 60px;
+  height: 100%;
   display: flex;
   flex-direction: column;
 }
 .tip-cell {
-  width: 60px;
-  height: 60px;
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 40px;
+  padding-right: 12px;
+  padding-left: 12px;
   @include font();
 }
 

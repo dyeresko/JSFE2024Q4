@@ -1,11 +1,11 @@
 export class BoardView {
   renderCells(board) {
     const gameBoard = createElement({classes: ["game-board"], element: "div", parent: document.body});
-    const boardElement = createElement({classes: ["board"], element: "div", parent: gameBoard});
+    const boardElement = createElement({classes: ["board", "white-board"], element: "div", parent: gameBoard});
     for (let i = 0; i < board.size; i += 1) {
       const row = createElement({classes: ["row"], element: "div", parent: boardElement});
       for (let j = 0; j < board.size; j += 1) {
-        const cell = createElement({classes: ["game-cell", "cell"], element: "div", parent: row});
+        const cell = createElement({classes: ["game-cell", "cell", "white-cell"], element: "div", parent: row});
         cell.setAttribute("data-row", i);
         cell.setAttribute("data-col", j);
       }
@@ -13,12 +13,13 @@ export class BoardView {
   }
 
   renderTips(board) {
+    console.log(board.tips);
     const gameBoard = document.querySelector(".game-board");
     const wrapper = document.querySelector(".wrapper");
-    const topClue = createElement({classes: ["top-clue"], element: "div", parent: gameBoard});
+    const topClue = createElement({classes: ["top-clue", "white-top-clue"], element: "div", parent: gameBoard});
     const boardWrapper = createElement({classes: ["board-wrapper"], element: "div", parent: wrapper});
     boardWrapper.append(gameBoard);
-    const leftClue = createElement({classes: ["left-clue"], element: "div", parent: boardWrapper});
+    const leftClue = createElement({classes: ["left-clue", "white-left-clue"], element: "div", parent: boardWrapper});
     let maxTopClueLength = 0;
     let maxLeftClueLength = 0;
     for (let i = 0; i < board.size; i += 1) {
@@ -32,7 +33,7 @@ export class BoardView {
     for(let i = 0; i < board.size; i += 1) {
       let cells = [];
       let k = board.tips[1][i].length - 1;
-      const topTipGroup = createElement({classes: ["cell", "tip-top-group"], element: "div", parent: topClue});
+      const topTipGroup = createElement({classes: ["cell", "tip-top-group", "white-cell"], element: "div", parent: topClue});
       for (let j = 0; j < maxTopClueLength; j += 1) {
         cells.push(createElement({classes: ["tip-cell"], element: "div", parent: topTipGroup}));
       }
@@ -42,7 +43,7 @@ export class BoardView {
       }
       cells = [];
       k = board.tips[0][i].length - 1;
-      const leftTipGroup = createElement({classes: ["cell", "tip-left-group"], element: "div", parent: leftClue});
+      const leftTipGroup = createElement({classes: ["cell", "tip-left-group", "white-cell"], element: "div", parent: leftClue});
       for (let j = 0; j < maxLeftClueLength; j += 1) {
         cells.push(createElement({classes: ["tip-cell"], element: "div", parent: leftTipGroup}));
       }
@@ -51,16 +52,25 @@ export class BoardView {
         k -= 1;
       }
     }
+    const tipCells = document.querySelectorAll(".tip-cell");
+    for (let i = 0; i < tipCells.length; i += 1) {
+      if (tipCells[i].textContent === "") {
+        tipCells[i].textContent = "\u200B";
+      }
+    }
   }
   renderStartMenu(board) {
     const wrapper = createElement({classes: ["wrapper"], element: "div", parent: document.body});
     const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
     this.createTemplateSelection(userInterface);
-    createElement({element: "button", classes: ["start-button"], parent: userInterface, text: "Start"});
-    createElement({element: "button", classes: ["restart-button"], parent: userInterface, text: "Restart"});
+    createElement({element: "button", classes: ["dark-mode-switch", "button"], parent: userInterface, text: "Dark mode (on/off)"});
+    const buttonWrapperForStartRestart = createElement({element: "div", classes: ["button-wrapper"], parent: userInterface});
+    const buttonWrapperForContinueSave = createElement({element: "div", classes: ["button-wrapper"], parent: userInterface});
+    createElement({element: "button", classes: ["restart-button", "button"], parent: buttonWrapperForStartRestart, text: "Restart"});
+    createElement({element: "button", classes: ["start-button", "button"], parent: buttonWrapperForStartRestart, text: "Start"});
+    createElement({element: "button", classes: ["continue-button", "button"], parent: buttonWrapperForContinueSave, text: "Continue"});
+    createElement({element: "button", classes: ["save-button", "button"], parent: buttonWrapperForContinueSave, text: "Save"});
     createElement({element: "div", classes: ["stop-watch"], parent: userInterface, text: "00:00:00"});
-    createElement({element: "button", classes: ["continue-button"], parent: userInterface, text: "Continue last game"});
-    createElement({element: "button", classes: ["save-button"], parent: userInterface, text: "Save"});
     createElement({classes: ["congrats", "hidden"], element: "div", parent: userInterface, text: "Congratulations!"});
     createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "You have solved the puzzle in "});
 
@@ -69,7 +79,7 @@ export class BoardView {
   createTemplateSelection(parent) {
     const selectList = createElement({
       element: "select",
-      classes: ["select-template"],
+      classes: ["select-template", "white-select-template"],
       id: "template",
       parent: parent,
     });

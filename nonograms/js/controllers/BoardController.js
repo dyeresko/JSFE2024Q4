@@ -3,6 +3,7 @@ import { Board } from "../models/Board.js";
 export class BoardController {
   board;
   boardView;
+  isDarkMode = false;
   isGameStarted= false;
   activeStopWatches = [];
   templates = {1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
@@ -71,7 +72,7 @@ export class BoardController {
     }
     return true;
   }
-  
+
   hideWinMessage() {
     const winMessage = document.querySelector(".win-message");
     const congrats = document.querySelector(".congrats");
@@ -96,7 +97,64 @@ export class BoardController {
     this.clearTimeouts();
     stopWatch.textContent = "00:00:00";
   }
+
+  darkModeButtonHandler() {
+    const selectTemplate = document.querySelector(".select-template");
+    document.querySelector(".dark-mode-switch").addEventListener("click", () => {
+      if (!this.isDarkMode) {
+        this.isDarkMode = true;
+        document.body.classList.add("dark-mode-background");
+        const buttons = document.querySelectorAll(".button");
+        selectTemplate.classList.add("dark-mode-background");
+        document.querySelector(".board").classList.add("dark-mode-board");
+        document.querySelector(".board").classList.remove("white-board");
+        const cells = document.querySelectorAll(".cell");
+        for (const cell of cells) {
+          if (cell.classList.contains("white-selected")) {
+              cell.classList.add("dark-selected");
+              cell.classList.remove("white-selected");
+          }
+          cell.classList.add("dark-mode-cell");
+          cell.classList.remove("white-cell");
+        }
+        document.querySelector(".top-clue").classList.add("dark-top-clue");
+        document.querySelector(".top-clue").classList.remove("white-top-clue");
+        document.querySelector(".left-clue").classList.add("dark-left-clue");
+        document.querySelector(".left-clue").classList.remove("white-left-clue");
+        for (const button of buttons) {
+          button.classList.remove("button");
+          button.classList.add("dark-mode-button");
+        }
+      } else {
+        this.isDarkMode = false;
+        document.body.classList.remove("dark-mode-background");
+        const buttons = document.querySelectorAll(".dark-mode-button");
+        selectTemplate.classList.remove("dark-mode-background");
+        document.querySelector(".board").classList.remove("dark-mode-board");
+        document.querySelector(".board").classList.add("white-board");
+        const cells = document.querySelectorAll(".cell");
+        for (const cell of cells) {
+          if (cell.classList.contains("dark-selected")) {
+              cell.classList.remove("dark-selected");
+              cell.classList.add("white-selected");
+          }
+          cell.classList.remove("dark-mode-cell");
+          cell.classList.add("white-cell");
+        }
+        document.querySelector(".top-clue").classList.remove("dark-top-clue");
+        document.querySelector(".top-clue").classList.add("white-top-clue");
+        document.querySelector(".left-clue").classList.remove("dark-left-clue");
+        document.querySelector(".left-clue").classList.add("white-left-clue");
+        for (const button of buttons) {
+          button.classList.add("button");
+          button.classList.remove("dark-mode-button");
+        }
+      }
+    });
+  }
+
   startGame() {
+    this.darkModeButtonHandler();
     document.addEventListener("contextmenu", function(event) {
       event.preventDefault();
     });
@@ -188,7 +246,11 @@ export class BoardController {
           if (cell.classList.contains("cross")) {
             cell.classList.remove("cross");
           } else {
-            cell.classList.remove("selected");
+            if (this.isDarkMode) {
+              cell.classList.remove("dark-selected");
+            } else {
+              cell.classList.remove("white-selected");
+            }
             cell.classList.add("cross");
           }
       }
@@ -218,6 +280,13 @@ export class BoardController {
             gameCellSound.play();
             cell.classList.remove("cross");
             this.setCellToBlack(cellRow, cellCol);
+            if (this.isDarkMode) {
+              cell.classList.add("dark-selected");
+              cell.classList.remove("white-selected");
+            } else {
+              cell.classList.remove("dark-selected");
+              cell.classList.add("white-selected");
+            }
             cell.classList.add("selected");
           }
         }
