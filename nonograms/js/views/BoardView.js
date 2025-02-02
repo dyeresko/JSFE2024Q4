@@ -1,3 +1,5 @@
+import { Modal } from "../models/Modal.js";
+
 export class BoardView {
   renderCells(board) {
     const gameBoard = createElement({classes: ["game-board"], element: "div", parent: document.body});
@@ -67,13 +69,17 @@ export class BoardView {
   renderStartMenu(board) {
     const wrapper = createElement({classes: ["wrapper"], element: "div", parent: document.body});
     const userInterface = createElement({classes: ["user-interface"], element: "div", parent: wrapper});
-    createElement({element: "button", classes: ["dark-mode-switch", "button"], parent: userInterface, text: "Dark mode (on/off)"});
+    const wrapperForSwitchScore = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
+    createElement({element: "button", classes: ["dark-mode-switch", "button"], parent: wrapperForSwitchScore, text: "Dark mode (on/off)"});
+    createElement({element: "button", classes: ["score-button", "button"], parent: wrapperForSwitchScore, text: "Score"});
     const selectWrapper = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
     this.createModeSelection(selectWrapper);
     this.createTemplateSelection(selectWrapper);
-    
     const buttonWrapperForStartRestart = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
     const buttonWrapperForContinueSave = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
+    const wrapperForRandomSolution = createElement({element: "div", classes: ["input-wrapper"], parent: userInterface});
+    createElement({element: "button", classes: ["random-button", "button"], parent: wrapperForRandomSolution, text: "Random"});
+    createElement({element: "button", classes: ["solution-button", "button"], parent: wrapperForRandomSolution, text: "Solution"});
     createElement({element: "button", classes: ["restart-button", "button"], parent: buttonWrapperForStartRestart, text: "Restart"});
     createElement({element: "button", classes: ["start-button", "button"], parent: buttonWrapperForStartRestart, text: "Start"});
     createElement({element: "button", classes: ["continue-button", "button"], parent: buttonWrapperForContinueSave, text: "Continue"});
@@ -82,6 +88,25 @@ export class BoardView {
     createElement({classes: ["congrats", "hidden"], element: "div", parent: userInterface, text: "Congratulations!"});
     createElement({classes: ["win-message", "hidden"], element: "div", parent: userInterface, text: "You have solved the puzzle in "});
 
+  }
+
+  createTableScore() {
+    const table = createElement({element: "div", classes: ["table-score"]});
+    if (JSON.parse(localStorage.getItem("score"))) {
+      const save = JSON.parse(localStorage.getItem("score"))[1];
+      for (let i = 0; i < save.length; i += 1) {
+        const score = createElement({element: "div", classes: ["score"], parent: table});
+        createElement({element: "span", classes: [], text: save[i]["solvedPuzzle"], parent: score});
+        createElement({element: "span", classes: [], text: save[i]["difficulty"], parent: score});
+        createElement({element: "span", classes: [], text: save[i]["time"], parent: score});
+      }
+    }
+    return table;
+  }
+
+  createModalWindow(content) {
+    const modal = new Modal();
+    modal.generateModal(content);
   }
 
   createModeSelection(parent) {

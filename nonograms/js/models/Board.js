@@ -1,3 +1,4 @@
+
 export class Board {
   size = 5;
   gameCells = [];
