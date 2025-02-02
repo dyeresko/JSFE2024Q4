@@ -3,166 +3,197 @@ export class BoardController {
   board;
   boardView;
   isDarkMode = false;
-  isGameStarted= false;
+  isGameStarted = false;
   isClickedSolution = false;
   activeStopWatches = [];
-  templates = {5: {
-                1: [[0, 1, 1, 1, 1], [0, 0, 0, 1, 1], [0, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 1, 1, 0, 0]],
-                2: [[1, 1, 0, 0, 0], [1, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 1, 0, 1, 1], [0, 1, 0, 1, 1]],
-                3: [[0, 1, 0, 1, 1], [1, 1, 1, 0, 0], [0, 0, 1, 1, 1], [0, 0, 0, 1, 1], [0, 0, 0, 1, 1]],
-                4: [[1, 0, 1, 1, 1], [0, 0, 1, 1, 1], [0, 0, 0, 0, 1], [1, 0, 0, 0, 1], [1, 1, 1, 0, 0]],
-                5: [[0, 0, 0, 1, 1], [1, 0, 1, 1, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1], [0, 1, 0, 0, 0]]
-              },
-              10: {
-                1: [
-                [1, 1, 0, 0, 0, 0, 0, 1, 1, 0],
-                [0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
-                [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
-                [0, 1, 0, 0, 0, 0, 0, 1, 1, 0],
-                [1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-                [1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-                [1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
-                [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                [1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
-              ],
-                2: [
-                  [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-                  [0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
-                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                  [0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
-                  [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-                  [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-                  [0, 1, 0, 0, 0, 0, 1, 0, 1, 0],
-                  [0, 1, 0, 0, 1, 1, 0, 0, 1, 0],
-                  [0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-                ],
-                3: [
-                  [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
-                  [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
-                  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 1],
-                  [0, 1, 1, 0, 1, 1, 1, 1, 0, 1],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [1, 0, 1, 1, 1, 1, 1, 0, 0, 1],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-                ],
-                4: [
-                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
-                  [1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
-                  [1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
-                  [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
-                  [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
-                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
-                  [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
-                  [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-                  [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
-              ],
-                5: [
-                  [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
-                  [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
-                  [0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
-                  [0, 0, 0, 0, 0, 0, 1, 1, 1, 0],
-                  [0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
-                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-              ]
-              },
-              15: {
-                1: [
-                [1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1],
-                [1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
-                [0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
-                [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1],
-                [0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0],
-                [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0],
-                [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
-                [0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
-                [0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
-                [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
-                [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
-              ],
-                2: [
-                  [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
-                  [0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0],
-                  [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
-                  [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
-                  [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1],
-                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0],
-                  [0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
-                  [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0],
-                  [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0],
-                  [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
-                ],
-                3: [
-                  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
-                  [1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1],
-                  [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1],
-                  [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
-                  [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1],
-                  [1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
-                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
-                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-                ],
-                4:[
-                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-                  [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-                  [1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
-                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
-                  [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
-                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
-                ],
-                5: [
-                  [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
-                  [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
-                  [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0],
-                  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1],
-                  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-                  [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
-                  [1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0],
-                  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-                  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
-                  [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1],
-                  [0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0],
-                  [0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0],
-                  [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1]
-                ]
-              }
-    }
+  templates = {
+    5: {
+      1: [
+        [0, 1, 1, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 1, 0, 0, 0],
+        [1, 1, 1, 0, 0],
+        [1, 1, 1, 0, 0],
+      ],
+      2: [
+        [1, 1, 0, 0, 0],
+        [1, 1, 1, 0, 0],
+        [1, 0, 0, 0, 0],
+        [1, 1, 0, 1, 1],
+        [0, 1, 0, 1, 1],
+      ],
+      3: [
+        [0, 1, 0, 1, 1],
+        [1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 1, 1],
+      ],
+      4: [
+        [1, 0, 1, 1, 1],
+        [0, 0, 1, 1, 1],
+        [0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 1],
+        [1, 1, 1, 0, 0],
+      ],
+      5: [
+        [0, 0, 0, 1, 1],
+        [1, 0, 1, 1, 1],
+        [1, 0, 0, 1, 1],
+        [1, 1, 0, 0, 1],
+        [0, 1, 0, 0, 0],
+      ],
+    },
+    10: {
+      1: [
+        [1, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+        [0, 1, 0, 0, 0, 0, 1, 1, 0, 1],
+        [1, 1, 0, 0, 0, 0, 1, 1, 1, 1],
+        [0, 1, 0, 0, 0, 0, 0, 1, 1, 0],
+        [1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
+      ],
+      2: [
+        [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 1, 0, 0, 1, 1, 1, 0, 0],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+        [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+        [0, 1, 0, 0, 0, 0, 1, 0, 1, 0],
+        [0, 1, 0, 0, 1, 1, 0, 0, 1, 0],
+        [0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+      ],
+      3: [
+        [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+        [0, 0, 1, 0, 1, 0, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 0, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [1, 0, 1, 1, 1, 1, 1, 0, 0, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+      ],
+      4: [
+        [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+        [1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
+        [1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+        [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
+        [0, 1, 1, 1, 1, 0, 1, 1, 1, 0],
+        [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+        [0, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+      ],
+      5: [
+        [0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+        [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 1, 0],
+        [0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+      ],
+    },
+    15: {
+      1: [
+        [1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1],
+        [1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
+        [0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1],
+        [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0],
+        [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1],
+        [0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+        [0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+        [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+      ],
+      2: [
+        [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0],
+        [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+        [0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
+        [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0],
+        [0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0],
+        [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+      ],
+      3: [
+        [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+        [1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+        [1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1],
+        [1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+        [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+        [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      ],
+      4: [
+        [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+        [1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+        [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+        [1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      ],
+      5: [
+        [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+        [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0],
+        [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0],
+        [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+        [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1],
+        [0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0],
+        [0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0],
+        [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
+      ],
+    },
+  };
   constructor(board, boardView) {
     this.board = board;
     this.boardView = boardView;
@@ -174,7 +205,6 @@ export class BoardController {
   setCellToWhite(row, col) {
     this.board.gameCells[row][col] = 0;
   }
-
 
   renderBoardView() {
     this.boardView.renderStartMenu(this.board);
@@ -208,8 +238,11 @@ export class BoardController {
     if (hours < 10) {
       stringHours = "0" + stringHours;
     }
-    stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`
-    let id = setTimeout(() => boardController.startStopWatch(boardController), 1000);
+    stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`;
+    let id = setTimeout(
+      () => boardController.startStopWatch(boardController),
+      1000,
+    );
     boardController.activeStopWatches.push(id);
     return id;
   }
@@ -262,8 +295,8 @@ export class BoardController {
     const cells = document.querySelectorAll(".cell");
     for (const cell of cells) {
       if (cell.classList.contains("white-selected")) {
-          cell.classList.add("dark-selected");
-          cell.classList.remove("white-selected");
+        cell.classList.add("dark-selected");
+        cell.classList.remove("white-selected");
       }
       cell.classList.add("dark-mode-cell");
       cell.classList.remove("white-cell");
@@ -290,8 +323,8 @@ export class BoardController {
     const cells = document.querySelectorAll(".cell");
     for (const cell of cells) {
       if (cell.classList.contains("dark-selected")) {
-          cell.classList.remove("dark-selected");
-          cell.classList.add("white-selected");
+        cell.classList.remove("dark-selected");
+        cell.classList.add("white-selected");
       }
       cell.classList.remove("dark-mode-cell");
       cell.classList.add("white-cell");
@@ -307,25 +340,28 @@ export class BoardController {
   }
 
   darkModeButtonHandler() {
-    document.querySelector(".dark-mode-switch").addEventListener("click", () => {
-      console.log(this.isDarkMode);
-      if (!this.isDarkMode) {
-        this.isDarkMode = true;
-        this.paintBoardToDark();
-      } else {
-        this.isDarkMode = false;
-        this.paintBoardToWhite();
-      }
-    });
+    document
+      .querySelector(".dark-mode-switch")
+      .addEventListener("click", () => {
+        console.log(this.isDarkMode);
+        if (!this.isDarkMode) {
+          this.isDarkMode = true;
+          this.paintBoardToDark();
+        } else {
+          this.isDarkMode = false;
+          this.paintBoardToWhite();
+        }
+      });
   }
 
   startGame() {
     this.darkModeButtonHandler();
-    document.addEventListener("contextmenu", function(event) {
+    document.addEventListener("contextmenu", function (event) {
       event.preventDefault();
     });
     const selectTemplate = document.querySelectorAll(".select-template");
     this.renderBoard(5, this.templates[5][1]);
+    this.updateBoard();
     selectTemplate[0].addEventListener("change", (e) => {
       document.querySelector(".save-button").disabled = false;
       this.isClickedSolution = false;
@@ -341,6 +377,9 @@ export class BoardController {
       } else {
         this.paintBoardToWhite();
       }
+      this.clearStopWatch();
+      this.isGameStarted = false;
+      this.updateBoard();
     });
     selectTemplate[1].addEventListener("change", (e) => {
       document.querySelector(".save-button").disabled = false;
@@ -352,34 +391,18 @@ export class BoardController {
       }
       console.log(+selectTemplate[0].value);
       console.log(e.target.value);
-      this.renderBoard(+selectTemplate[0].value, this.templates[+selectTemplate[0].value][e.target.value]);
+      this.renderBoard(
+        +selectTemplate[0].value,
+        this.templates[+selectTemplate[0].value][e.target.value],
+      );
       if (this.isDarkMode) {
         this.paintBoardToDark();
       } else {
         this.paintBoardToWhite();
       }
-    });
-    document.querySelector(".start-button").addEventListener("click", (e) => {
-      this.isClickedSolution = false;
-      document.querySelector(".save-button").disabled = false;
-      const boardWrapper = document.querySelector(".board-wrapper");
-      if (boardWrapper) {
-        boardWrapper.remove();
-      }
-      this.renderBoard(+selectTemplate[0].value, this.templates[+selectTemplate[0].value][+selectTemplate[1].value]);
-      if (this.isDarkMode) {
-        this.paintBoardToDark();
-      } else {
-        this.paintBoardToWhite();
-      }
-      document.querySelector(".save-button").disabled = false;
-      let sound = new Audio("./sounds/cross.mp3");
-      sound.volume = 0;
-      sound.play();
-      this.isGameStarted = false;
-      this.hideWinMessage();
-      this.updateBoard();
       this.clearStopWatch();
+      this.isGameStarted = false;
+      this.updateBoard();
     });
     document.querySelector(".restart-button").addEventListener("click", (e) => {
       this.isClickedSolution = false;
@@ -388,58 +411,65 @@ export class BoardController {
       if (boardWrapper) {
         boardWrapper.remove();
       }
-      this.renderBoard(+selectTemplate[0].value, this.templates[+selectTemplate[0].value][+selectTemplate[1].value]);
+      this.renderBoard(
+        +selectTemplate[0].value,
+        this.templates[+selectTemplate[0].value][+selectTemplate[1].value],
+      );
       if (this.isDarkMode) {
         this.paintBoardToDark();
       } else {
         this.paintBoardToWhite();
       }
       this.updateBoard();
-      this.isGameStarted = false;
       this.hideWinMessage();
     });
-    document.querySelector(".continue-button").addEventListener("click", (e) => {
-      this.isClickedSolution = false;
-      document.querySelector(".save-button").disabled = false;
-      this.hideWinMessage();
-      this.clearTimeouts();
-      const save = JSON.parse(localStorage.getItem("board"));
-      const boardWrapper = document.querySelector(".board-wrapper");
-      if (boardWrapper) {
-        boardWrapper.remove();
-      }
-      this.renderBoard(save.mode, save.board.templateCells);
-      selectTemplate[0].value = save.mode;
-      selectTemplate[1].value = save.template;
-      if (this.isDarkMode) {
-        this.paintBoardToDark();
-      } else {
-        this.paintBoardToWhite();
-      }
-      const cells = document.querySelectorAll(".game-cell");
-      for (const cell of cells) {
-        const cellRow = +cell.getAttribute("data-row");
-        const cellCol = +cell.getAttribute("data-col");
-        if (save.board.gameCells[cellRow][cellCol] === 1) {
-          this.setCellToBlack(cellRow, cellCol);
-          if (this.isDarkMode) {
-            cell.classList.add("dark-selected");
-          } else {
-            cell.classList.add("white-selected");
-          }
-          cell.classList.add("selected");
+    document
+      .querySelector(".continue-button")
+      .addEventListener("click", (e) => {
+        this.isClickedSolution = false;
+        document.querySelector(".save-button").disabled = false;
+        this.hideWinMessage();
+        this.clearTimeouts();
+        const save = JSON.parse(localStorage.getItem("board"));
+        const boardWrapper = document.querySelector(".board-wrapper");
+        if (boardWrapper) {
+          boardWrapper.remove();
         }
-        for (let i = 0; i < save.crossIndexes.length; i += 1) {
-          if (cellRow === save.crossIndexes[i][0] && cellCol === save.crossIndexes[i][1]) {
-            cell.classList.add("cross");
+        this.renderBoard(save.mode, save.board.templateCells);
+        selectTemplate[0].value = save.mode;
+        selectTemplate[1].value = save.template;
+        if (this.isDarkMode) {
+          this.paintBoardToDark();
+        } else {
+          this.paintBoardToWhite();
+        }
+        const cells = document.querySelectorAll(".game-cell");
+        for (const cell of cells) {
+          const cellRow = +cell.getAttribute("data-row");
+          const cellCol = +cell.getAttribute("data-col");
+          if (save.board.gameCells[cellRow][cellCol] === 1) {
+            this.setCellToBlack(cellRow, cellCol);
+            if (this.isDarkMode) {
+              cell.classList.add("dark-selected");
+            } else {
+              cell.classList.add("white-selected");
+            }
+            cell.classList.add("selected");
+          }
+          for (let i = 0; i < save.crossIndexes.length; i += 1) {
+            if (
+              cellRow === save.crossIndexes[i][0] &&
+              cellCol === save.crossIndexes[i][1]
+            ) {
+              cell.classList.add("cross");
+            }
           }
         }
-      }
-      document.querySelector(".stop-watch").textContent = save.time;
-      this.startStopWatch(this);
-      this.isGameStarted = true;
-      this.updateBoard();
-    })
+        document.querySelector(".stop-watch").textContent = save.time;
+        this.startStopWatch(this);
+        this.isGameStarted = true;
+        this.updateBoard();
+      });
     document.querySelector(".save-button").addEventListener("click", (e) => {
       const cells = document.querySelectorAll(".game-cell");
       const crossIndexes = [];
@@ -450,8 +480,17 @@ export class BoardController {
           crossIndexes.push([cellRow, cellCol]);
         }
       }
-      localStorage.setItem("board",  JSON.stringify({board: this.board, time: document.querySelector(".stop-watch").textContent, crossIndexes: crossIndexes, mode: +selectTemplate[0].value, template: +selectTemplate[1].value},));
-    })
+      localStorage.setItem(
+        "board",
+        JSON.stringify({
+          board: this.board,
+          time: document.querySelector(".stop-watch").textContent,
+          crossIndexes: crossIndexes,
+          mode: +selectTemplate[0].value,
+          template: +selectTemplate[1].value,
+        }),
+      );
+    });
     this.scoreButtonHandler();
     this.randomButtonClickHandler();
     this.solutionButtonHandler();
@@ -460,8 +499,10 @@ export class BoardController {
   solutionButtonHandler() {
     document.querySelector(".solution-button").addEventListener("click", () => {
       document.querySelector(".save-button").disabled = true;
+      this.updateBoard();
       this.isClickedSolution = true;
-      this.clearTimeouts();
+      this.clearStopWatch();
+      this.isGameStarted = false;
       const cells = document.querySelectorAll(".game-cell");
       for (const cell of cells) {
         const cellRow = +cell.getAttribute("data-row");
@@ -505,20 +546,20 @@ export class BoardController {
           this.startStopWatch(this);
           this.isGameStarted = true;
         }
-          const cell = e.target;
-          const cellRow = +cell.getAttribute("data-row");
-          const cellCol = +cell.getAttribute("data-col");
-          this.setCellToWhite(cellRow, cellCol);
-          if (cell.classList.contains("cross")) {
-            cell.classList.remove("cross");
+        const cell = e.target;
+        const cellRow = +cell.getAttribute("data-row");
+        const cellCol = +cell.getAttribute("data-col");
+        this.setCellToWhite(cellRow, cellCol);
+        if (cell.classList.contains("cross")) {
+          cell.classList.remove("cross");
+        } else {
+          if (this.isDarkMode) {
+            cell.classList.remove("dark-selected");
           } else {
-            if (this.isDarkMode) {
-              cell.classList.remove("dark-selected");
-            } else {
-              cell.classList.remove("white-selected");
-            }
-            cell.classList.add("cross");
+            cell.classList.remove("white-selected");
           }
+          cell.classList.add("cross");
+        }
       }
       return false;
     });
@@ -563,9 +604,16 @@ export class BoardController {
           }
         }
       }
-      if (this.isWon()) {
+      if (this.isWon() && !this.isClickedSolution) {
         const selectTemplate = document.querySelectorAll(".select-template");
-        const winInfo = {id: 1, solvedPuzzle: selectTemplate[1].options[selectTemplate[1].selectedIndex].text, difficulty: selectTemplate[0].options[selectTemplate[0].selectedIndex].text, time: document.querySelector(".stop-watch").textContent};
+        const winInfo = {
+          id: 1,
+          solvedPuzzle:
+            selectTemplate[1].options[selectTemplate[1].selectedIndex].text,
+          difficulty:
+            selectTemplate[0].options[selectTemplate[0].selectedIndex].text,
+          time: document.querySelector(".stop-watch").textContent,
+        };
         const save = JSON.parse(localStorage.getItem("score"));
         console.log(save);
         if (save) {
@@ -594,19 +642,23 @@ export class BoardController {
           }
           localStorage.setItem("score", JSON.stringify(save));
         } else {
-          localStorage.setItem("score", JSON.stringify([[winInfo], [winInfo], 1]));
+          localStorage.setItem(
+            "score",
+            JSON.stringify([[winInfo], [winInfo], 1]),
+          );
         }
         document.querySelector(".save-button").disabled = true;
         const levelWinSound = new Audio("./sounds/level-win.mp3");
         levelWinSound.play();
         const winMessage = document.querySelector(".win-message");
-        winMessage.textContent += document.querySelector(".stop-watch").textContent;
+        winMessage.textContent +=
+          document.querySelector(".stop-watch").textContent;
         this.clearStopWatch();
         const congrats = document.querySelector(".congrats");
         congrats.classList.remove("hidden");
         winMessage.classList.remove("hidden");
       }
-    })
+    });
   }
 
   randomButtonClickHandler() {
@@ -624,7 +676,10 @@ export class BoardController {
       const randomTemplateIndex = Math.floor(Math.random() * templates.length);
       selectTemplate[0].value = modes[randomModeIndex];
       selectTemplate[1].value = templates[randomTemplateIndex];
-      this.renderBoard(modes[randomModeIndex], this.templates[modes[randomModeIndex]][templates[randomTemplateIndex]]);
+      this.renderBoard(
+        modes[randomModeIndex],
+        this.templates[modes[randomModeIndex]][templates[randomTemplateIndex]],
+      );
       if (this.isDarkMode) {
         this.paintBoardToDark();
       } else {
@@ -642,4 +697,3 @@ export class BoardController {
     this.gameBoardClickHandler();
   }
 }
-

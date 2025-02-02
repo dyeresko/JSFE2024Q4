@@ -27,16 +27,16 @@ export class Modal {
   }
   closeHandler() {
     this.modalCloseButton.addEventListener("click", (e) => {
-        if (e.target.classList.contains("icon")) {
-            document.querySelector(".overlay").remove();
-            document.documentElement.style.overflowY = "visible";
-        }
+      if (e.target.classList.contains("icon")) {
+        document.querySelector(".overlay").remove();
+        document.documentElement.style.overflowY = "visible";
+      }
     });
     this.overlay.addEventListener("click", (e) => {
-        if (e.target.classList.contains("overlay")) {
-            document.querySelector(".overlay").remove();
-            document.documentElement.style.overflowY = "visible";
-        }
+      if (e.target.classList.contains("overlay")) {
+        document.querySelector(".overlay").remove();
+        document.documentElement.style.overflowY = "visible";
+      }
     });
   }
 }
