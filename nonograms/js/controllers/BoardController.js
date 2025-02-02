@@ -426,49 +426,51 @@ export class BoardController {
     document
       .querySelector(".continue-button")
       .addEventListener("click", (e) => {
-        this.isClickedSolution = false;
-        document.querySelector(".save-button").disabled = false;
-        this.hideWinMessage();
-        this.clearTimeouts();
-        const save = JSON.parse(localStorage.getItem("board"));
-        const boardWrapper = document.querySelector(".board-wrapper");
-        if (boardWrapper) {
-          boardWrapper.remove();
-        }
-        this.renderBoard(save.mode, save.board.templateCells);
-        selectTemplate[0].value = save.mode;
-        selectTemplate[1].value = save.template;
-        if (this.isDarkMode) {
-          this.paintBoardToDark();
-        } else {
-          this.paintBoardToWhite();
-        }
-        const cells = document.querySelectorAll(".game-cell");
-        for (const cell of cells) {
-          const cellRow = +cell.getAttribute("data-row");
-          const cellCol = +cell.getAttribute("data-col");
-          if (save.board.gameCells[cellRow][cellCol] === 1) {
-            this.setCellToBlack(cellRow, cellCol);
-            if (this.isDarkMode) {
-              cell.classList.add("dark-selected");
-            } else {
-              cell.classList.add("white-selected");
-            }
-            cell.classList.add("selected");
+        if (JSON.parse(localStorage.getItem("board"))) {
+          this.isClickedSolution = false;
+          document.querySelector(".save-button").disabled = false;
+          this.hideWinMessage();
+          this.clearTimeouts();
+          const save = JSON.parse(localStorage.getItem("board"));
+          const boardWrapper = document.querySelector(".board-wrapper");
+          if (boardWrapper) {
+            boardWrapper.remove();
           }
-          for (let i = 0; i < save.crossIndexes.length; i += 1) {
-            if (
-              cellRow === save.crossIndexes[i][0] &&
-              cellCol === save.crossIndexes[i][1]
-            ) {
-              cell.classList.add("cross");
+          this.renderBoard(save.mode, save.board.templateCells);
+          selectTemplate[0].value = save.mode;
+          selectTemplate[1].value = save.template;
+          if (this.isDarkMode) {
+            this.paintBoardToDark();
+          } else {
+            this.paintBoardToWhite();
+          }
+          const cells = document.querySelectorAll(".game-cell");
+          for (const cell of cells) {
+            const cellRow = +cell.getAttribute("data-row");
+            const cellCol = +cell.getAttribute("data-col");
+            if (save.board.gameCells[cellRow][cellCol] === 1) {
+              this.setCellToBlack(cellRow, cellCol);
+              if (this.isDarkMode) {
+                cell.classList.add("dark-selected");
+              } else {
+                cell.classList.add("white-selected");
+              }
+              cell.classList.add("selected");
+            }
+            for (let i = 0; i < save.crossIndexes.length; i += 1) {
+              if (
+                cellRow === save.crossIndexes[i][0] &&
+                cellCol === save.crossIndexes[i][1]
+              ) {
+                cell.classList.add("cross");
+              }
             }
           }
+          document.querySelector(".stop-watch").textContent = save.time;
+          this.startStopWatch(this);
+          this.isGameStarted = true;
+          this.updateBoard();
         }
-        document.querySelector(".stop-watch").textContent = save.time;
-        this.startStopWatch(this);
-        this.isGameStarted = true;
-        this.updateBoard();
       });
     document.querySelector(".save-button").addEventListener("click", (e) => {
       const cells = document.querySelectorAll(".game-cell");
