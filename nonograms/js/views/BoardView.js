@@ -106,7 +106,6 @@ export class BoardView {
         } else if (width === 30) {
           tipCell.style.fontSize = `${width - 10}px`;
         }
-        console.log(width);
         cells.push(tipCell);
       }
       for (let j = 0; j < board.tips[0][i].length; j += 1) {
