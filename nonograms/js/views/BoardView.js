@@ -201,6 +201,12 @@ export class BoardView {
       text: "Reset",
     });
     createElement({
+      element: "button",
+      classes: ["sound-button", "button"],
+      parent: buttonWrapperForStartRestart,
+      text: "Sounds (on/off)",
+    });
+    createElement({
       element: "div",
       classes: ["stop-watch"],
       parent: buttonWrapperForStartRestart,

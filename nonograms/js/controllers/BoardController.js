@@ -6,8 +6,7 @@ export class BoardController {
   isGameStarted = false;
   isClickedSolution = false;
   activeStopWatches = [];
-  soundPaths = ["./sounds/cross.mp3", "./sounds/level-win.mp3", "./sounds/empty-cell.mp3", "./sounds/game-cell.mp3"];
-  sounds = [];
+  isSoundOn = false;
   templates = {
     5: {
       1: [
@@ -199,12 +198,7 @@ export class BoardController {
   constructor(board, boardView) {
     this.board = board;
     this.boardView = boardView;
-    for (let i = 0; i < this.soundPaths.length; i += 1) {
-      const audio = new Audio(this.soundPaths[i]);
-      audio.preload = "auto";
-      this.sounds.push(audio);
-    }
-    
+
   }
 
   setCellToBlack(row, col) {
@@ -351,6 +345,7 @@ export class BoardController {
     document
       .querySelector(".dark-mode-switch")
       .addEventListener("click", () => {
+        console.log(this.isDarkMode);
         if (!this.isDarkMode) {
           this.isDarkMode = true;
           this.paintBoardToDark();
@@ -396,6 +391,8 @@ export class BoardController {
       if (boardWrapper) {
         boardWrapper.remove();
       }
+      console.log(+selectTemplate[0].value);
+      console.log(e.target.value);
       this.renderBoard(
         +selectTemplate[0].value,
         this.templates[+selectTemplate[0].value][e.target.value],
@@ -501,6 +498,7 @@ export class BoardController {
     this.scoreButtonHandler();
     this.randomButtonClickHandler();
     this.solutionButtonHandler();
+    this.soundButtonHandler();
   }
 
   solutionButtonHandler() {
@@ -527,15 +525,30 @@ export class BoardController {
     });
   }
 
+  soundButtonHandler() {
+    document.querySelector(".sound-button").addEventListener("click", () => {
+      if (this.isSoundOn) {
+        this.isSoundOn = false;
+      } else {
+        this.isSoundOn = true;
+        const sound = new Audio("./sounds/cross.mp3");
+        sound.volume = 0;
+        sound.play();
+      }
+    })
+  }
+
   scoreButtonHandler() {
     document.querySelector(".score-button").addEventListener("click", () => {
       const tableScore = this.boardView.createTableScore();
       this.boardView.createModalWindow(tableScore);
       if (this.isDarkMode) {
         tableScore.classList.add("dark-table-score");
+        console.log(tableScore);
         tableScore.querySelector(".icon").src = "./svg/dark-cross.svg";
       } else {
         tableScore.classList.add("white-table-score");
+        console.log(tableScore);
         tableScore.querySelector(".icon").src = "./svg/cross.svg";
       }
     });
@@ -544,7 +557,10 @@ export class BoardController {
   gameBoardRightClickHandler() {
     document.querySelector(".board").addEventListener("contextmenu", (e) => {
       if (e.target.classList.contains("game-cell") && !this.isWon() && !this.isClickedSolution) {
-        this.sounds[0].play();
+        if (this.isSoundOn) {
+          const sound = new Audio("./sounds/cross.mp3");
+          sound.play();
+        }
         if (!this.isGameStarted) {
           this.clearTimeouts();
           this.startStopWatch(this);
@@ -582,7 +598,10 @@ export class BoardController {
           const cellRow = +cell.getAttribute("data-row");
           const cellCol = +cell.getAttribute("data-col");
           if (cell.classList.contains("selected")) {
-            this.sounds[3].play();
+            if (this.isSoundOn) {
+              const emptyCellSound = new Audio("./sounds/empty-cell.mp3");
+              emptyCellSound.play();
+            }
             this.setCellToWhite(cellRow, cellCol);
             if (this.isDarkMode) {
               cell.classList.remove("dark-selected");
@@ -592,7 +611,10 @@ export class BoardController {
               cell.classList.remove("selected");
             }
           } else {
-            this.sounds[2].play();
+            if (this.isSoundOn) {
+              const gameCellSound = new Audio("./sounds/game-cell.mp3");
+              gameCellSound.play();
+            }
             cell.classList.remove("cross");
             this.setCellToBlack(cellRow, cellCol);
             if (this.isDarkMode) {
@@ -617,6 +639,7 @@ export class BoardController {
           time: document.querySelector(".stop-watch").textContent,
         };
         const save = JSON.parse(localStorage.getItem("score"));
+        console.log(save);
         if (save) {
           save[2] += 1;
           winInfo.id = save[2];
@@ -649,7 +672,10 @@ export class BoardController {
           );
         }
         document.querySelector(".save-button").disabled = true;
-        this.sounds[1].play();
+        if (this.isSoundOn) {
+          const levelWinSound = new Audio("./sounds/level-win.mp3");
+          levelWinSound.play();
+        }
         const winMessage = document.querySelector(".win-message");
         winMessage.textContent +=
           document.querySelector(".stop-watch").textContent;
