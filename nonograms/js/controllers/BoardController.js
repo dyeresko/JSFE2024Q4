@@ -272,6 +272,9 @@ export class BoardController {
     this.board = new Board(mode, template);
     this.boardView.renderCells(this.board);
     this.boardView.renderTips(this.board);
+    document.querySelector(".board").addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+    });
   }
   clearTimeouts() {
     for (let i = 0; i < this.activeStopWatches.length; i += 1) {
