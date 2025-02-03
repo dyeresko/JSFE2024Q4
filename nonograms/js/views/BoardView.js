@@ -75,6 +75,11 @@ export class BoardView {
         });
         const height = document.querySelector(".game-cell").offsetHeight;
         tipCell.style.height = `${height}px`;
+        if (height === 59) {
+          tipCell.style.fontSize = `${height - 15}px`;
+        } else if (height === 30) {
+          tipCell.style.fontSize = `${height - 10}px`;
+        }
         cells.push(tipCell);
       }
       for (let j = 0; j < board.tips[1][i].length; j += 1) {
@@ -94,8 +99,14 @@ export class BoardView {
           element: "div",
           parent: leftTipGroup,
         });
-        const width = document.querySelector(".game-cell").offsetWidth;
+        const width = +document.querySelector(".game-cell").offsetWidth;
         tipCell.style.width = `${width}px`;
+        if (width === 59) {
+          tipCell.style.fontSize = `${width - 15}px`;
+        } else if (width === 30) {
+          tipCell.style.fontSize = `${width - 10}px`;
+        }
+        console.log(width);
         cells.push(tipCell);
       }
       for (let j = 0; j < board.tips[0][i].length; j += 1) {

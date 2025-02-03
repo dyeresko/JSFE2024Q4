@@ -540,7 +540,7 @@ export class BoardController {
 
   gameBoardRightClickHandler() {
     document.querySelector(".board").addEventListener("contextmenu", (e) => {
-      if (e.target.classList.contains("game-cell")) {
+      if (e.target.classList.contains("game-cell") && !this.isWon() && !this.isClickedSolution) {
         const sound = new Audio("./sounds/cross.mp3");
         sound.play();
         if (!this.isGameStarted) {
