@@ -361,9 +361,6 @@ export class BoardController {
 
   startGame() {
     this.darkModeButtonHandler();
-    document.addEventListener("contextmenu", function (event) {
-      event.preventDefault();
-    });
     const selectTemplate = document.querySelectorAll(".select-template");
     this.renderBoard(5, this.templates[5][1]);
     this.updateBoard();
