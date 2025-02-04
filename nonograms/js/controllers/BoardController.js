@@ -480,10 +480,6 @@ export class BoardController {
       });
     document.querySelector(".save-button").addEventListener("click", (e) => {
       const cells = document.querySelectorAll(".game-cell");
-      if (boardWrapper) {
-        boardWrapper.remove();
-      }
-      this.renderBoard(save.mode, save.board.templateCells);
       const crossIndexes = [];
       for (const cell of cells) {
         const cellRow = +cell.getAttribute("data-row");
