@@ -210,7 +210,7 @@ export class BoardView {
       element: "div",
       classes: ["stop-watch"],
       parent: buttonWrapperForStartRestart,
-      text: "00:00:00",
+      text: "00:00",
     });
     createElement({
       classes: ["congrats", "hidden"],

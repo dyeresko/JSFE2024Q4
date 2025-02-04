@@ -216,8 +216,7 @@ export class BoardController {
   startStopWatch(boardController) {
     const stopWatch = document.querySelector(".stop-watch");
     let hours, minutes, seconds;
-    [hours, minutes, seconds] = stopWatch.textContent.split(":");
-    hours = +hours;
+    [minutes, seconds] = stopWatch.textContent.split(":");
     minutes = +minutes;
     seconds = +seconds;
     seconds += 1;
@@ -229,7 +228,6 @@ export class BoardController {
       hours += 1;
       minutes = 0;
     }
-    let stringHours = hours;
     let stringMinutes = minutes;
     let stringSeconds = seconds;
     if (seconds < 10) {
@@ -238,10 +236,7 @@ export class BoardController {
     if (minutes < 10) {
       stringMinutes = "0" + stringMinutes;
     }
-    if (hours < 10) {
-      stringHours = "0" + stringHours;
-    }
-    stopWatch.textContent = `${stringHours}:${stringMinutes}:${stringSeconds}`;
+    stopWatch.textContent = `${stringMinutes}:${stringSeconds}`;
     let id = setTimeout(
       () => boardController.startStopWatch(boardController),
       1000,
@@ -287,7 +282,7 @@ export class BoardController {
   clearStopWatch() {
     const stopWatch = document.querySelector(".stop-watch");
     this.clearTimeouts();
-    stopWatch.textContent = "00:00:00";
+    stopWatch.textContent = "00:00";
   }
 
   paintBoardToDark() {
