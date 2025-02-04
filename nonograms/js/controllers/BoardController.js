@@ -5,6 +5,7 @@ export class BoardController {
   isDarkMode = false;
   isGameStarted = false;
   isClickedSolution = false;
+  isFinishedGame = false;
   activeStopWatches = [];
   isSoundOn = false;
   templates = {
@@ -269,6 +270,7 @@ export class BoardController {
   }
 
   renderBoard(mode, template) {
+    this.isFinishedGame = false;
     this.board = new Board(mode, template);
     this.boardView.renderCells(this.board);
     this.boardView.renderTips(this.board);
@@ -423,6 +425,8 @@ export class BoardController {
         this.paintBoardToWhite();
       }
       this.updateBoard();
+      this.clearStopWatch();
+      this.isGameStarted = false;
       this.hideWinMessage();
     });
     document
@@ -476,6 +480,10 @@ export class BoardController {
       });
     document.querySelector(".save-button").addEventListener("click", (e) => {
       const cells = document.querySelectorAll(".game-cell");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      this.renderBoard(save.mode, save.board.templateCells);
       const crossIndexes = [];
       for (const cell of cells) {
         const cellRow = +cell.getAttribute("data-row");
@@ -504,6 +512,15 @@ export class BoardController {
   solutionButtonHandler() {
     document.querySelector(".solution-button").addEventListener("click", () => {
       document.querySelector(".save-button").disabled = true;
+      const selectTemplate = document.querySelectorAll(".select-template");
+      const boardWrapper = document.querySelector(".board-wrapper");
+      if (boardWrapper) {
+        boardWrapper.remove();
+      }
+      this.renderBoard(
+        +selectTemplate[0].value,
+        this.templates[+selectTemplate[0].value][+selectTemplate[1].value],
+      );
       this.updateBoard();
       this.isClickedSolution = true;
       this.clearStopWatch();
@@ -628,7 +645,8 @@ export class BoardController {
           }
         }
       }
-      if (this.isWon() && !this.isClickedSolution) {
+      if (this.isWon() && !this.isClickedSolution && !this.isFinishedGame) {
+        this.isFinishedGame = true;
         const selectTemplate = document.querySelectorAll(".select-template");
         const winInfo = {
           id: 1,
