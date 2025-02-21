@@ -1,11 +1,11 @@
-import path from 'path';
-import { merge } from 'webpack-merge';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
-import { CleanWebpackPlugin } from 'clean-webpack-plugin';
-import DotenvWebpackPlugin from 'dotenv-webpack';
+const path = require('path');
+const { merge } = require('webpack-merge');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const DotenvWebpackPlugin = require('dotenv-webpack');
 
 const baseConfig = {
-    entry: path.resolve(path.__dirname, './src/index'),
+    entry: path.resolve(__dirname, './src/index.js'),
     mode: 'development',
     module: {
         rules: [
@@ -13,32 +13,28 @@ const baseConfig = {
                 test: /\.css$/i,
                 use: ['style-loader', 'css-loader'],
             },
-            {
-                test: /\.ts$/i,
-                use: 'ts-loader',
-            },
         ],
     },
     resolve: {
-        extensions: ['.js', '.ts'],
+        extensions: ['.js'],
     },
     output: {
         filename: 'index.js',
-        path: path.resolve(path.__dirname, './dist'),
+        path: path.resolve(__dirname, './dist'),
     },
     plugins: [
         new DotenvWebpackPlugin(),
         new HtmlWebpackPlugin({
-            template: path.resolve(path.__dirname, './src/index.html'),
+            template: path.resolve(__dirname, './src/index.html'),
             filename: 'index.html',
         }),
         new CleanWebpackPlugin(),
     ],
 };
 
-export default ({ mode }) => {
+module.exports = ({ mode }) => {
     const isProductionMode = mode === 'prod';
-    const envConfig = isProductionMode ? import('./webpack.prod.config.js') : import('./webpack.dev.config.js');
+    const envConfig = isProductionMode ? require('./webpack.prod.config') : require('./webpack.dev.config');
 
     return merge(baseConfig, envConfig);
 };

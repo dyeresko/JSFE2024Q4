@@ -36,6 +36,8 @@ export default tseslint.config(
 
     {
         rules: {
+            'no-undef': 'off',
+            '@typescript-eslint/no-require-imports': 'off',
             'no-debugger': 'off',
             'no-console': 'off',
             'class-methods-use-this': 'off',
