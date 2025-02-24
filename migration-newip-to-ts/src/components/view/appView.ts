@@ -15,7 +15,6 @@ export class AppView {
             this.news.draw(values);
         };
         this.drawSources = (data: SourceResponse) => {
-            console.log(data);
             const values = data?.sources ? data?.sources : [];
             this.sources.draw(values);
         };

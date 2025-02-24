@@ -5,7 +5,6 @@ class Sources {
     public draw: DrawFunction<Source[]>;
     constructor() {
         this.draw = (data: Source[]) => {
-            console.log(data);
             const fragment: DocumentFragment = document.createDocumentFragment();
             const sourceItemTemp: HTMLTemplateElement = document.querySelector(
                 '#sourceItemTemp'
