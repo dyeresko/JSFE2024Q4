@@ -1,13 +1,21 @@
-.sources {
+.sources, .categories {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
-    height: 120px;
     overflow: auto;
     align-items: center;
+    justify-content: space-between;
     font:
         300 1em 'Fira Sans',
         sans-serif;
+}
+
+
+
+
+.categories {
+    justify-content: center;
+    overflow: hidden;
 }
 
 .source__item {
@@ -24,6 +32,19 @@
 
 .source__item:hover,
 .source__item:focus {
+    border-color: #3fcc59;
+    color: #69db7e;
+    box-shadow: 0 0.5em 0.5em -0.4em #3fcc59;
+    transform: translateY(-0.25em);
+}
+
+.hidden {
+    display: none;
+}
+
+.tab-selected {
+    pointer-events: none;
+    cursor: default;
     border-color: #3fcc59;
     color: #69db7e;
     box-shadow: 0 0.5em 0.5em -0.4em #3fcc59;
