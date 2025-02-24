@@ -17,7 +17,6 @@ class App {
                 this.controller.getNews(e, (data) => this.view.drawNews(data as ArticleResponse))
             );
             this.controller.getSources((data) => {
-                console.log(data);
                 this.view.drawSources(data as SourceResponse);
             });
         }
