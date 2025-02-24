@@ -44,6 +44,7 @@ class News {
             newsElement.innerHTML = '';
             const modal = new Modal();
             modal.generateModal(fragment);
+            document.documentElement.style.overflowY = 'hidden';
         };
     }
 }

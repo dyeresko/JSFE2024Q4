@@ -30,6 +30,11 @@
     cursor: pointer;
 }
 
+.tab {
+    border: 2px solid gold;
+    color: gold
+}
+
 .source__item:hover,
 .source__item:focus {
     border-color: #3fcc59;
@@ -45,13 +50,45 @@
 .tab-selected {
     pointer-events: none;
     cursor: default;
-    border-color: #3fcc59;
-    color: #69db7e;
-    box-shadow: 0 0.5em 0.5em -0.4em #3fcc59;
+    border-color: gold;
+    color: gold;
+    box-shadow: 0 0.5em 0.5em -0.4em gold;
+    transform: translateY(-0.25em);
+}
+
+.tab:hover,
+.tab:focus {
+    border-color: gold;
+    color: gold;
+    box-shadow: 0 0.5em 0.5em -0.4em gold;
     transform: translateY(-0.25em);
 }
 
 .source__item-name {
     font-weight: 400;
     white-space: nowrap;
+}
+@media screen and (max-width: 768px) {
+    .source__item {
+        padding: 0.5em 1em;
+    }
+    .sources, .categories {
+        font:
+        300 0.8em 'Fira Sans',
+        sans-serif;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .source__item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 60%;
+    }
+    .sources {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 }

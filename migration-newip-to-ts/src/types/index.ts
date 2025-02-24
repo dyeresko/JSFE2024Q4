@@ -188,6 +188,7 @@ export class Modal implements IModal {
                 if (target.classList.contains('overlay')) {
                     const overlayElement: HTMLElement = document.querySelector('.overlay') as HTMLElement;
                     overlayElement.remove();
+                    document.documentElement.style.overflowY = 'visible';
                 }
             }
         });
