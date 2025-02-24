@@ -86,9 +86,9 @@ export interface SourceRequestParams {
     language?: Language;
     country?: Country;
 }
-export interface BaseResponse<T> {
+export interface SourceResponse {
     status: Status;
-    array: T[];
+    sources: Source[];
 }
 export interface ArticlePartialRequestParams {
     sources?: string;
@@ -108,11 +108,9 @@ export interface Article {
     content: string;
 }
 
-export type SourceResponse = BaseResponse<Source>;
-
 export type ArticleParams = ArticlePartialRequestParams & Pick<SourceRequestParams, 'apiKey' | 'category' | 'country'>;
 
-export type articleParams = BaseResponse<Article> & { totalResults: number };
+export type ArticleResponse = Omit<SourceResponse, 'sources'> & { totalResults: number; articles: Article[] };
 
 type SearchField = 'title' | 'description' | 'content';
 type SearchFields = `${SearchField}` | `${SearchField},${SearchField}` | `${SearchField},${SearchField},${SearchField}`;
@@ -133,4 +131,22 @@ export interface EverythingPartialRequestParams {
 }
 export type EverythingRequestParams = EverythingPartialRequestParams & Pick<SourceRequestParams, 'apiKey' | 'language'>;
 
-export type EverythingResponse = BaseResponse<Article> & { totalResults: number };
+export type DrawFunction<T> = (data: T) => void;
+export type ErrorCallback = () => void;
+
+export interface ResponseObject {
+    endpoint: string;
+    options?: Partial<EverythingRequestParams>;
+}
+export type GetRespFunction<T> = (obj: ResponseObject, callback: ErrorCallback | DrawFunction<T>) => void;
+
+export type LoadFunction<T> = (
+    method: string,
+    endpoint: string,
+    callback: ErrorCallback | DrawFunction<T>,
+    options: Partial<EverythingRequestParams>
+) => void;
+
+export type ErrorHandler = (res: Response) => Response;
+
+export type makeUrlFunction = (options: Partial<EverythingRequestParams>, endpoint: string) => string;
