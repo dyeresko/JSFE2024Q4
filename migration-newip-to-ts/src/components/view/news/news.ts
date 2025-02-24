@@ -1,5 +1,5 @@
 import './news.css';
-import { Article, DrawFunction } from '../../../types/index';
+import { Article, DrawFunction, Modal } from '../../../types/index';
 
 class News {
     public draw: DrawFunction<Article[]>;
@@ -36,14 +36,14 @@ class News {
                     newsDescriptionContent.textContent = item.description;
                     const newsReadMoreA: HTMLElement = newsClone.querySelector('.news__read-more a') as HTMLElement;
                     newsReadMoreA.setAttribute('href', item.url);
-
                     fragment.append(newsClone);
                 }
             });
             const newsElement: HTMLElement = document.querySelector('.news') as HTMLElement;
 
             newsElement.innerHTML = '';
-            newsElement.appendChild(fragment);
+            const modal = new Modal();
+            modal.generateModal(fragment);
         };
     }
 }

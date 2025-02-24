@@ -150,3 +150,46 @@ export type LoadFunction<T> = (
 export type ErrorHandler = (res: Response) => Response;
 
 export type makeUrlFunction = (options: Partial<EverythingRequestParams>, endpoint: string) => string;
+
+interface IModal {
+    generateModal: (content: DocumentFragment) => void;
+}
+
+export class Modal implements IModal {
+    private readonly overlay: HTMLElement;
+    private readonly modal: HTMLElement;
+
+    constructor() {
+        this.overlay = document.createElement('div');
+        this.modal = document.createElement('div');
+    }
+
+    public generateModal(content: DocumentFragment) {
+        this.overlay.classList.add('overlay');
+        this.modal.classList.add('modal');
+        this.generateContent(content);
+        this.structureDomElements();
+        this.closeHandler();
+        document.body.append(this.overlay);
+    }
+    private generateContent(content: DocumentFragment) {
+        const spaced = document.createElement('div');
+        spaced.classList.add('spaced');
+        this.modal.append(content);
+        this.modal.append(spaced);
+    }
+    private structureDomElements() {
+        this.overlay.append(this.modal);
+    }
+    private closeHandler() {
+        this.overlay.addEventListener('click', (e) => {
+            const target = e.target as HTMLElement;
+            if (target !== null) {
+                if (target.classList.contains('overlay')) {
+                    const overlayElement: HTMLElement = document.querySelector('.overlay') as HTMLElement;
+                    overlayElement.remove();
+                }
+            }
+        });
+    }
+}
