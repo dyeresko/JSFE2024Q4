@@ -34,6 +34,8 @@ footer .copyright a:hover {
 footer .copyright:before {
     content: '©';
 }
-footer .github {
-    
+footer .year {
+    font-size: 14px;
+    color: white;
+    text-align: center;
 }
