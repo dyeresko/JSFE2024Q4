@@ -1,7 +1,7 @@
-import { ArticleResponse, DrawFunction, SourceResponse } from '../../types/index';
+import { ArticleResponse, DrawFunction, IAppController, SourceResponse } from '../../types/index';
 import AppLoader from './appLoader';
 
-class AppController extends AppLoader {
+class AppController extends AppLoader implements IAppController {
     public getSources(callback: DrawFunction<SourceResponse | ArticleResponse>) {
         this.getResp(
             {

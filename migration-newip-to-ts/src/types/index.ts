@@ -194,3 +194,35 @@ export class Modal implements IModal {
         });
     }
 }
+
+export type CategoryButtonHandler = (element: HTMLElement) => void;
+
+export interface ISources {
+    draw: DrawFunction<Source[]>;
+}
+
+export interface INews {
+    draw: DrawFunction<Article[]>;
+}
+
+export interface IAppView {
+    drawNews: DrawFunction<ArticleResponse>;
+    drawSources: DrawFunction<SourceResponse>;
+}
+
+export interface ILoader {
+    readonly load: LoadFunction<ArticleResponse | SourceResponse>;
+    readonly errorHandler: ErrorHandler;
+    readonly makeUrl: makeUrlFunction;
+    getResp: GetRespFunction<ArticleResponse | SourceResponse>;
+}
+
+export type GetSources = (callback: DrawFunction<SourceResponse | ArticleResponse>) => void;
+export type GetNews = (e: Event, callback: DrawFunction<SourceResponse | ArticleResponse>) => void;
+export interface IAppController {
+    getSources: GetSources;
+    getNews: GetNews;
+}
+export interface IApp {
+    start: () => void;
+}

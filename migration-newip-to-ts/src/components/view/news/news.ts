@@ -1,7 +1,7 @@
 import './news.css';
-import { Article, DrawFunction, Modal } from '../../../types/index';
+import { Article, DrawFunction, INews, Modal } from '../../../types/index';
 
-class News {
+class News implements INews {
     public draw: DrawFunction<Article[]>;
     constructor() {
         this.draw = (data: Article[]) => {

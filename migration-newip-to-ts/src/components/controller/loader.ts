@@ -6,9 +6,10 @@ import {
     LoadFunction,
     ErrorHandler,
     makeUrlFunction,
+    ILoader,
 } from '../../types/index';
 
-class Loader {
+class Loader implements ILoader {
     public readonly load: LoadFunction<ArticleResponse | SourceResponse>;
     public readonly errorHandler: ErrorHandler;
     public readonly makeUrl: makeUrlFunction;

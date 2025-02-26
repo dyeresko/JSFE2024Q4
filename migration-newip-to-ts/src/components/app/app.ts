@@ -10,7 +10,7 @@ class App {
         this.view = new AppView();
     }
 
-    start() {
+    public start() {
         const sources = document.querySelector('.sources');
         if (sources !== null) {
             sources.addEventListener('click', (e) =>

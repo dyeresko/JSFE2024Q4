@@ -1,8 +1,8 @@
-import { ArticleResponse, DrawFunction, SourceResponse } from '../../types/index';
+import { ArticleResponse, DrawFunction, IAppView, SourceResponse } from '../../types/index';
 import News from './news/news';
 import Sources from './sources/sources';
 
-export class AppView {
+export class AppView implements IAppView {
     private readonly news: News;
     private readonly sources: Sources;
     public drawNews: DrawFunction<ArticleResponse>;
