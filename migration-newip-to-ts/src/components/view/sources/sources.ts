@@ -1,7 +1,7 @@
-import { CategoryButtonHandler, DrawFunction, Source } from '../../../types/index';
+import { CategoryButtonHandler, DrawFunction, ISources, Source } from '../../../types/index';
 import './sources.css';
 
-class Sources {
+class Sources implements ISources {
     public draw: DrawFunction<Source[]>;
     private readonly drawCategories: DrawFunction<string[]>;
     private readonly categoryButtonHandler: CategoryButtonHandler;
