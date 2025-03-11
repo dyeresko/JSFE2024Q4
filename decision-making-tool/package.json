@@ -5,11 +5,25 @@
   "license": "ISC",
   "author": "",
   "main": "webpack.base.config.js",
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,json,scss,md}": [
+      "eslint --ext .ts,.js --fix",
+      "prettier --write",
+      "git add"
+    ]
+  },
   "scripts": {
     "start": "webpack serve --open --config ./webpack.config.js --env mode=dev",
     "build": "webpack --config ./webpack.config.js --env mode=prod",
-    "lint": "eslint . --ext .ts"
-},
+    "lint": "eslint . --ext .ts && npx stylelint '**/*.css'",
+    "lint:fix": "eslint . --ext .ts --fix && npx stylelint '**/*.css' --fix",
+    "prepare": "cd .. && husky ./decision-making-tool/.husky"
+  },
   "dependencies": {
     "accepts": "^1.3.8",
     "acorn": "^8.14.1",
@@ -241,6 +255,7 @@
     "kind-of": "^6.0.3",
     "launch-editor": "^2.10.0",
     "levn": "^0.4.1",
+    "lint-staged": "^15.4.3",
     "loader-runner": "^4.3.0",
     "locate-path": "^6.0.0",
     "lodash": "^4.17.21",
@@ -374,10 +389,10 @@
     "spdy": "^4.0.2",
     "spdy-transport": "^3.0.0",
     "statuses": "^2.0.1",
+    "string_decoder": "^1.3.0",
     "string.prototype.trim": "^1.2.10",
     "string.prototype.trimend": "^1.0.9",
     "string.prototype.trimstart": "^1.0.8",
-    "string_decoder": "^1.3.0",
     "strip-ansi": "^6.0.1",
     "strip-bom": "^3.0.0",
     "strip-json-comments": "^3.1.1",
@@ -440,8 +455,12 @@
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-prettier": "^5.2.3",
     "html-webpack-plugin": "^5.6.3",
+    "husky": "^9.1.7",
     "prettier": "^3.5.3",
     "style-loader": "^4.0.0",
+    "stylelint": "^16.15.0",
+    "stylelint-config-standard": "^37.0.0",
+    "stylelint-config-standard-scss": "^14.0.0",
     "ts-loader": "^9.5.2",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.26.1",
