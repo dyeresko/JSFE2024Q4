@@ -15,7 +15,7 @@
     "*.{ts,json,scss,md}": [
       "eslint --ext .ts,.js --fix",
       "prettier --write",
-      "npx stylelint '**/*.css' --fix",
+      "stylelint 'src/**/*.{css,scss}'",
       "git add"
     ]
   },
