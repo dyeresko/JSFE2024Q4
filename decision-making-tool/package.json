@@ -5,6 +5,7 @@
   "license": "ISC",
   "author": "",
   "main": "webpack.base.config.js",
+  "type": "module",
   "husky": {
     "hooks": {
       "pre-commit": "lint-staged"
@@ -14,15 +15,17 @@
     "*.{ts,json,scss,md}": [
       "eslint --ext .ts,.js --fix",
       "prettier --write",
+      "npx stylelint '**/*.css' --fix",
       "git add"
     ]
   },
   "scripts": {
     "start": "webpack serve --open --config ./webpack.config.js --env mode=dev",
     "build": "webpack --config ./webpack.config.js --env mode=prod",
-    "lint": "eslint . --ext .ts && npx stylelint '**/*.css'",
-    "lint:fix": "eslint . --ext .ts --fix && npx stylelint '**/*.css' --fix",
-    "prepare": "cd .. && husky ./decision-making-tool/.husky"
+    "lint": "eslint . --ext .ts",
+    "prepare": "cd .. && husky ./decision-making-tool/.husky",
+    "format": "prettier --write .",
+    "stylelint": "npx stylelint '**/*.css'"
   },
   "dependencies": {
     "accepts": "^1.3.8",
@@ -456,11 +459,13 @@
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-prettier": "^5.2.3",
+    "eslint-plugin-unicorn": "^57.0.0",
     "html-webpack-plugin": "^5.6.3",
     "husky": "^9.1.7",
     "prettier": "^3.5.3",
     "style-loader": "^4.0.0",
     "stylelint": "^16.15.0",
+    "stylelint-config-clean-order": "^7.0.0",
     "stylelint-config-standard": "^37.0.0",
     "stylelint-config-standard-scss": "^14.0.0",
     "ts-loader": "^9.5.2",
