@@ -1,13 +1,13 @@
 import { Option } from './Option';
 
-type addType = (title: string, weight: number) => void;
+type addType = (title: string, weight: string) => void;
 type removeType = (id: number) => void;
 type clearType = () => void;
 type getOptions = () => Option[];
 type joinType = (options: Option[]) => void;
 
 interface IOptionList {
-  options: Option[];
+  list: Option[];
   add: addType;
   remove: removeType;
   clear: clearType;
@@ -16,23 +16,23 @@ interface IOptionList {
 }
 
 export class OptionList implements IOptionList {
-  public options: Option[];
+  public list: Option[];
   constructor() {
-    this.options = [];
+    this.list = [];
   }
-  public add(title: string, weight: number): void {
-    this.options.push(new Option(this.options.length, title, weight));
+  public add(title: string, weight: string): void {
+    this.list.push(new Option(this.list.length + 1, title, weight));
   }
   public remove(id: number): void {
-    this.options = this.options.filter((option) => option.id !== id);
+    this.list = this.list.filter((option) => option.id !== id);
   }
   public clear(): void {
-    this.options = [];
+    this.list = [];
   }
   public getOptions(): Option[] {
-    return this.options;
+    return this.list;
   }
   public join(options: Option[]): void {
-    this.options = this.options.concat(options);
+    this.list = this.list.concat(options);
   }
 }

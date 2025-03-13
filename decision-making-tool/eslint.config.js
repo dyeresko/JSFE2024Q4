@@ -64,5 +64,5 @@ export default tseslint.config(
       'class-methods-use-this': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
     },
-  },
+  }
 );
