@@ -1,4 +1,6 @@
 import type { ListController } from '../../controller/ListController';
+import { Modal } from '../../model/Modal/Modal';
+import { createButton, createElement, createInput } from '../../utils/utils';
 
 export class ListView {
   private controller: ListController;
@@ -9,18 +11,58 @@ export class ListView {
     this.list = createElement({ element: 'ul', classes: ['option-list'] });
     this.main = createElement({ element: 'main', classes: ['main'] });
   }
+  public update(): void {
+    this.list.remove();
+    this.list = createElement({ element: 'ul', classes: ['option-list'] });
+    this.drawOptionList();
+  }
+
+  public drawModal(): void {
+    const modal = new Modal();
+    modal.generateModal(this.getModalContent(modal));
+    addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') {
+        modal.closeModal();
+      }
+    });
+  }
   public draw(): void {
     document.body.append(this.main);
     this.drawOptionList();
     this.drawButtons();
   }
-  public update(): void {
-    this.list.parentNode?.removeChild(this.list);
-    this.list = createElement({ element: 'ul', classes: ['option-list'] });
-    this.drawOptionList();
-  }
   private drawButtons(): void {
     this.drawAddButton();
+    this.drawPasteButton();
+  }
+
+  private getModalContent(modal: Modal): HTMLElement {
+    const modalContent = createElement({ element: 'div', classes: ['modal-content'] });
+    const rows = 12;
+    const cols = 64;
+    const textArea = document.createElement('textarea');
+    textArea.rows = rows;
+    textArea.cols = cols;
+    textArea.placeholder =
+      'Paste a list of new options in a CSV-like format:\ntitle,1                 -> | title                 | 1 |\ntitle with whitespace,2 -> | title with whitespace | 2 |\ntitle , with , commas,3 -> | title , with , commas | 3 |\ntitle with "quotes",4   -> | title with "quotes"   | 4 |';
+    textArea.name = 'table';
+    modalContent.append(textArea);
+    const cancelButton = createButton({ classes: ['ui-button', 'cancel'], parent: modalContent, text: 'Cancel' });
+    cancelButton.addEventListener('click', () => modal.removeOverlay('cancel', cancelButton));
+    const confirmButton = createButton({ classes: ['ui-button', 'confirm'], parent: modalContent, text: 'Confirm' });
+    confirmButton.addEventListener('click', () => {
+      this.controller.handleConfirmModalClick(textArea.value, modal);
+    });
+    return modalContent;
+  }
+  private drawPasteButton(): void {
+    const addButton = createButton({
+      element: 'button',
+      classes: ['ui-button', 'paste-list-button'],
+      parent: this.main,
+      text: 'Paste List',
+    });
+    addButton.addEventListener('click', () => this.controller.handlePasteListClick());
   }
 
   private drawAddButton(): void {
@@ -69,69 +111,4 @@ export class ListView {
     }
     this.main.prepend(this.list);
   }
-}
-
-interface Params {
-  id?: string;
-  element: string;
-  text?: string;
-  classes: string[];
-  parent?: HTMLElement;
-  type?: string;
-  value?: string;
-  placeholder?: string;
-  name?: string;
-}
-
-function addGenericAttributes(element: HTMLElement, params: Params): void {
-  if (params.text) {
-    element.textContent = params.text;
-  }
-  if (params.classes) {
-    for (let i = 0; i < params.classes.length; i += 1) {
-      element.classList.add(params.classes[i]);
-    }
-  }
-  if (params.parent) {
-    params.parent.append(element);
-  }
-  if (params.id) {
-    element.id = params.id;
-  }
-}
-
-function createButton(params: Params): HTMLButtonElement {
-  const element: HTMLButtonElement = document.createElement('button');
-  addGenericAttributes(element, params);
-  if (params.value) {
-    element.value = params.value;
-  }
-  if (params.name) {
-    element.name = params.name;
-  }
-  return element;
-}
-
-function createInput(params: Params): HTMLInputElement {
-  const element: HTMLInputElement = document.createElement('input');
-  addGenericAttributes(element, params);
-  if (params.type) {
-    element.type = params.type;
-  }
-  if (params.value) {
-    element.value = params.value;
-  }
-  if (params.placeholder) {
-    element.placeholder = params.placeholder;
-  }
-  if (params.name) {
-    element.name = params.name;
-  }
-  return element;
-}
-
-function createElement(params: Params): HTMLElement {
-  const element: HTMLElement = document.createElement(params.element);
-  addGenericAttributes(element, params);
-  return element;
 }

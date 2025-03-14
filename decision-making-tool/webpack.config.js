@@ -6,7 +6,6 @@ import DotenvWebpackPlugin from 'dotenv-webpack';
 import devConfig from './webpack.dev.config.js';
 import prodConfig from './webpack.prod.config.js';
 
-
 const baseConfig = {
   entry: path.resolve(import.meta.dirname, './src/index.ts'),
   mode: 'development',

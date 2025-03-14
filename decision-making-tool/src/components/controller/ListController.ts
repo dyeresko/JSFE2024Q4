@@ -1,5 +1,7 @@
 import { ListView } from '../view/list/ListView';
 import { OptionList } from '../model/OptionList';
+import { Option } from '../model/Option';
+import type { Modal } from '../model/Modal/Modal';
 
 type handleAddOptionClickType = (title: string, weight: string) => void;
 type handleDeleteOptionClickType = (id: number) => void;
@@ -7,6 +9,8 @@ type handleDeleteOptionClickType = (id: number) => void;
 interface IListController {
   handleAddOptionClick: handleAddOptionClickType;
   handleDeleteOptionClick: handleDeleteOptionClickType;
+  handlePasteListClick: () => void;
+  handleConfirmModalClick: (textToProcess: string, modal: Modal) => void;
 }
 
 export class ListController implements IListController {
@@ -29,6 +33,27 @@ export class ListController implements IListController {
         console.error('Invalid options data');
       }
     }
+  }
+  public handleConfirmModalClick(textToProcess: string, modal: Modal): void {
+    const splittedText = textToProcess.split('\n');
+    const optionsToJoin: Option[] = [];
+    for (let i = 0; i < splittedText.length; i++) {
+      const lastIndexOfStringLine = splittedText[i].lastIndexOf(',');
+      if (lastIndexOfStringLine !== -1) {
+        const title = splittedText[i].slice(0, lastIndexOfStringLine);
+        const weight = splittedText[i].slice(lastIndexOfStringLine + 1);
+        if (isNaN(parseInt(weight)) && weight !== '') {
+          continue;
+        }
+        optionsToJoin.push(new Option(this.options.list.length + 1 + optionsToJoin.length, title, weight));
+      }
+    }
+    this.options.join(optionsToJoin);
+    modal.closeModal();
+    this.view.update();
+  }
+  public handlePasteListClick(): void {
+    this.view.drawModal();
   }
   public handleDeleteOptionClick(id: number): void {
     this.options.remove(id);
