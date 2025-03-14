@@ -55,6 +55,17 @@ export class ListView {
         this.controller.handleClearListClick();
       }
     );
+    this.drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'save-list-button'],
+        parent: this.main,
+        text: 'Save List to file',
+      }),
+      () => {
+        this.controller.handleSaveListClick();
+      }
+    );
   }
 
   private drawButton(button: HTMLButtonElement, handler: () => void): void {
@@ -80,7 +91,7 @@ export class ListView {
       id.classList.add('id');
       id.textContent = `#${optionId}`;
       listItem.append(id);
-      createInput({
+      const titleInput = createInput({
         element: 'input',
         classes: ['title'],
         id: `option-#${optionId}`,
@@ -89,14 +100,21 @@ export class ListView {
         name: 'title',
         parent: listItem,
       });
-      createInput({
+      titleInput.addEventListener('input', () =>
+        this.controller.handleTitleInput(titleInput.value, this.controller.options.list[i])
+      );
+      const weightInput = createInput({
         element: 'input',
         classes: ['weight'],
         value: `${this.controller.options.list[i].weight}`,
         placeholder: 'Weight',
         name: 'weight',
         parent: listItem,
+        type: 'number',
       });
+      weightInput.addEventListener('input', () =>
+        this.controller.handleWeightInput(weightInput.value, this.controller.options.list[i])
+      );
       const deleteButton = createButton({
         element: 'button',
         classes: ['ui-button'],

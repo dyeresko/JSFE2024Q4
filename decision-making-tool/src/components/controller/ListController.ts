@@ -10,6 +10,10 @@ interface IListController {
   handleAddOptionClick: handleAddOptionClickType;
   handleDeleteOptionClick: handleDeleteOptionClickType;
   handlePasteListClick: () => void;
+  handleClearListClick: () => void;
+  handleSaveListClick: () => void;
+  handleTitleInput: (title: string, option: Option) => void;
+  handleWeightInput: (weight: string, option: Option) => void;
   handleConfirmModalClick: (textToProcess: string, modal: Modal) => void;
 }
 
@@ -34,6 +38,27 @@ export class ListController implements IListController {
       }
     }
   }
+
+  public handleTitleInput(title: string, option: Option): void {
+    option.title = title;
+    this.addOptionsToLocalStorage();
+  }
+  public handleWeightInput(weight: string, option: Option): void {
+    option.weight = weight;
+    this.addOptionsToLocalStorage();
+  }
+  public handleSaveListClick(): void {
+    const jsonString = JSON.stringify(this.options, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'data.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+  }
+
   public handleConfirmModalClick(textToProcess: string, modal: Modal): void {
     const splittedText = textToProcess.split('\n');
     const optionsToJoin: Option[] = [];
