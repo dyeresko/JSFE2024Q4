@@ -15,8 +15,8 @@ export class ListView {
     this.drawButtons();
   }
   public update(): void {
+    this.list.parentNode?.removeChild(this.list);
     this.list = createElement({ element: 'ul', classes: ['option-list'] });
-    console.log('updating');
     this.drawOptionList();
   }
   private drawButtons(): void {
@@ -65,7 +65,7 @@ export class ListView {
         parent: listItem,
       });
     }
-    this.main.append(this.list);
+    this.main.prepend(this.list);
   }
 }
 

@@ -6,6 +6,7 @@ export class App {
   constructor() {
     this.controller = new ListController();
     this.view = new ListView(this.controller);
+    this.controller.view = this.view;
   }
   public start(): void {
     this.view.draw();
