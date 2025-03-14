@@ -33,36 +33,32 @@ export class ListView {
   }
   private drawButtons(): void {
     this.drawAddButton();
-    this.drawPasteButton();
+    this.drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'paste-list-button'],
+        parent: this.main,
+        text: 'Paste List',
+      }),
+      () => {
+        this.controller.handlePasteListClick();
+      }
+    );
+    this.drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'clear-list-button'],
+        parent: this.main,
+        text: 'Clear List',
+      }),
+      () => {
+        this.controller.handleClearListClick();
+      }
+    );
   }
 
-  private getModalContent(modal: Modal): HTMLElement {
-    const modalContent = createElement({ element: 'div', classes: ['modal-content'] });
-    const rows = 12;
-    const cols = 64;
-    const textArea = document.createElement('textarea');
-    textArea.rows = rows;
-    textArea.cols = cols;
-    textArea.placeholder =
-      'Paste a list of new options in a CSV-like format:\ntitle,1                 -> | title                 | 1 |\ntitle with whitespace,2 -> | title with whitespace | 2 |\ntitle , with , commas,3 -> | title , with , commas | 3 |\ntitle with "quotes",4   -> | title with "quotes"   | 4 |';
-    textArea.name = 'table';
-    modalContent.append(textArea);
-    const cancelButton = createButton({ classes: ['ui-button', 'cancel'], parent: modalContent, text: 'Cancel' });
-    cancelButton.addEventListener('click', () => modal.removeOverlay('cancel', cancelButton));
-    const confirmButton = createButton({ classes: ['ui-button', 'confirm'], parent: modalContent, text: 'Confirm' });
-    confirmButton.addEventListener('click', () => {
-      this.controller.handleConfirmModalClick(textArea.value, modal);
-    });
-    return modalContent;
-  }
-  private drawPasteButton(): void {
-    const addButton = createButton({
-      element: 'button',
-      classes: ['ui-button', 'paste-list-button'],
-      parent: this.main,
-      text: 'Paste List',
-    });
-    addButton.addEventListener('click', () => this.controller.handlePasteListClick());
+  private drawButton(button: HTMLButtonElement, handler: () => void): void {
+    button.addEventListener('click', () => handler());
   }
 
   private drawAddButton(): void {
@@ -110,5 +106,24 @@ export class ListView {
       deleteButton.addEventListener('click', () => this.controller.handleDeleteOptionClick(optionId));
     }
     this.main.prepend(this.list);
+  }
+  private getModalContent(modal: Modal): HTMLElement {
+    const modalContent = createElement({ element: 'div', classes: ['modal-content'] });
+    const rows = 12;
+    const cols = 64;
+    const textArea = document.createElement('textarea');
+    textArea.rows = rows;
+    textArea.cols = cols;
+    textArea.placeholder =
+      'Paste a list of new options in a CSV-like format:\ntitle,1                 -> | title                 | 1 |\ntitle with whitespace,2 -> | title with whitespace | 2 |\ntitle , with , commas,3 -> | title , with , commas | 3 |\ntitle with "quotes",4   -> | title with "quotes"   | 4 |';
+    textArea.name = 'table';
+    modalContent.append(textArea);
+    const cancelButton = createButton({ classes: ['ui-button', 'cancel'], parent: modalContent, text: 'Cancel' });
+    cancelButton.addEventListener('click', () => modal.removeOverlay('cancel', cancelButton));
+    const confirmButton = createButton({ classes: ['ui-button', 'confirm'], parent: modalContent, text: 'Confirm' });
+    confirmButton.addEventListener('click', () => {
+      this.controller.handleConfirmModalClick(textArea.value, modal);
+    });
+    return modalContent;
   }
 }

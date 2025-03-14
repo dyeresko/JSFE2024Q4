@@ -52,6 +52,11 @@ export class ListController implements IListController {
     modal.closeModal();
     this.view.update();
   }
+  public handleClearListClick(): void {
+    this.options.clear();
+    this.addOptionsToLocalStorage();
+    this.view.update();
+  }
   public handlePasteListClick(): void {
     this.view.drawModal();
   }
