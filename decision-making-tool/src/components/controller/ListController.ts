@@ -2,9 +2,11 @@ import { ListView } from '../view/list/ListView';
 import { OptionList } from '../model/OptionList';
 
 type handleAddOptionClickType = (title: string, weight: string) => void;
+type handleDeleteOptionClickType = (id: number) => void;
 
 interface IListController {
   handleAddOptionClick: handleAddOptionClickType;
+  handleDeleteOptionClick: handleDeleteOptionClickType;
 }
 
 export class ListController implements IListController {
@@ -27,6 +29,11 @@ export class ListController implements IListController {
         console.error('Invalid options data');
       }
     }
+  }
+  public handleDeleteOptionClick(id: number): void {
+    this.options.remove(id);
+    this.addOptionsToLocalStorage();
+    this.view.update();
   }
   public handleAddOptionClick(title: string, weight: string): void {
     this.options.add(title, weight);

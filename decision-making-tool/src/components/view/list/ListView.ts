@@ -35,16 +35,17 @@ export class ListView {
 
   private drawOptionList(): void {
     for (let i = 0; i < this.controller.options.list.length; i++) {
+      const optionId = this.controller.options.list[i].id;
       const listItem: HTMLElement = createElement({ element: 'li', classes: ['option'], parent: this.list });
       const id: HTMLLabelElement = document.createElement('label');
-      id.htmlFor = `option-#${this.controller.options.list[i].id}`;
+      id.htmlFor = `option-#${optionId}`;
       id.classList.add('id');
-      id.textContent = `#${this.controller.options.list[i].id}`;
+      id.textContent = `#${optionId}`;
       listItem.append(id);
       createInput({
         element: 'input',
         classes: ['title'],
-        id: `option-#${this.controller.options.list[i].id}`,
+        id: `option-#${optionId}`,
         value: `${this.controller.options.list[i].title}`,
         placeholder: 'Title',
         name: 'title',
@@ -58,12 +59,13 @@ export class ListView {
         name: 'weight',
         parent: listItem,
       });
-      createButton({
+      const deleteButton = createButton({
         element: 'button',
         classes: ['ui-button'],
         text: 'Delete',
         parent: listItem,
       });
+      deleteButton.addEventListener('click', () => this.controller.handleDeleteOptionClick(optionId));
     }
     this.main.prepend(this.list);
   }
