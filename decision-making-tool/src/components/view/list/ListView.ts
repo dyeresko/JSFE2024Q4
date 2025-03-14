@@ -17,9 +17,13 @@ export class ListView {
     this.drawOptionList();
   }
 
-  public drawModal(): void {
+  public drawModal(modalType: string): void {
     const modal = new Modal();
-    modal.generateModal(this.getModalContent(modal));
+    if (modalType === 'paste') {
+      modal.generateModal(this.getModalContent(modal));
+    } else if (modalType === 'error') {
+      modal.generateModal(this.getErrorModalContent(modal));
+    }
     addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
         modal.closeModal();
@@ -33,6 +37,30 @@ export class ListView {
   }
   private drawButtons(): void {
     this.drawAddButton();
+    this.drawPasteButton();
+    this.drawClearButton();
+    this.drawSaveButton();
+    this.drawLoadButton();
+  }
+
+  private drawButton(button: HTMLButtonElement, handler: () => void): void {
+    button.addEventListener('click', () => handler());
+  }
+
+  private drawLoadButton(): void {
+    this.drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'load-list-button'],
+        parent: this.main,
+        text: 'Load List from file',
+      }),
+      () => {
+        this.controller.handleLoadListClick();
+      }
+    );
+  }
+  private drawPasteButton(): void {
     this.drawButton(
       createButton({
         element: 'button',
@@ -44,6 +72,8 @@ export class ListView {
         this.controller.handlePasteListClick();
       }
     );
+  }
+  private drawClearButton(): void {
     this.drawButton(
       createButton({
         element: 'button',
@@ -55,6 +85,8 @@ export class ListView {
         this.controller.handleClearListClick();
       }
     );
+  }
+  private drawSaveButton(): void {
     this.drawButton(
       createButton({
         element: 'button',
@@ -67,11 +99,6 @@ export class ListView {
       }
     );
   }
-
-  private drawButton(button: HTMLButtonElement, handler: () => void): void {
-    button.addEventListener('click', () => handler());
-  }
-
   private drawAddButton(): void {
     const addButton = createButton({
       element: 'button',
@@ -125,6 +152,22 @@ export class ListView {
     }
     this.main.prepend(this.list);
   }
+
+  private getErrorModalContent(modal: Modal): HTMLElement {
+    const modalContent = createElement({ element: 'div', classes: ['modal-error-content'] });
+    const errorContent = createElement({ element: 'div', classes: ['error-content'], parent: modalContent });
+    errorContent.textContent = 'Wrong JSON format!';
+    const cancelButton = this.getCancelButton(modal, 'Close');
+    modalContent.append(cancelButton);
+    return modalContent;
+  }
+
+  private getCancelButton(modal: Modal, text: string): HTMLButtonElement {
+    const cancelButton = createButton({ classes: ['ui-button', text], text: text });
+    cancelButton.addEventListener('click', () => modal.removeOverlay(text, cancelButton));
+    return cancelButton;
+  }
+
   private getModalContent(modal: Modal): HTMLElement {
     const modalContent = createElement({ element: 'div', classes: ['modal-content'] });
     const rows = 12;
@@ -136,8 +179,7 @@ export class ListView {
       'Paste a list of new options in a CSV-like format:\ntitle,1                 -> | title                 | 1 |\ntitle with whitespace,2 -> | title with whitespace | 2 |\ntitle , with , commas,3 -> | title , with , commas | 3 |\ntitle with "quotes",4   -> | title with "quotes"   | 4 |';
     textArea.name = 'table';
     modalContent.append(textArea);
-    const cancelButton = createButton({ classes: ['ui-button', 'cancel'], parent: modalContent, text: 'Cancel' });
-    cancelButton.addEventListener('click', () => modal.removeOverlay('cancel', cancelButton));
+    modalContent.append(this.getCancelButton(modal, 'Cancel'));
     const confirmButton = createButton({ classes: ['ui-button', 'confirm'], parent: modalContent, text: 'Confirm' });
     confirmButton.addEventListener('click', () => {
       this.controller.handleConfirmModalClick(textArea.value, modal);

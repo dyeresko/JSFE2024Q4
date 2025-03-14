@@ -12,6 +12,7 @@ interface IListController {
   handlePasteListClick: () => void;
   handleClearListClick: () => void;
   handleSaveListClick: () => void;
+  handleLoadListClick: () => void;
   handleTitleInput: (title: string, option: Option) => void;
   handleWeightInput: (weight: string, option: Option) => void;
   handleConfirmModalClick: (textToProcess: string, modal: Modal) => void;
@@ -38,7 +39,41 @@ export class ListController implements IListController {
       }
     }
   }
-
+  public handleLoadListClick(): void {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'application/json';
+    fileInput.addEventListener('change', (event) => {
+      if (event.target instanceof HTMLInputElement) {
+        const files = event.target.files;
+        if (files && files.length > 0) {
+          const file = files[0];
+          if (file.type === 'application/json') {
+            const reader = new FileReader();
+            reader.readAsText(file);
+            reader.onload = (e: ProgressEvent<FileReader>): void => {
+              if (e.target instanceof FileReader) {
+                const jsonString = e.target.result;
+                if (typeof jsonString === 'string') {
+                  try {
+                    const parsed: unknown = JSON.parse(jsonString);
+                    if (this.isOptions(parsed)) {
+                      this.options = parsed;
+                      this.addOptionsToLocalStorage();
+                      this.view.update();
+                    }
+                  } catch {
+                    this.view.drawModal('error');
+                  }
+                }
+              }
+            };
+          }
+        }
+      }
+    });
+    fileInput.click();
+  }
   public handleTitleInput(title: string, option: Option): void {
     option.title = title;
     this.addOptionsToLocalStorage();
@@ -53,7 +88,7 @@ export class ListController implements IListController {
 
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'data.json';
+    a.download = 'options.json';
     document.body.append(a);
     a.click();
     a.remove();
@@ -83,7 +118,7 @@ export class ListController implements IListController {
     this.view.update();
   }
   public handlePasteListClick(): void {
-    this.view.drawModal();
+    this.view.drawModal('paste');
   }
   public handleDeleteOptionClick(id: number): void {
     this.options.remove(id);
