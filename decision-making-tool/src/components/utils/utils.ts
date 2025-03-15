@@ -67,3 +67,7 @@ export function createElement(params: Params): HTMLElement {
   addGenericAttributes(element, params);
   return element;
 }
+
+export function drawButton(button: HTMLButtonElement, handler: () => void): void {
+  button.addEventListener('click', () => handler());
+}

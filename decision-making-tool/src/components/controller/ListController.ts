@@ -1,4 +1,4 @@
-import { ListView } from '../view/list/ListView';
+import type { ListView } from '../view/list/ListView';
 import { OptionList } from '../model/OptionList';
 import { Option } from '../model/Option';
 import type { Modal } from '../model/Modal/Modal';
@@ -19,17 +19,15 @@ interface IListController {
 }
 
 export class ListController implements IListController {
-  public view: ListView;
+  public view!: ListView;
   public options: OptionList;
   constructor() {
     const optionsString: string = localStorage.getItem('options') ?? 'null';
-    this.view = new ListView(this);
     if (optionsString === 'null') {
       this.options = new OptionList();
       this.options.add('', '');
     } else {
       const parsed: unknown = JSON.parse(optionsString);
-      console.log(parsed);
       if (this.isOptions(parsed)) {
         this.options = new OptionList();
         this.options.list = parsed.list;
@@ -39,6 +37,23 @@ export class ListController implements IListController {
       }
     }
   }
+
+  public handleStartClick(): void {
+    let count = 0;
+    if (this.options.list.length > 1) {
+      for (let i = 0; i < this.options.list.length; i++) {
+        if (this.options.list[i].title !== '' && this.options.list[i].weight !== '') {
+          count++;
+        }
+        if (count > 1) {
+          window.location.hash = '/wheel';
+          return;
+        }
+      }
+    }
+    this.view.drawModal('startError');
+  }
+
   public handleLoadListClick(): void {
     const fileInput = document.createElement('input');
     fileInput.type = 'file';

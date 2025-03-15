@@ -1,15 +1,19 @@
+import type { Router } from '../../router/Router';
 import type { ListController } from '../../controller/ListController';
 import { Modal } from '../../model/Modal/Modal';
 import { createButton, createElement, createInput } from '../../utils/utils';
+import { drawButton } from '../../utils/utils';
 
 export class ListView {
+  public main: HTMLElement;
+  public router: Router;
   private controller: ListController;
   private list: HTMLElement;
-  private main: HTMLElement;
-  constructor(controller: ListController) {
+  constructor(controller: ListController, router: Router) {
     this.controller = controller;
     this.list = createElement({ element: 'ul', classes: ['option-list'] });
-    this.main = createElement({ element: 'main', classes: ['main'] });
+    this.router = router;
+    this.main = router.main;
   }
   public update(): void {
     this.list.remove();
@@ -22,7 +26,20 @@ export class ListView {
     if (modalType === 'paste') {
       modal.generateModal(this.getModalContent(modal));
     } else if (modalType === 'error') {
-      modal.generateModal(this.getErrorModalContent(modal));
+      const paragraph = document.createElement('p');
+      paragraph.textContent = 'Incorrect JSON';
+      modal.generateModal(this.getErrorModalContent(modal, paragraph));
+    } else if (modalType === 'startError') {
+      const paragraph = document.createElement('p');
+      const text1 = document.createTextNode('Please add at least 2 valid options.');
+      const lineBreak = document.createElement('br');
+      const text2 = document.createTextNode(
+        'An option is considered valid if its title is not empty and its weight is greater than 0'
+      );
+      paragraph.append(text1);
+      paragraph.append(lineBreak);
+      paragraph.append(text2);
+      modal.generateModal(this.getErrorModalContent(modal, paragraph));
     }
     addEventListener('keydown', (e) => {
       if (e.code === 'Escape') {
@@ -41,14 +58,23 @@ export class ListView {
     this.drawClearButton();
     this.drawSaveButton();
     this.drawLoadButton();
+    this.drawStartButton();
   }
-
-  private drawButton(button: HTMLButtonElement, handler: () => void): void {
-    button.addEventListener('click', () => handler());
+  private drawStartButton(): void {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'start-button'],
+        parent: this.main,
+        text: 'Start',
+      }),
+      () => {
+        this.controller.handleStartClick();
+      }
+    );
   }
-
   private drawLoadButton(): void {
-    this.drawButton(
+    drawButton(
       createButton({
         element: 'button',
         classes: ['ui-button', 'load-list-button'],
@@ -61,7 +87,7 @@ export class ListView {
     );
   }
   private drawPasteButton(): void {
-    this.drawButton(
+    drawButton(
       createButton({
         element: 'button',
         classes: ['ui-button', 'paste-list-button'],
@@ -74,7 +100,7 @@ export class ListView {
     );
   }
   private drawClearButton(): void {
-    this.drawButton(
+    drawButton(
       createButton({
         element: 'button',
         classes: ['ui-button', 'clear-list-button'],
@@ -87,7 +113,7 @@ export class ListView {
     );
   }
   private drawSaveButton(): void {
-    this.drawButton(
+    drawButton(
       createButton({
         element: 'button',
         classes: ['ui-button', 'save-list-button'],
@@ -153,10 +179,10 @@ export class ListView {
     this.main.prepend(this.list);
   }
 
-  private getErrorModalContent(modal: Modal): HTMLElement {
+  private getErrorModalContent(modal: Modal, paragraph: HTMLParagraphElement): HTMLElement {
     const modalContent = createElement({ element: 'div', classes: ['modal-error-content'] });
     const errorContent = createElement({ element: 'div', classes: ['error-content'], parent: modalContent });
-    errorContent.textContent = 'Wrong JSON format!';
+    errorContent.append(paragraph);
     const cancelButton = this.getCancelButton(modal, 'Close');
     modalContent.append(cancelButton);
     return modalContent;
