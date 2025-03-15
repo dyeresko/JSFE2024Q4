@@ -40,9 +40,10 @@ export class ListController implements IListController {
 
   public handleStartClick(): void {
     let count = 0;
-    if (this.options.list.length > 1) {
-      for (let i = 0; i < this.options.list.length; i++) {
-        if (this.options.list[i].title !== '' && this.options.list[i].weight !== '') {
+    const list = this.options.list;
+    if (list.length > 1) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].title !== '' && list[i].weight !== '' && parseInt(list[i].weight) > 0) {
           count++;
         }
         if (count > 1) {

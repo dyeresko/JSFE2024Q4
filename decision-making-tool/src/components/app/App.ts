@@ -9,7 +9,7 @@ export class App {
   constructor() {
     const mainElement = createElement({ element: 'main', classes: ['main'] });
     this.controller = new ListController();
-    this.router = new Router(mainElement);
+    this.router = new Router(mainElement, this.controller);
     this.view = new ListView(this.controller, this.router);
     this.controller.view = this.view;
   }

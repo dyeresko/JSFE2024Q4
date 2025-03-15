@@ -20,20 +20,45 @@ export class Router {
   public routes: route[];
   public main: HTMLElement;
   private potentialMatches: match[];
-  constructor(main: HTMLElement) {
+  private listController: ListController;
+  constructor(main: HTMLElement, listController: ListController) {
+    this.listController = listController;
     this.main = main;
     this.routes = this.initializeRoutes();
     this.potentialMatches = this.initializePotentialMatches();
   }
 
+  public validateOptions(): void {
+    let count = 0;
+    const list = this.listController.options.list;
+    if (location.hash === '#/wheel') {
+      if (list.length > 1) {
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].title !== '' && list[i].weight !== '' && parseInt(list[i].weight) > 0) {
+            count++;
+          }
+          if (count > 1) {
+            this.start();
+            return;
+          }
+        }
+      }
+      this.listController.view.drawModal('startError');
+      location.hash = '#/';
+    }
+    this.start();
+  }
   public popstateEventListener(): void {
-    window.addEventListener('hashchange', () => this.start());
+    window.addEventListener('hashchange', () => {
+      this.validateOptions();
+    });
     window.addEventListener('load', () => {
       if (!window.location.hash) {
         window.location.hash = '/';
       }
       this.start();
     });
+    window.addEventListener('popstate', () => this.validateOptions());
   }
 
   public start(): void {
@@ -67,6 +92,7 @@ export class Router {
           this.main.remove();
           this.main = createElement({ element: 'main', classes: ['main'] });
           const controller = new ListController();
+          this.listController = controller;
           const view = new ListView(controller, this);
           controller.view = view;
           view.draw();
