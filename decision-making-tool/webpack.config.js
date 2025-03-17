@@ -12,6 +12,10 @@ const baseConfig = {
   module: {
     rules: [
       {
+        test: /\.(mp3|wav|ogg)$/,
+        type: "asset/resource",
+      },
+      {
         test: /\.css$/i,
         use: ['style-loader', 'css-loader'],
       },

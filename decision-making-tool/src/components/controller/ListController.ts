@@ -125,6 +125,7 @@ export class ListController implements IListController {
       }
     }
     this.options.join(optionsToJoin);
+    this.addOptionsToLocalStorage();
     modal.closeModal();
     this.view.update();
   }
