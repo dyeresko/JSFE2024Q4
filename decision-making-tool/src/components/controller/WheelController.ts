@@ -114,10 +114,10 @@ export class WheelController {
   public handleSoundButtonClick(element: HTMLButtonElement): void {
     if (this.sound.on === true) {
       this.sound.on = false;
-      element.textContent = 'sound off';
+      element.textContent = '🔇';
     } else {
       this.sound.on = true;
-      element.textContent = 'sound on';
+      element.textContent = '🔊';
     }
     const jsonString = JSON.stringify(this.sound, null, 2);
     localStorage.setItem('sound', jsonString);

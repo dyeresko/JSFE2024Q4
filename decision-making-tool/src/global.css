@@ -1,3 +1,85 @@
-* {
-  box-sizing: border-box;
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 10%;
+  margin-left: 10%;
+  padding-right: 10%;
+  padding-left: 10%;
+}
+
+.ui-button {
+  width: 100%;
+}
+
+.delete {
+  flex-shrink: 0;
+  max-width: 5rem;
+}
+
+.weight {
+  max-width: 4rem;
+}
+
+.title {
+  flex: 1;
+  min-width: 2rem;
+  max-width: 30rem;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  padding: 0;
+
+  list-style-type: none;
+}
+
+.id {
+  width: 1rem;
+  text-align: right;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+}
+
+.button-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.pick-button {
+  max-width: 20rem;
+}
+
+.error-content {
+  padding: 1rem;
+  background-color: white;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }

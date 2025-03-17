@@ -16,6 +16,7 @@ export class WheelView {
   public router: Router;
   public wheel: HTMLCanvasElement;
   public spinDuration = 2000;
+  private buttonWrapper: HTMLElement;
   private controller: WheelController;
   private main: HTMLElement;
   private currentDegree: number;
@@ -26,11 +27,13 @@ export class WheelView {
   private colors: { r: number; g: number; b: number }[] = [];
   private shuffledOptions: Option[];
   constructor(controller: WheelController, router: Router) {
+    this.buttonWrapper = createElement({ element: 'div', classes: ['button-wrapper'] });
     this.rotation = Math.random() * 0.01 + 0.1;
     this.controller = controller;
     this.shuffledOptions = this.controller.getShuffledOptions();
     this.router = router;
     this.main = router.main;
+    this.main.append(this.buttonWrapper);
     this.currentDegree = -Math.PI / 2;
     this.wheel = document.createElement('canvas');
     this.controller.options.list.forEach(() => {
@@ -96,13 +99,13 @@ export class WheelView {
     time.htmlFor = 'time';
     time.classList.add('time-label');
     time.textContent = 'Time: ';
-    this.main.append(time);
+    this.buttonWrapper.append(time);
     const timeInput = createInput({
       element: 'input',
       classes: ['time'],
       value: '16',
       name: 'time',
-      parent: this.main,
+      parent: this.buttonWrapper,
       type: 'number',
       id: 'time',
     });
@@ -113,8 +116,8 @@ export class WheelView {
     const button = createButton({
       element: 'button',
       classes: ['ui-button', 'sound-button'],
-      parent: this.main,
-      text: this.controller.getSound() ? 'sound on' : 'sound off',
+      parent: this.buttonWrapper,
+      text: this.controller.getSound() ? '🔊' : '🔇',
     });
     this.controller.elementsOnPage.push(button);
     drawWheelButton(button, () => {
@@ -126,7 +129,7 @@ export class WheelView {
     const button = createButton({
       element: 'button',
       classes: ['ui-button', 'back-button'],
-      parent: this.main,
+      parent: this.buttonWrapper,
       text: 'Back',
     });
     this.controller.elementsOnPage.push(button);

@@ -80,15 +80,11 @@ export function drawButton(button: HTMLButtonElement, handler: () => void): void
 export function drawWheelButton(button: HTMLButtonElement, handler: (element: HTMLButtonElement) => void): void {
   button.addEventListener('click', () => handler(button));
 }
-export function toRad(deg: number): number {
-  return deg * (Math.PI / 180.0);
-}
+
 export function toDeg(rad: number): number {
   return rad * (180.0 / Math.PI);
 }
-export function randomRange(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+
 export function easeOutSine(x: number): number {
   return Math.sin((x * Math.PI) / 2);
 }

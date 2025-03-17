@@ -170,7 +170,7 @@ export class ListView {
       );
       const deleteButton = createButton({
         element: 'button',
-        classes: ['ui-button'],
+        classes: ['ui-button', 'delete'],
         text: 'Delete',
         parent: listItem,
       });
@@ -199,6 +199,7 @@ export class ListView {
     const rows = 12;
     const cols = 64;
     const textArea = document.createElement('textarea');
+    textArea.classList.add('text-area');
     textArea.rows = rows;
     textArea.cols = cols;
     textArea.placeholder =
