@@ -28,7 +28,7 @@ export class WheelView {
   private shuffledOptions: Option[];
   constructor(controller: WheelController, router: Router) {
     this.buttonWrapper = createElement({ element: 'div', classes: ['button-wrapper'] });
-    this.rotation = Math.random() * 0.01 + 0.1;
+    this.rotation = Math.random() * (0.3 - 0.2) + 0.2;
     this.controller = controller;
     this.shuffledOptions = this.controller.getShuffledOptions();
     this.router = router;
@@ -67,6 +67,7 @@ export class WheelView {
       this.speed = 0;
       this.stopSpin = true;
       this.controller.restoreButtons();
+      this.rotation = Math.random() * (0.3 - 0.2) + 0.2;
     }
     this.currentDegree += this.speed * this.rotation;
     this.createWheel();
