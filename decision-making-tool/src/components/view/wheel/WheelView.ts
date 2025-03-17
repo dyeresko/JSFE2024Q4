@@ -49,6 +49,7 @@ export class WheelView {
     this.drawPickButton();
     this.drawPickedOption();
     this.drawWheel();
+    this.main.prepend(createElement({ element: 'h1', text: 'Decision making tool', classes: ['header'] }));
   }
 
   public animate(timestamp: number): void {

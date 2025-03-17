@@ -9,11 +9,13 @@ export class ListView {
   public router: Router;
   private controller: ListController;
   private list: HTMLElement;
+  private header: HTMLElement;
   constructor(controller: ListController, router: Router) {
     this.controller = controller;
     this.list = createElement({ element: 'ul', classes: ['option-list'] });
     this.router = router;
     this.main = router.main;
+    this.header = createElement({ element: 'h1', text: 'Decision making tool', classes: ['header'] });
   }
   public update(): void {
     this.list.remove();
@@ -177,6 +179,9 @@ export class ListView {
       deleteButton.addEventListener('click', () => this.controller.handleDeleteOptionClick(optionId));
     }
     this.main.prepend(this.list);
+    this.header.remove();
+    this.header = createElement({ element: 'h1', text: 'Decision making tool', classes: ['header'] });
+    this.main.prepend(this.header);
   }
 
   private getErrorModalContent(modal: Modal, paragraph: HTMLParagraphElement): HTMLElement {

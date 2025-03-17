@@ -34,6 +34,7 @@ const baseConfig = {
     new HtmlWebpackPlugin({
       template: path.resolve(import.meta.dirname, './src/index.html'),
       filename: 'index.html',
+      favicon: path.resolve(import.meta.dirname, './src/components/icons/icon.png'),
     }),
     new CleanWebpackPlugin(),
   ],
