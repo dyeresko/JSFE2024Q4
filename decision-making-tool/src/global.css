@@ -83,3 +83,12 @@
   align-items: center;
   justify-content: center;
 }
+
+.winner {
+  background-color: greenyellow;
+}
+
+.picked-option {
+  width: 100%;
+  text-align: center;
+}

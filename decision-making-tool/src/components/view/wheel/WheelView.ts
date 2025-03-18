@@ -68,6 +68,9 @@ export class WheelView {
       this.stopSpin = true;
       this.controller.restoreButtons();
       this.rotation = Math.random() * (0.3 - 0.2) + 0.2;
+      this.controller.elementsOnPage
+        .find((element) => element.classList.contains('picked-option'))
+        ?.classList.add('winner');
     }
     this.currentDegree += this.speed * this.rotation;
     this.createWheel();
