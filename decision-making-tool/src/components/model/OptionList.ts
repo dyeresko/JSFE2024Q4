@@ -21,7 +21,7 @@ export class OptionList implements IOptionList {
     this.list = [];
   }
   public add(title: string, weight: string): void {
-    this.list.push(new Option(this.list[this.list.length - 1].id + 1, title, weight));
+    this.list.push(new Option(this.list.length > 0 ? this.list[this.list.length - 1].id + 1 : 1, title, weight));
   }
   public remove(id: number): void {
     this.list = this.list.filter((option) => option.id !== id);
