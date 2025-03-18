@@ -8,6 +8,7 @@ export class Modal {
     this.modal = document.createElement('div');
   }
   public generateModal(content: HTMLElement): void {
+    document.documentElement.style.overflowY = 'hidden';
     this.overlay.classList.add('overlay');
     this.modal = document.createElement('div');
     this.modal.classList.add('modal');
