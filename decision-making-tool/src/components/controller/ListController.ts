@@ -74,7 +74,7 @@ export class ListController implements IListController {
                   try {
                     const parsed: unknown = JSON.parse(jsonString);
                     if (this.isOptions(parsed)) {
-                      this.options = parsed;
+                      this.options.list = parsed.list;
                       this.addOptionsToLocalStorage();
                       this.view.update();
                     }
