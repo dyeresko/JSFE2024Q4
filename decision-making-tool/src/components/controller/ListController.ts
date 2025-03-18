@@ -77,6 +77,8 @@ export class ListController implements IListController {
                       this.options.list = parsed.list;
                       this.addOptionsToLocalStorage();
                       this.view.update();
+                    } else {
+                      this.view.drawModal('error');
                     }
                   } catch {
                     this.view.drawModal('error');
@@ -156,6 +158,13 @@ export class ListController implements IListController {
       return false;
     }
     const possibleOptions: Partial<OptionList> = obj;
+    if (possibleOptions.list?.length !== undefined) {
+      for (let i = 0; i < possibleOptions.list?.length; i++) {
+        if (typeof possibleOptions.list[i].id !== 'number') {
+          return false;
+        }
+      }
+    }
     return typeof possibleOptions.list === 'object';
   }
 }
