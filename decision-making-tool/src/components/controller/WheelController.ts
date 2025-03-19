@@ -83,8 +83,8 @@ export class WheelController {
   public handlePickButtonClick(): void {
     const timeElement = this.elementsOnPage.find((element) => element instanceof HTMLInputElement);
     this.elementsOnPage.find((element) => element.classList.contains('picked-option'))?.classList.remove('winner');
-    if (this.time < 5) {
-      timeElement?.setCustomValidity('Value must be greater than or equal to 5');
+    if (this.time < 5 || this.time > 30) {
+      timeElement?.setCustomValidity('Value must be greater than or equal to 5 and less than 30');
       timeElement?.reportValidity();
       return;
     }

@@ -181,7 +181,7 @@ export class WheelView {
         canvasContext.strokeStyle = 'white';
         canvasContext.lineWidth = 1;
         canvasContext.stroke();
-        this.drawText(startAngle, angle, radius, center, canvasContext, option);
+        this.drawText(startAngle, endAngle, angle, radius, center, canvasContext, option);
         canvasContext.restore();
         startAngle = endAngle;
       }
@@ -195,28 +195,31 @@ export class WheelView {
 
   private drawText(
     startAngle: number,
+    endAngle: number,
     angle: number,
     radius: number,
     center: { x: number; y: number },
     canvasContext: CanvasRenderingContext2D,
     option: Option
   ): void {
-    const titleAngle = startAngle + (angle * Math.PI) / 180 / 2;
-    const labelRadius = radius / 2;
-    const title = {
-      x: center.x + labelRadius * Math.cos(titleAngle),
-      y: center.y + labelRadius * Math.sin(titleAngle),
-    };
-    canvasContext.save();
-    canvasContext.translate(title.x, title.y);
-    canvasContext.rotate(titleAngle);
+    if (Math.abs(endAngle - startAngle) > 0.15) {
+      const titleAngle = startAngle + (angle * Math.PI) / 180 / 2;
+      const labelRadius = radius / 2;
+      const title = {
+        x: center.x + labelRadius * Math.cos(titleAngle),
+        y: center.y + labelRadius * Math.sin(titleAngle),
+      };
+      canvasContext.save();
+      canvasContext.translate(title.x, title.y);
+      canvasContext.rotate(titleAngle);
 
-    canvasContext.textAlign = 'center';
-    canvasContext.textBaseline = 'middle';
-    canvasContext.font = '16px Verdana';
-    canvasContext.fillStyle = 'black';
+      canvasContext.textAlign = 'center';
+      canvasContext.textBaseline = 'middle';
+      canvasContext.font = '16px Verdana';
+      canvasContext.fillStyle = 'black';
 
-    canvasContext.fillText(this.controller.shortenText(canvasContext, 150, option.title), 0, 0);
+      canvasContext.fillText(this.controller.shortenText(canvasContext, 150, option.title), 0, 0);
+    }
   }
 
   private createCircle(
