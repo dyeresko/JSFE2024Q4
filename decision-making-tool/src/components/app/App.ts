@@ -15,5 +15,6 @@ export class App {
   }
   public start(): void {
     this.router.popstateEventListener();
+    this.router.validateOptions();
   }
 }
