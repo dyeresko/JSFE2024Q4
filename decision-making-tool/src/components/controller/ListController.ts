@@ -123,7 +123,13 @@ export class ListController implements IListController {
         if (isNaN(parseInt(weight)) && weight !== '') {
           continue;
         }
-        optionsToJoin.push(new Option(this.options.list.length + 1 + optionsToJoin.length, title, weight));
+        optionsToJoin.push(
+          new Option(
+            this.options.list.length > 0 ? this.options.list[this.options.list.length - 1].id + i + 1 : 1,
+            title,
+            weight
+          )
+        );
       }
     }
     this.options.join(optionsToJoin);
