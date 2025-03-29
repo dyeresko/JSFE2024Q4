@@ -1,6 +1,7 @@
 const path = require('path');
-const htmlWebpackPlugin = require('html-webpack-plugin');
+const HTMLWebpackPlugin = require('html-webpack-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = {
   entry: {
@@ -10,15 +11,36 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
   },
   plugins: [
-    new htmlWebpackPlugin({
+    new HTMLWebpackPlugin({
       template: path.resolve(__dirname, 'src/index.html'),
       filename: 'index.html',
       favicon: path.join(__dirname, 'src', 'favicon.png'),
     }),
     new CleanWebpackPlugin(),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, "src/components/assets/images"),
+          to: path.resolve(__dirname, "dist/img"),
+        },
+      ]
+    })
   ],
   devServer: {
     open: true,
     host: 'localhost',
   },
+  module: {
+    rules: [
+      {
+        test: /\.(jpg|png|svg|jpeg|gif)$/,
+        type: 'asset/resource',
+      }
+    ]
+  },
+  resolve: {
+    alias: {
+      img: path.join(__dirname, 'src', 'components', 'assets', 'images'),
+    }
+  }
 };
