@@ -35,6 +35,10 @@ module.exports = {
       {
         test: /\.(jpg|png|svg|jpeg|gif)$/,
         type: 'asset/resource',
+      },
+      {
+        test: /\.css$/i,
+        use: ['style-loader', 'css-loader'],
       }
     ]
   },
