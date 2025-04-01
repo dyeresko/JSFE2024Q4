@@ -13,6 +13,6 @@ export class GarageView {
   }
   public draw(): void {
     document.body.append(this.main);
-    createElement({ element: 'div', classes: ['winners'], text: 'Garage view', parent: this.main });
+    createElement({ element: 'div', classes: ['garage'], text: 'Garage view', parent: this.main });
   }
 }
