@@ -37,6 +37,9 @@ export class Router {
       }
       this.start();
     });
+    if (sessionStorage.getItem('garagePageNumber') !== null) {
+      sessionStorage.setItem('garagePageNumber', '1');
+    }
     globalThis.addEventListener('popstate', () => this.start());
   }
 
