@@ -37,4 +37,21 @@ export class Model {
       return '';
     }
   }
+  public async createCar(car: Omit<Car, 'id'>) {
+    const url = `${this.domain}/garage`;
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(car),
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
 }

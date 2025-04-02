@@ -4,15 +4,22 @@ import { GarageView } from '../view/garage/garage-view';
 export class GarageController {
   public view!: GarageView;
   public page: string;
+  public carNameToCreate: string;
+  public carColorToCreate: string;
   private model: Model;
   constructor() {
     this.model = new Model();
-    const garagePageNumber = sessionStorage.getItem('garagePageNumber');
-    this.page = garagePageNumber === null ? '1' : garagePageNumber;
+    const pageFromStorage = sessionStorage.getItem('garagePageNumber');
+    this.page = pageFromStorage === null ? '1' : pageFromStorage;
+    const carNameFromStorage = sessionStorage.getItem('carNameToCreate');
+    this.carNameToCreate = carNameFromStorage === null ? '' : carNameFromStorage;
+    const carColorFromStorage = sessionStorage.getItem('carColorToCreate');
+    this.carColorToCreate = carColorFromStorage === null ? '' : carColorFromStorage;
   }
 
   public async updateCars(page = 1): Promise<boolean> {
     const cars = await this.model.getCars(page);
+    console.log(cars);
     if (cars.length > 0) {
       this.view.updateGarage(cars);
       sessionStorage.setItem('garagePageNumber', page.toString());
@@ -38,5 +45,21 @@ export class GarageController {
       this.page = pageNumber.toString();
       this.view.updatePage(this.page);
     }
+  }
+
+  public handleNameToCreateInput(name: string): void {
+    this.carNameToCreate = name;
+    sessionStorage.setItem('carNameToCreate', name);
+  }
+  public handleColorToCreateInput(color: string): void {
+    this.carColorToCreate = color;
+    sessionStorage.setItem('carColorToCreate', color);
+  }
+
+  public async handleConfirmCreationClick(): Promise<void> {
+    await this.model.createCar({ name: this.carNameToCreate, color: this.carColorToCreate });
+    await this.updateCars(Number.parseInt(this.page));
+    await this.updateTotalCount();
+    this.view.updatePage(this.page);
   }
 }
