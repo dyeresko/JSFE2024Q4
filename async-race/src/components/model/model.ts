@@ -54,4 +54,21 @@ export class Model {
       console.error(error);
     }
   }
+  public async updateCar(car: Car) {
+    const url = `${this.domain}/garage/${car.id}`;
+    try {
+      const response = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(car),
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
 }

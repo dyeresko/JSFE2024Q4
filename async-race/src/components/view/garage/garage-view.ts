@@ -7,6 +7,7 @@ export class GarageView {
   public main: HTMLElement;
   public garage: HTMLElement;
   public router: Router;
+  public updateForm: HTMLElement;
   private controller: GarageController;
   private garageHeading: HTMLElement;
   private garageHeadingName: string;
@@ -26,11 +27,13 @@ export class GarageView {
     this.garage = createElement({ element: 'ul', classes: ['garage'], parent: this.main });
     this.page = createElement({ element: 'span', classes: ['page'], text: this.controller.page });
     this.createForm = this.generateCreateForm();
+    this.updateForm = this.generateUpdateForm();
   }
   public draw(): void {
     document.body.append(this.main);
     this.drawPagination();
     this.drawCreateForm();
+    this.drawUpdateForm();
     this.controller.updateCars();
     this.controller.updateTotalCount();
   }
@@ -60,17 +63,47 @@ export class GarageView {
       type: 'color',
     });
     colorToCreate.addEventListener('input', () => this.controller.handleColorToCreateInput(colorToCreate.value));
-    this.drawConfirmCreationButton(form);
+    this.drawCreateButton(form);
+    return form;
+  }
+
+  public generateUpdateForm(): HTMLElement {
+    const form = createElement({ element: 'div', classes: ['update-form'], parent: this.main });
+    const nameToUpdate = createInput({
+      element: 'input',
+      classes: ['name-to-update'],
+      value: '',
+      placeholder: 'Car name',
+      name: 'name-to-update',
+      parent: form,
+    });
+    nameToUpdate.addEventListener('input', () => this.controller.handleNameToUpdateInput(nameToUpdate.value));
+    nameToUpdate.disabled = true;
+    const colorToUpdate = createInput({
+      element: 'input',
+      classes: ['color-to-update'],
+      value: '',
+      name: 'color',
+      parent: form,
+      type: 'color',
+    });
+    colorToUpdate.addEventListener('input', () => this.controller.handleColorToUpdateInput(colorToUpdate.value));
+    colorToUpdate.disabled = true;
+    this.drawUpdateButton(form);
     return form;
   }
 
   public drawCars(cars: Car[]) {
     for (const car of cars) {
       const listItem = createElement({ element: 'li', classes: ['garage'], parent: this.garage });
-      const ui = createElement({ element: 'div', classes: ['car-name'], parent: listItem });
+      const ui = createElement({ element: 'div', classes: ['ui'], parent: listItem });
+      this.drawSelectButton(ui, car);
       createElement({ element: 'span', classes: ['car-name'], text: `${car.name}`, parent: ui });
       loadSVG(carURL, listItem, car.color);
     }
+  }
+  public drawUpdateForm() {
+    this.main.append(this.updateForm);
   }
   public drawCreateForm() {
     this.main.append(this.createForm);
@@ -88,16 +121,43 @@ export class GarageView {
     this.drawNextButton(pagination);
   }
 
-  private drawConfirmCreationButton(parent: HTMLElement) {
+  private drawCreateButton(parent: HTMLElement) {
     drawButton(
       createButton({
         element: 'button',
         classes: ['ui-button', 'confirm-button'],
         parent: parent,
-        text: 'Confirm',
+        text: 'Create',
       }),
       () => {
         this.controller.handleConfirmCreationClick();
+      }
+    );
+  }
+
+  private drawUpdateButton(parent: HTMLElement) {
+    const button = createButton({
+      element: 'button',
+      classes: ['ui-button', 'confirm-button'],
+      parent: parent,
+      text: 'Update',
+    });
+    button.disabled = true;
+    drawButton(button, () => {
+      this.controller.handleUpdateClick();
+    });
+  }
+
+  private drawSelectButton(parent: HTMLElement, car: Car) {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'select-button'],
+        parent: parent,
+        text: 'Select',
+      }),
+      () => {
+        this.controller.handleSelectClick(car);
       }
     );
   }

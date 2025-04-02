@@ -1,4 +1,5 @@
 import { Model } from '../model/model';
+import { Car } from '../types/types';
 import { GarageView } from '../view/garage/garage-view';
 
 export class GarageController {
@@ -7,8 +8,10 @@ export class GarageController {
   public carNameToCreate: string;
   public carColorToCreate: string;
   private model: Model;
+  private carToUpdate: Car;
   constructor() {
     this.model = new Model();
+    this.carToUpdate = { id: 0, name: '', color: '' };
     const pageFromStorage = sessionStorage.getItem('garagePageNumber');
     this.page = pageFromStorage === null ? '1' : pageFromStorage;
     const carNameFromStorage = sessionStorage.getItem('carNameToCreate');
@@ -58,6 +61,36 @@ export class GarageController {
 
   public async handleConfirmCreationClick(): Promise<void> {
     await this.model.createCar({ name: this.carNameToCreate, color: this.carColorToCreate });
+    await this.updateCars(Number.parseInt(this.page));
+    await this.updateTotalCount();
+    this.view.updatePage(this.page);
+  }
+  public handleSelectClick(car: Car) {
+    const children = this.view.updateForm.children;
+    [...children].forEach((child) => {
+      if (child instanceof HTMLInputElement || child instanceof HTMLButtonElement) {
+        child.disabled = false;
+        if (child.classList.contains('name-to-update')) {
+          child.value = car.name;
+        }
+        if (child.classList.contains('color-to-update')) {
+          child.value = car.color;
+        }
+      }
+    });
+    this.carToUpdate = car;
+  }
+
+  public handleNameToUpdateInput(name: string) {
+    this.carToUpdate.name = name;
+  }
+
+  public handleColorToUpdateInput(color: string) {
+    this.carToUpdate.color = color;
+  }
+
+  public async handleUpdateClick() {
+    await this.model.updateCar(this.carToUpdate);
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
