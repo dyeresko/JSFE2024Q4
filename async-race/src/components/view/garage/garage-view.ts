@@ -34,6 +34,7 @@ export class GarageView {
     this.drawPagination();
     this.drawCreateForm();
     this.drawUpdateForm();
+    this.drawGenerateCarsButton(this.main);
     this.controller.updateCars();
     this.controller.updateTotalCount();
   }
@@ -119,6 +120,20 @@ export class GarageView {
     this.drawPrevButton(pagination);
     pagination.append(this.page);
     this.drawNextButton(pagination);
+  }
+
+  private drawGenerateCarsButton(parent: HTMLElement) {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'generate-cars-button'],
+        parent: parent,
+        text: 'Generate Cars',
+      }),
+      () => {
+        this.controller.handleGenerateCarsClick();
+      }
+    );
   }
 
   private drawCreateButton(parent: HTMLElement) {

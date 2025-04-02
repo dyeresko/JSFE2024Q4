@@ -10,11 +10,17 @@ type Parameters_ = {
   name?: string;
 };
 
-export function getRandomColor(): { r: number; g: number; b: number } {
-  const r = Math.floor(Math.random() * 255);
-  const g = Math.floor(Math.random() * 255);
-  const b = Math.floor(Math.random() * 255);
-  return { r, g, b };
+export function getRandomColor(): string {
+  const r = Math.floor(Math.random() * 256)
+    .toString(16)
+    .padStart(2, '0');
+  const g = Math.floor(Math.random() * 256)
+    .toString(16)
+    .padStart(2, '0');
+  const b = Math.floor(Math.random() * 256)
+    .toString(16)
+    .padStart(2, '0');
+  return `#${r}${g}${b}`;
 }
 export function addGenericAttributes(element: HTMLElement, parameters: Parameters_): void {
   if (parameters.text) {

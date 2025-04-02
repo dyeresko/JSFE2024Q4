@@ -1,5 +1,7 @@
+import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
 import { Car } from '../types/types';
+import { getRandomColor } from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
 export class GarageController {
@@ -61,6 +63,20 @@ export class GarageController {
 
   public async handleConfirmCreationClick(): Promise<void> {
     await this.model.createCar({ name: this.carNameToCreate, color: this.carColorToCreate });
+    await this.updateCars(Number.parseInt(this.page));
+    await this.updateTotalCount();
+    this.view.updatePage(this.page);
+  }
+
+  public async handleGenerateCarsClick(): Promise<void> {
+    const numberOfCarsToGenerate = 100;
+    for (let i = 0; i < numberOfCarsToGenerate; i++) {
+      const brandIndex = Math.floor(Math.random() * carBrands.length);
+      const modelIndex = Math.floor(Math.random() * carModels.length);
+      const randomCarName = `${carBrands[brandIndex]} ${carModels[modelIndex]}`;
+      const randomColor = getRandomColor();
+      await this.model.createCar({ name: randomCarName, color: randomColor });
+    }
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
