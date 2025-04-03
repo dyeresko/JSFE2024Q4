@@ -1,0 +1,6 @@
+.race-field {
+  display: flex;
+  border-bottom: 1px dashed gray;
+  align-items: end;
+  justify-content: space-between;
+}

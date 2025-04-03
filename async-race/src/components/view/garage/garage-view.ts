@@ -3,6 +3,9 @@ import { Router } from '../../router/router';
 import { createButton, createElement, createInput, drawButton, loadSVG } from '../../utils/utilities';
 import { Car } from '../../types/types';
 import carURL from '../../assets/images/car-icon.svg';
+import finishURL from '../../assets/images/finish-icon.svg';
+import './garage.css';
+
 export class GarageView {
   public main: HTMLElement;
   public garage: HTMLElement;
@@ -38,7 +41,7 @@ export class GarageView {
     this.controller.updateCars();
     this.controller.updateTotalCount();
   }
-  public updateGarage(cars: Car[]) {
+  public updateGarage(cars: Car[]): void {
     this.garage.remove();
     this.garage = createElement({ element: 'ul', classes: ['garage'], parent: this.main });
     this.drawCars(cars);
@@ -94,35 +97,64 @@ export class GarageView {
     return form;
   }
 
-  public drawCars(cars: Car[]) {
+  public async drawCars(cars: Car[]): Promise<void> {
     for (const car of cars) {
       const listItem = createElement({ element: 'li', classes: ['garage'], parent: this.garage });
       const ui = createElement({ element: 'div', classes: ['ui'], parent: listItem });
       this.drawSelectButton(ui, car);
+      const carSprite = await loadSVG(carURL, car.color);
+      const finishSprite = await loadSVG(finishURL);
+      const raceField = createElement({ element: 'div', classes: ['race-field'] });
+      if (carSprite !== null) {
+        this.drawStartEngineButton(ui, car.id, carSprite, raceField);
+      }
       createElement({ element: 'span', classes: ['car-name'], text: `${car.name}`, parent: ui });
-      loadSVG(carURL, listItem, car.color);
+      listItem.append(raceField);
+      if (carSprite !== null && finishSprite !== null) {
+        raceField.append(carSprite);
+        raceField.append(finishSprite);
+      }
     }
   }
-  public drawUpdateForm() {
+  public drawUpdateForm(): void {
     this.main.append(this.updateForm);
   }
-  public drawCreateForm() {
+  public drawCreateForm(): void {
     this.main.append(this.createForm);
   }
-  public updateTotalCount(totalCount: string) {
+  public updateTotalCount(totalCount: string): void {
     this.garageHeading.textContent = `${this.garageHeadingName}(${totalCount})`;
   }
-  public updatePage(page: string) {
+  public updatePage(page: string): void {
     this.page.textContent = page;
   }
-  public drawPagination() {
+  public drawPagination(): void {
     const pagination = createElement({ element: 'div', classes: ['pagination'], parent: this.main });
     this.drawPrevButton(pagination);
     pagination.append(this.page);
     this.drawNextButton(pagination);
   }
 
-  private drawGenerateCarsButton(parent: HTMLElement) {
+  private drawStartEngineButton(
+    parent: HTMLElement,
+    id: number,
+    carSprite: SVGSVGElement,
+    raceField: HTMLElement
+  ): void {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'start-button'],
+        parent: parent,
+        text: 'A',
+      }),
+      () => {
+        this.controller.handleStartEngineClick(id, carSprite, raceField);
+      }
+    );
+  }
+
+  private drawGenerateCarsButton(parent: HTMLElement): void {
     drawButton(
       createButton({
         element: 'button',
@@ -136,7 +168,7 @@ export class GarageView {
     );
   }
 
-  private drawCreateButton(parent: HTMLElement) {
+  private drawCreateButton(parent: HTMLElement): void {
     drawButton(
       createButton({
         element: 'button',
@@ -150,7 +182,7 @@ export class GarageView {
     );
   }
 
-  private drawUpdateButton(parent: HTMLElement) {
+  private drawUpdateButton(parent: HTMLElement): void {
     const button = createButton({
       element: 'button',
       classes: ['ui-button', 'confirm-button'],
@@ -163,7 +195,7 @@ export class GarageView {
     });
   }
 
-  private drawSelectButton(parent: HTMLElement, car: Car) {
+  private drawSelectButton(parent: HTMLElement, car: Car): void {
     drawButton(
       createButton({
         element: 'button',

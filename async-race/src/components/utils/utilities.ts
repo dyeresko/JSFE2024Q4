@@ -95,7 +95,7 @@ export function easeOutSine(x: number): number {
 export function getPercent(input: number, min: number, max: number): number {
   return ((input - min) * 100) / (max - min) / 100;
 }
-export async function loadSVG(url: string, container: HTMLElement, color: string) {
+export async function loadSVG(url: string, color?: string) {
   const response = await fetch(url);
   const svgText = await response.text();
 
@@ -103,10 +103,8 @@ export async function loadSVG(url: string, container: HTMLElement, color: string
   temporaryDiv.innerHTML = svgText;
   const svgElement = temporaryDiv.querySelector('svg');
 
-  if (svgElement !== null) {
-    svgElement.setAttribute('width', '64');
-    svgElement.setAttribute('height', '32');
+  if (svgElement !== null && color !== undefined) {
     svgElement.setAttribute('fill', color);
-    container.append(svgElement);
   }
+  return svgElement;
 }

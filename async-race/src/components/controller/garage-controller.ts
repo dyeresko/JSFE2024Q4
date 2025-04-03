@@ -1,6 +1,6 @@
 import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
-import { Car } from '../types/types';
+import { Car, CarEngine } from '../types/types';
 import { getRandomColor } from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
@@ -110,5 +110,53 @@ export class GarageController {
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
+  }
+  public async handleStartEngineClick(id: number, carSprite: SVGSVGElement, raceField: HTMLElement) {
+    const carEngine = await this.model.startStopDriveEngine(id, 'started');
+    if (this.isCarEngineType(carEngine)) {
+      this.animateCar(id, carSprite, carEngine, raceField);
+    }
+  }
+  public animateCar(id: number, carSprite: SVGSVGElement, carEngine: CarEngine, raceField: HTMLElement) {
+    let isAnimating = true;
+    let startTime = 0;
+    let carX = 0;
+    let velocity = 0;
+    console.log(carSprite, carEngine, raceField);
+    this.model.startStopDriveEngine(id, 'drive').then((status) => {
+      if (status === 500) {
+        isAnimating = false;
+      }
+    });
+    function animate(timestamp: number) {
+      if (startTime === 0) {
+        startTime = timestamp;
+      }
+      const elapsed = (timestamp - startTime) / 1000;
+      const distance = raceField.offsetWidth - carSprite.width.baseVal.value;
+      velocity = distance / (carEngine.distance / carEngine.velocity / 1000);
+      carX = velocity * elapsed;
+      if (carX >= distance) {
+        carX = distance;
+        isAnimating = false;
+      }
+      carSprite.setAttribute('transform', `translate(${carX}, 0) matrix(-1, 0, 0, 1, 0, 0)`);
+      if (isAnimating) {
+        requestAnimationFrame(animate);
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+
+  public isCarEngineType(data: unknown): data is CarEngine {
+    return (
+      typeof data === 'object' &&
+      data !== null &&
+      'velocity' in data &&
+      typeof data.velocity === 'number' &&
+      'distance' in data &&
+      typeof data.distance === 'number' &&
+      (!('isValid' in data) || typeof data.isValid === 'boolean')
+    );
   }
 }

@@ -71,4 +71,22 @@ export class Model {
       console.error(error);
     }
   }
+  public async startStopDriveEngine(id: number, status: 'started' | 'stopped' | 'drive'): Promise<unknown> {
+    const url = `${this.domain}/engine?id=${id}&status=${status}`;
+    try {
+      const response = await fetch(url, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!response.ok) {
+        return response.status;
+      }
+      return await response.json();
+    } catch (error) {
+      console.error(error);
+      return {};
+    }
+  }
 }
