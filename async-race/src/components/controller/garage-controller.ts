@@ -1,7 +1,7 @@
 import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
 import { Car, CarEngine, CarState } from '../types/types';
-import { createElement, getRandomColor } from '../utils/utilities';
+import { createElement, getRandomColor, toggleInputs } from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
 export class GarageController {
@@ -130,8 +130,10 @@ export class GarageController {
       throw error;
     }
   }
+
   public async handleStartRaceButton() {
     const promises = [];
+    toggleInputs(true);
     for (const carState of this.carStates) {
       const promise = this.model
         .startStopDriveEngine(carState.id, 'started')
@@ -157,6 +159,7 @@ export class GarageController {
         return this.model.getCar(result);
       })
       .then((car) => {
+        toggleInputs(false);
         if (this.isCarType(car)) {
           this.view.drawModal(car.name);
         }

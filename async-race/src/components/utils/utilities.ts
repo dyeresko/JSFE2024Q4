@@ -108,3 +108,11 @@ export async function loadSVG(url: string, color?: string) {
   }
   return svgElement;
 }
+
+export function toggleInputs(disabled: boolean) {
+  document.querySelectorAll('input, button').forEach((element) => {
+    if (element instanceof HTMLInputElement || element instanceof HTMLButtonElement) {
+      element.disabled = disabled;
+    }
+  });
+}
