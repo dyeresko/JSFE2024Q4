@@ -98,6 +98,7 @@ export class GarageView {
   }
 
   public async drawCars(cars: Car[]): Promise<void> {
+    this.controller.carStates = [];
     for (const car of cars) {
       const listItem = createElement({ element: 'li', classes: ['garage'], parent: this.garage });
       const ui = createElement({ element: 'div', classes: ['ui'], parent: listItem });
@@ -106,7 +107,12 @@ export class GarageView {
       const finishSprite = await loadSVG(finishURL);
       const raceField = createElement({ element: 'div', classes: ['race-field'] });
       if (carSprite !== null) {
-        this.drawStartEngineButton(ui, car.id, carSprite, raceField);
+        const stopButton = this.createStopEngineButton();
+        stopButton.addEventListener('click', () => this.controller.handleStopEngineClick(car.id, stopButton));
+        stopButton.disabled = true;
+        this.drawStartEngineButton(ui, car.id, raceField, stopButton);
+        ui.append(stopButton);
+        this.controller.carStates.push({ id: car.id, carSprite: carSprite, isAnimating: false });
       }
       createElement({ element: 'span', classes: ['car-name'], text: `${car.name}`, parent: ui });
       listItem.append(raceField);
@@ -135,11 +141,20 @@ export class GarageView {
     this.drawNextButton(pagination);
   }
 
+  createStopEngineButton(): HTMLButtonElement {
+    const button = createButton({
+      element: 'button',
+      classes: ['ui-button', 'stop-button'],
+      text: 'B',
+    });
+    return button;
+  }
+
   private drawStartEngineButton(
     parent: HTMLElement,
     id: number,
-    carSprite: SVGSVGElement,
-    raceField: HTMLElement
+    raceField: HTMLElement,
+    stopButton: HTMLButtonElement
   ): void {
     drawButton(
       createButton({
@@ -149,7 +164,7 @@ export class GarageView {
         text: 'A',
       }),
       () => {
-        this.controller.handleStartEngineClick(id, carSprite, raceField);
+        this.controller.handleStartEngineClick(id, raceField, stopButton);
       }
     );
   }

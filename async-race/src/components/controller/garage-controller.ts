@@ -1,6 +1,6 @@
 import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
-import { Car, CarEngine } from '../types/types';
+import { Car, CarEngine, CarState } from '../types/types';
 import { getRandomColor } from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
@@ -9,9 +9,11 @@ export class GarageController {
   public page: string;
   public carNameToCreate: string;
   public carColorToCreate: string;
+  public carStates: CarState[];
   private model: Model;
   private carToUpdate: Car;
   constructor() {
+    this.carStates = [];
     this.model = new Model();
     this.carToUpdate = { id: 0, name: '', color: '' };
     const pageFromStorage = sessionStorage.getItem('garagePageNumber');
@@ -24,7 +26,6 @@ export class GarageController {
 
   public async updateCars(page = 1): Promise<boolean> {
     const cars = await this.model.getCars(page);
-    console.log(cars);
     if (cars.length > 0) {
       this.view.updateGarage(cars);
       sessionStorage.setItem('garagePageNumber', page.toString());
@@ -111,40 +112,53 @@ export class GarageController {
     await this.updateTotalCount();
     this.view.updatePage(this.page);
   }
-  public async handleStartEngineClick(id: number, carSprite: SVGSVGElement, raceField: HTMLElement) {
+  public async handleStartEngineClick(id: number, raceField: HTMLElement, stopButton: HTMLButtonElement) {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
+    stopButton.disabled = false;
     if (this.isCarEngineType(carEngine)) {
-      this.animateCar(id, carSprite, carEngine, raceField);
+      this.animateCar(id, carEngine, raceField);
     }
   }
-  public animateCar(id: number, carSprite: SVGSVGElement, carEngine: CarEngine, raceField: HTMLElement) {
-    let isAnimating = true;
+  public async handleStopEngineClick(id: number, button: HTMLButtonElement) {
+    const carState = this.carStates.find((carState) => carState.id === id);
+    if (carState) {
+      this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
+        carState.isAnimating = false;
+        carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
+        button.disabled = true;
+      });
+    }
+  }
+  public animateCar(id: number, carEngine: CarEngine, raceField: HTMLElement) {
+    const carState = this.carStates.find((carState) => carState.id === id) as CarState;
+    carState.isAnimating = true;
     let startTime = 0;
     let carX = 0;
     let velocity = 0;
-    console.log(carSprite, carEngine, raceField);
     this.model.startStopDriveEngine(id, 'drive').then((status) => {
       if (status === 500) {
-        isAnimating = false;
+        carState.isAnimating = false;
       }
     });
-    function animate(timestamp: number) {
+    const animate = (timestamp: number) => {
+      if (carState.isAnimating) {
+        requestAnimationFrame(animate);
+      }
       if (startTime === 0) {
         startTime = timestamp;
       }
       const elapsed = (timestamp - startTime) / 1000;
-      const distance = raceField.offsetWidth - carSprite.width.baseVal.value;
+      const distance = raceField.offsetWidth - carState.carSprite.width.baseVal.value;
+      if (carX >= distance || carEngine.velocity === 0) {
+        carState.isAnimating = false;
+      }
       velocity = distance / (carEngine.distance / carEngine.velocity / 1000);
       carX = velocity * elapsed;
-      if (carX >= distance) {
-        carX = distance;
-        isAnimating = false;
+      if (carState.isAnimating) {
+        carState.carSprite.setAttribute('transform', `translate(${carX}, 0) matrix(-1, 0, 0, 1, 0, 0)`);
       }
-      carSprite.setAttribute('transform', `translate(${carX}, 0) matrix(-1, 0, 0, 1, 0, 0)`);
-      if (isAnimating) {
-        requestAnimationFrame(animate);
-      }
-    }
+      console.log(carState.carSprite.getAttribute('transform'));
+    };
     requestAnimationFrame(animate);
   }
 

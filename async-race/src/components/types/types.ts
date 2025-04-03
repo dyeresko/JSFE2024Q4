@@ -7,3 +7,8 @@ export type CarEngine = {
   velocity: number;
   distance: number;
 };
+export type CarState = {
+  id: number;
+  isAnimating: boolean;
+  carSprite: SVGSVGElement;
+};
