@@ -5,6 +5,7 @@ import { Car } from '../../types/types';
 import carURL from '../../assets/images/car-icon.svg';
 import finishURL from '../../assets/images/finish-icon.svg';
 import './garage.css';
+import { Modal } from '../../model/modal/modal';
 
 export class GarageView {
   public main: HTMLElement;
@@ -38,6 +39,7 @@ export class GarageView {
     this.drawCreateForm();
     this.drawUpdateForm();
     this.drawGenerateCarsButton(this.main);
+    this.drawRaceButton(this.main);
     this.controller.updateCars();
     this.controller.updateTotalCount();
   }
@@ -106,6 +108,9 @@ export class GarageView {
       const carSprite = await loadSVG(carURL, car.color);
       const finishSprite = await loadSVG(finishURL);
       const raceField = createElement({ element: 'div', classes: ['race-field'] });
+      if (this.controller.raceField.classList.contains('undefined')) {
+        this.controller.raceField = raceField;
+      }
       if (carSprite !== null) {
         const stopButton = this.createStopEngineButton();
         stopButton.addEventListener('click', () => this.controller.handleStopEngineClick(car.id, stopButton));
@@ -141,6 +146,16 @@ export class GarageView {
     this.drawNextButton(pagination);
   }
 
+  public drawModal(carName: string): void {
+    const modal = new Modal();
+    const content = createElement({
+      element: 'div',
+      classes: ['modal-content'],
+      text: `${carName} won this race!`,
+    });
+    modal.generateModal(content);
+  }
+
   createStopEngineButton(): HTMLButtonElement {
     const button = createButton({
       element: 'button',
@@ -164,7 +179,7 @@ export class GarageView {
         text: 'A',
       }),
       () => {
-        this.controller.handleStartEngineClick(id, raceField, stopButton);
+        this.controller.handleStartEngineClick(id, stopButton);
       }
     );
   }
@@ -179,6 +194,19 @@ export class GarageView {
       }),
       () => {
         this.controller.handleGenerateCarsClick();
+      }
+    );
+  }
+  private drawRaceButton(parent: HTMLElement): void {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'race-button'],
+        parent: parent,
+        text: 'Race',
+      }),
+      () => {
+        this.controller.handleStartRaceButton();
       }
     );
   }

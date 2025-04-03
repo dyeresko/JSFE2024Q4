@@ -21,6 +21,23 @@ export class Model {
       return [];
     }
   }
+
+  public async getCar(id: number): Promise<unknown> {
+    const url = `${this.domain}/garage/${id}`;
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error(error);
+      return {};
+    }
+  }
+
   public async getTotalCars(): Promise<string> {
     const url = `${this.domain}/garage`;
     try {
@@ -73,20 +90,15 @@ export class Model {
   }
   public async startStopDriveEngine(id: number, status: 'started' | 'stopped' | 'drive'): Promise<unknown> {
     const url = `${this.domain}/engine?id=${id}&status=${status}`;
-    try {
-      const response = await fetch(url, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      if (!response.ok) {
-        return response.status;
-      }
-      return await response.json();
-    } catch (error) {
-      console.error(error);
-      return {};
+    const response = await fetch(url, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!response.ok) {
+      throw new Error(`${response.status} ${response.statusText}`);
     }
+    return await response.json();
   }
 }
