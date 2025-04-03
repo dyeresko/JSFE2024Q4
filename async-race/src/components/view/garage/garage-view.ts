@@ -39,6 +39,7 @@ export class GarageView {
     this.drawCreateForm();
     this.drawUpdateForm();
     this.drawGenerateCarsButton(this.main);
+    this.drawResetButton(this.main);
     this.drawRaceButton(this.main);
     this.controller.updateCars();
     this.controller.updateTotalCount();
@@ -156,7 +157,21 @@ export class GarageView {
     modal.generateModal(content);
   }
 
-  createStopEngineButton(): HTMLButtonElement {
+  private drawResetButton(parent: HTMLElement): void {
+    drawButton(
+      createButton({
+        element: 'button',
+        classes: ['ui-button', 'reset-button'],
+        parent: parent,
+        text: 'Reset',
+      }),
+      () => {
+        this.controller.handleResetClick();
+      }
+    );
+  }
+
+  public createStopEngineButton(): HTMLButtonElement {
     const button = createButton({
       element: 'button',
       classes: ['ui-button', 'stop-button'],

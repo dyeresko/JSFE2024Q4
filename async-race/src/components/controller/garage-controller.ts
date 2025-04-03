@@ -173,6 +173,15 @@ export class GarageController {
       });
     }
   }
+
+  public async handleResetClick() {
+    for (const carState of this.carStates) {
+      this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
+        carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
+      });
+    }
+  }
+
   public animateCar(id: number, carEngine: CarEngine) {
     const carState = this.carStates.find((carState) => carState.id === id) as CarState;
     carState.isAnimating = true;
