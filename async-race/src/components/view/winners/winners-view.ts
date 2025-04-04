@@ -31,7 +31,7 @@ export class WinnersView {
     document.body.append(this.main);
     this.drawPagination();
     this.controller.updateTotalCount();
-    this.controller.updateWinners();
+    this.controller.updateWinners(Number.parseInt(this.controller.page));
   }
   public drawPagination(): void {
     const pagination = createElement({ element: 'div', classes: ['pagination'], parent: this.main });

@@ -41,7 +41,7 @@ export class GarageView {
     this.drawGenerateCarsButton(this.main);
     this.drawResetButton(this.main);
     this.drawRaceButton(this.main);
-    this.controller.updateCars();
+    this.controller.updateCars(Number.parseInt(this.controller.page));
     this.controller.updateTotalCount();
   }
   public updateGarage(cars: Car[]): void {
