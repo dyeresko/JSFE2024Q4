@@ -1,3 +1,5 @@
+import { Car, CarEngine, Winner } from '../types/types';
+
 type Parameters_ = {
   id?: string;
   element?: string;
@@ -115,4 +117,43 @@ export function toggleInputs(disabled: boolean) {
       element.disabled = disabled;
     }
   });
+}
+export function isCarType(data: unknown): data is Car {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'id' in data &&
+    typeof data.id === 'number' &&
+    'name' in data &&
+    typeof data.name === 'string' &&
+    'color' in data &&
+    typeof data.color === 'string' &&
+    (!('isValid' in data) || typeof data.isValid === 'boolean')
+  );
+}
+
+export function isCarEngineType(data: unknown): data is CarEngine {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'velocity' in data &&
+    typeof data.velocity === 'number' &&
+    'distance' in data &&
+    typeof data.distance === 'number' &&
+    (!('isValid' in data) || typeof data.isValid === 'boolean')
+  );
+}
+
+export function isWinner(data: unknown): data is Winner {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'id' in data &&
+    typeof data.id === 'number' &&
+    'wins' in data &&
+    typeof data.wins === 'number' &&
+    'time' in data &&
+    typeof data.time === 'number' &&
+    (!('isValid' in data) || typeof data.isValid === 'boolean')
+  );
 }

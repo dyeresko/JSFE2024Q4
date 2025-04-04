@@ -1,7 +1,7 @@
 import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
 import { Car, CarEngine, CarState } from '../types/types';
-import { createElement, getRandomColor, toggleInputs } from '../utils/utilities';
+import { createElement, getRandomColor, isCarEngineType, isCarType, isWinner, toggleInputs } from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
 export class GarageController {
@@ -120,7 +120,7 @@ export class GarageController {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
     const carState = this.carStates.find((carState) => carState.id === id) as CarState;
     stopButton.disabled = false;
-    if (this.isCarEngineType(carEngine)) {
+    if (isCarEngineType(carEngine)) {
       this.animateCar(id, carEngine);
     }
     try {
@@ -138,15 +138,15 @@ export class GarageController {
       const promise = this.model
         .startStopDriveEngine(carState.id, 'started')
         .then((carEngine) => {
-          if (this.isCarEngineType(carEngine)) {
+          if (isCarEngineType(carEngine)) {
             this.animateCar(carState.id, carEngine);
           }
-          return carState.id;
+          return { id: carState.id, engine: carEngine };
         })
-        .then(async () => {
+        .then(async (data) => {
           try {
             await this.model.startStopDriveEngine(carState.id, 'drive');
-            return carState.id;
+            return data;
           } catch (error) {
             carState.isAnimating = false;
             throw error;
@@ -154,14 +154,30 @@ export class GarageController {
         });
       promises.push(promise);
     }
+    this.processWinner(promises);
+  }
+  public async processWinner(promises: Promise<{ id: number; engine: unknown }>[]) {
     Promise.any(promises)
-      .then((result) => {
-        return this.model.getCar(result);
+      .then(async (result) => {
+        return { car: await this.model.getCar(result.id), engine: result.engine };
       })
-      .then((car) => {
+      .then(async (carInfo) => {
         toggleInputs(false);
-        if (this.isCarType(car)) {
-          this.view.drawModal(car.name);
+        console.log(carInfo);
+        if (isCarType(carInfo.car) && isCarEngineType(carInfo.engine)) {
+          const winnerTime = Number.parseFloat((carInfo.engine.distance / carInfo.engine.velocity / 1000).toFixed(2));
+          this.view.drawModal(carInfo.car.name);
+          const existingWinner = await this.model.getWinner(carInfo.car.id);
+          if (isWinner(existingWinner)) {
+            if (existingWinner.time > winnerTime) {
+              existingWinner.time = winnerTime;
+            }
+            console.log(winnerTime);
+            existingWinner.wins += 1;
+            await this.model.updateWinner(existingWinner);
+          } else {
+            await this.model.createWinner({ id: carInfo.car.id, wins: 1, time: winnerTime });
+          }
         }
       })
       .catch(console.error);
@@ -180,6 +196,7 @@ export class GarageController {
   public async handleResetClick() {
     for (const carState of this.carStates) {
       this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
+        carState.isAnimating = false;
         carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
       });
     }
@@ -210,31 +227,5 @@ export class GarageController {
       }
     };
     requestAnimationFrame(animate);
-  }
-
-  public isCarType(data: unknown): data is Car {
-    return (
-      typeof data === 'object' &&
-      data !== null &&
-      'id' in data &&
-      typeof data.id === 'number' &&
-      'name' in data &&
-      typeof data.name === 'string' &&
-      'color' in data &&
-      typeof data.name === 'string' &&
-      (!('isValid' in data) || typeof data.isValid === 'boolean')
-    );
-  }
-
-  public isCarEngineType(data: unknown): data is CarEngine {
-    return (
-      typeof data === 'object' &&
-      data !== null &&
-      'velocity' in data &&
-      typeof data.velocity === 'number' &&
-      'distance' in data &&
-      typeof data.distance === 'number' &&
-      (!('isValid' in data) || typeof data.isValid === 'boolean')
-    );
   }
 }

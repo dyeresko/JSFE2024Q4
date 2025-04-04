@@ -1,5 +1,63 @@
+import { Model } from '../model/model';
+import { WinnerRow } from '../types/types';
+import { isCarType, loadSVG } from '../utils/utilities';
 import { WinnersView } from '../view/winners/winners-view';
+import carURL from '../assets/images/car-icon.svg';
 
 export class WinnersController {
   public view!: WinnersView;
+  public page: string;
+  private model: Model;
+
+  constructor() {
+    this.model = new Model();
+    const pageFromStorage = sessionStorage.getItem('winnersPageNumber');
+    this.page = pageFromStorage === null ? '1' : pageFromStorage;
+  }
+
+  public async updateWinners(
+    page = 1,
+    sort: 'id' | 'wins' | 'time' = 'id',
+    order: 'ASC' | 'DESC' = 'DESC'
+  ): Promise<boolean> {
+    const winners = await this.model.getWinners(page, sort, order);
+    const winnersRows: WinnerRow[] = [];
+    for (const winner of winners) {
+      const car = await this.model.getCar(winner.id);
+      if (isCarType(car)) {
+        const winnerRow = {
+          id: winnersRows.length + 1,
+          carSprite: (await loadSVG(carURL, car.color)) as SVGSVGElement,
+          name: car.name,
+          wins: winner.wins,
+          time: winner.time,
+        };
+        winnersRows.push(winnerRow);
+      }
+    }
+    if (winnersRows.length > 0) {
+      this.view.updateWinners(winnersRows);
+      sessionStorage.setItem('winnersPageNumber', page.toString());
+      return true;
+    }
+    return false;
+  }
+  public async updateTotalCount(): Promise<void> {
+    const totalCount = await this.model.getTotalWinners();
+    this.view.updateTotalCount(totalCount);
+  }
+  public async handlePrevClick(): Promise<void> {
+    const pageNumber = Number.parseInt(this.page) - 1;
+    if (pageNumber > 0 && (await this.updateWinners(pageNumber))) {
+      this.page = pageNumber.toString();
+      this.view.updatePage(this.page);
+    }
+  }
+  public async handleNextClick(): Promise<void> {
+    const pageNumber = Number.parseInt(this.page) + 1;
+    if (await this.updateWinners(pageNumber)) {
+      this.page = pageNumber.toString();
+      this.view.updatePage(this.page);
+    }
+  }
 }
