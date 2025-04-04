@@ -47,6 +47,7 @@ export class GarageController {
       this.page = pageNumber.toString();
       this.view.updatePage(this.page);
     }
+    this.toggleRaceButton(false);
   }
   public async handleNextClick(): Promise<void> {
     this.raceField = createElement({ element: 'div', classes: ['undefined'] });
@@ -55,6 +56,7 @@ export class GarageController {
       this.page = pageNumber.toString();
       this.view.updatePage(this.page);
     }
+    this.toggleRaceButton(false);
   }
 
   public handleNameToCreateInput(name: string): void {
@@ -163,6 +165,7 @@ export class GarageController {
       })
       .then(async (carInfo) => {
         toggleInputs(false);
+        this.toggleRaceButton(true);
         console.log(carInfo);
         if (isCarType(carInfo.car) && isCarEngineType(carInfo.engine)) {
           const winnerTime = Number.parseFloat((carInfo.engine.distance / carInfo.engine.velocity / 1000).toFixed(2));
@@ -195,10 +198,17 @@ export class GarageController {
 
   public async handleResetClick() {
     for (const carState of this.carStates) {
-      this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
-        carState.isAnimating = false;
-        carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
-      });
+      await this.model.startStopDriveEngine(carState.id, 'stopped');
+      carState.isAnimating = false;
+      carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
+    }
+    this.toggleRaceButton(false);
+  }
+
+  public toggleRaceButton(disabled: boolean) {
+    const raceButton = document.querySelector('.race-button');
+    if (raceButton instanceof HTMLButtonElement) {
+      raceButton.disabled = disabled;
     }
   }
 
