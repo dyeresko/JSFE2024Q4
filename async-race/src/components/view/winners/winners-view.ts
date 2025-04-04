@@ -2,6 +2,7 @@ import { WinnersController } from '../../controller/winners-controller';
 import { Router } from '../../router/router';
 import { WinnerRow } from '../../types/types';
 import { createButton, createElement, drawButton } from '../../utils/utilities';
+import './winners.css';
 
 export class WinnersView {
   public main: HTMLElement;
@@ -34,7 +35,7 @@ export class WinnersView {
     this.controller.updateTotalCount();
     this.controller.updateWinners(Number.parseInt(this.controller.page));
   }
-  public drawPagination(): void {
+  private drawPagination(): void {
     const pagination = createElement({ element: 'div', classes: ['pagination'], parent: this.main });
     this.drawPrevButton(pagination);
     pagination.append(this.page);
@@ -73,7 +74,7 @@ export class WinnersView {
     this.page.textContent = page;
   }
 
-  public drawTableHead() {
+  private drawTableHead() {
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
     const headers = ['№', 'Car', 'Name', 'Wins', 'Best time (seconds)'];
@@ -98,7 +99,7 @@ export class WinnersView {
     this.table.append(thead);
   }
 
-  public drawTableBody(winnerRows: WinnerRow[]) {
+  private drawTableBody(winnerRows: WinnerRow[]) {
     const tbody = document.createElement('tbody');
     for (const winnerRow of winnerRows) {
       const row = document.createElement('tr');

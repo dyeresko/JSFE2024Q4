@@ -112,6 +112,16 @@ export class GarageController {
     this.carToUpdate.color = color;
   }
 
+  public async handleDeleteClick(id: number) {
+    await this.model.deleteCar(id);
+    if (isWinner(await this.model.getWinner(id))) {
+      await this.model.deleteWinner(id);
+    }
+    await this.updateCars(Number.parseInt(this.page));
+    await this.updateTotalCount();
+    this.view.updatePage(this.page);
+  }
+
   public async handleUpdateClick() {
     await this.model.updateCar(this.carToUpdate);
     await this.updateCars(Number.parseInt(this.page));
@@ -158,7 +168,7 @@ export class GarageController {
     }
     this.processWinner(promises);
   }
-  public async processWinner(promises: Promise<{ id: number; engine: unknown }>[]) {
+  private async processWinner(promises: Promise<{ id: number; engine: unknown }>[]) {
     Promise.any(promises)
       .then(async (result) => {
         return { car: await this.model.getCar(result.id), engine: result.engine };
@@ -166,7 +176,6 @@ export class GarageController {
       .then(async (carInfo) => {
         toggleInputs(false);
         this.toggleRaceButton(true);
-        console.log(carInfo);
         if (isCarType(carInfo.car) && isCarEngineType(carInfo.engine)) {
           const winnerTime = Number.parseFloat((carInfo.engine.distance / carInfo.engine.velocity / 1000).toFixed(2));
           this.view.drawModal(carInfo.car.name);
@@ -175,7 +184,6 @@ export class GarageController {
             if (existingWinner.time > winnerTime) {
               existingWinner.time = winnerTime;
             }
-            console.log(winnerTime);
             existingWinner.wins += 1;
             await this.model.updateWinner(existingWinner);
           } else {
@@ -205,14 +213,14 @@ export class GarageController {
     this.toggleRaceButton(false);
   }
 
-  public toggleRaceButton(disabled: boolean) {
+  private toggleRaceButton(disabled: boolean) {
     const raceButton = document.querySelector('.race-button');
     if (raceButton instanceof HTMLButtonElement) {
       raceButton.disabled = disabled;
     }
   }
 
-  public animateCar(id: number, carEngine: CarEngine) {
+  private animateCar(id: number, carEngine: CarEngine) {
     const carState = this.carStates.find((carState) => carState.id === id) as CarState;
     carState.isAnimating = true;
     let startTime = 0;

@@ -18,8 +18,7 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return await response.json();
-    } catch (error) {
-      console.error(error);
+    } catch {
       return [];
     }
   }
@@ -34,8 +33,22 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return await response.json();
-    } catch (error) {
-      console.error(error);
+    } catch {
+      return {};
+    }
+  }
+
+  public async deleteCar(id: number): Promise<unknown> {
+    const url = `${this.domain}/garage/${id}`;
+    try {
+      const response = await fetch(url, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      return await response.json();
+    } catch {
       return {};
     }
   }
@@ -51,8 +64,7 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return json.length;
-    } catch (error) {
-      console.error(error);
+    } catch {
       return '';
     }
   }
@@ -116,8 +128,7 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return json.length;
-    } catch (error) {
-      console.error(error);
+    } catch {
       return '';
     }
   }
@@ -132,8 +143,7 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return await response.json();
-    } catch (error) {
-      console.error(error);
+    } catch {
       return {};
     }
   }
@@ -173,6 +183,21 @@ export class Model {
       console.error(error);
     }
   }
+
+  public async deleteWinner(id: number): Promise<unknown> {
+    const url = `${this.domain}/winners/${id}`;
+    try {
+      const response = await fetch(url, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      return await response.json();
+    } catch {
+      return {};
+    }
+  }
   public async getWinners(
     page = 1,
     sort: 'id' | 'wins' | 'time' = 'time',
@@ -187,8 +212,7 @@ export class Model {
         throw new Error(`${response.status} ${response.statusText}`);
       }
       return await response.json();
-    } catch (error) {
-      console.error(error);
+    } catch {
       return [];
     }
   }
