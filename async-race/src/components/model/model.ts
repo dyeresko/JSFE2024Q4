@@ -175,7 +175,7 @@ export class Model {
   }
   public async getWinners(
     page = 1,
-    sort: 'id' | 'wins' | 'time' = 'id',
+    sort: 'id' | 'wins' | 'time' = 'time',
     order: 'ASC' | 'DESC' = 'DESC'
   ): Promise<Winner[]> {
     const url = `${this.domain}/winners?_page=${page}&_limit=${this.winnersLimit}&_sort=${sort}&_order=${order}`;

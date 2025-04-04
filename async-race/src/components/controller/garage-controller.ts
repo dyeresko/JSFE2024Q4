@@ -129,7 +129,7 @@ export class GarageController {
       await this.model.startStopDriveEngine(id, 'drive');
     } catch (error) {
       carState.isAnimating = false;
-      throw error;
+      console.error(error);
     }
   }
 

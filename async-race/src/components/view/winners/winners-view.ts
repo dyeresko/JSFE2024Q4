@@ -24,12 +24,13 @@ export class WinnersView {
       parent: this.main,
     });
     this.table = document.createElement('table');
+    this.drawTableHead();
     this.table.classList.add('winners-table');
-    this.main.append(this.table);
   }
   public draw(): void {
     document.body.append(this.main);
     this.drawPagination();
+    this.main.append(this.table);
     this.controller.updateTotalCount();
     this.controller.updateWinners(Number.parseInt(this.controller.page));
   }
@@ -72,7 +73,7 @@ export class WinnersView {
     this.page.textContent = page;
   }
 
-  public drawTable(winnerRows: WinnerRow[]) {
+  public drawTableHead() {
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
     const headers = ['№', 'Car', 'Name', 'Wins', 'Best time (seconds)'];
@@ -80,9 +81,24 @@ export class WinnersView {
       const th = document.createElement('th');
       th.textContent = headerText;
       headerRow.append(th);
+      if (headerText === 'Wins') {
+        th.classList.add('win-cell');
+        th.addEventListener('click', () => {
+          this.controller.handleWinsClick(th);
+        });
+      }
+      if (headerText === 'Best time (seconds)') {
+        th.classList.add('time-cell');
+        th.addEventListener('click', () => {
+          this.controller.handleTimeClick(th);
+        });
+      }
     });
     thead.append(headerRow);
     this.table.append(thead);
+  }
+
+  public drawTableBody(winnerRows: WinnerRow[]) {
     const tbody = document.createElement('tbody');
     for (const winnerRow of winnerRows) {
       const row = document.createElement('tr');
@@ -101,10 +117,7 @@ export class WinnersView {
   }
 
   public updateWinners(winnerRows: WinnerRow[]): void {
-    this.table.remove();
-    this.table = document.createElement('table');
-    this.main.append(this.table);
-    this.table.classList.add('winners-table');
-    this.drawTable(winnerRows);
+    this.table.querySelector('tbody')?.remove();
+    this.drawTableBody(winnerRows);
   }
 }
