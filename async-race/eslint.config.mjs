@@ -7,13 +7,14 @@ import prettier from 'eslint-plugin-prettier';
 import configPrettier from 'eslint-config-prettier';
 
 export default defineConfig([
-  { files: ['**/*.{js,mjs,cjs,ts}'] },
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    ignores: ['**/*.js'],
+  },
+  {
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    files: ['**/*.{ts}'],
     plugins: { js },
     extends: ['js/recommended'],
   },

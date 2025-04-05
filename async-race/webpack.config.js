@@ -1,7 +1,6 @@
 const path = require('path');
 const HTMLWebpackPlugin = require('html-webpack-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
-const CopyPlugin = require('copy-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
 
 module.exports = {
@@ -18,14 +17,6 @@ module.exports = {
       favicon: path.join(__dirname, 'src', 'favicon.png'),
     }),
     new CleanWebpackPlugin(),
-    new CopyPlugin({
-      patterns: [
-        {
-          from: path.resolve(__dirname, 'src/components/assets/images'),
-          to: path.resolve(__dirname, 'dist/img'),
-        },
-      ],
-    }),
     new ESLintPlugin({ extensions: ['.ts'] }),
   ],
   devServer: {
