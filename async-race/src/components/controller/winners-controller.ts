@@ -1,11 +1,12 @@
 import { Model } from '../model/model';
 import { WinnerRow } from '../types/types';
-import { isCarType, loadSVG } from '../utils/utilities';
+import { createElement, isCarType, loadSVG } from '../utils/utilities';
 import { WinnersView } from '../view/winners/winners-view';
 import carURL from '../assets/images/car-icon.svg';
+import { Router } from '../router/router';
 
 export class WinnersController {
-  public view!: WinnersView;
+  public view: WinnersView;
   public page: string;
   private model: Model;
 
@@ -13,6 +14,7 @@ export class WinnersController {
     this.model = new Model();
     const pageFromStorage = sessionStorage.getItem('winnersPageNumber');
     this.page = pageFromStorage === null ? '1' : pageFromStorage;
+    this.view = new WinnersView(this, new Router(createElement({ element: 'div', classes: ['undefined'] }), this));
   }
 
   public async updateWinners(
@@ -25,14 +27,17 @@ export class WinnersController {
     for (const winner of winners) {
       const car = await this.model.getCar(winner.id);
       if (isCarType(car)) {
-        const winnerRow = {
-          id: winnersRows.length + 1,
-          carSprite: (await loadSVG(carURL, car.color)) as SVGSVGElement,
-          name: car.name,
-          wins: winner.wins,
-          time: winner.time,
-        };
-        winnersRows.push(winnerRow);
+        const carSprite = await loadSVG(carURL, car.color);
+        if (carSprite instanceof SVGSVGElement) {
+          const winnerRow = {
+            id: winnersRows.length + 1,
+            carSprite: carSprite,
+            name: car.name,
+            wins: winner.wins,
+            time: winner.time,
+          };
+          winnersRows.push(winnerRow);
+        }
       }
     }
     if (winnersRows.length > 0) {

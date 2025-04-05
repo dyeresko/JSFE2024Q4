@@ -20,8 +20,8 @@ export class Router {
   public routes: route[];
   public main: HTMLElement;
   private potentialMatches: match[];
-  private garageController: GarageController;
-  constructor(main: HTMLElement, garageController: GarageController) {
+  private garageController: GarageController | WinnersController;
+  constructor(main: HTMLElement, garageController: GarageController | WinnersController) {
     this.garageController = garageController;
     this.main = main;
     this.routes = this.initializeRoutes();

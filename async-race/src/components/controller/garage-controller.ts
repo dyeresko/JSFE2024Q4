@@ -1,11 +1,20 @@
 import { carBrands, carModels } from '../data/car-names';
 import { Model } from '../model/model';
+import { Router } from '../router/router';
 import { Car, CarEngine, CarState } from '../types/types';
-import { createElement, getRandomColor, isCarEngineType, isCarType, isWinner, toggleInputs } from '../utils/utilities';
+import {
+  createElement,
+  getRandomColor,
+  isCarEngineType,
+  isCarState,
+  isCarType,
+  isWinner,
+  toggleInputs,
+} from '../utils/utilities';
 import { GarageView } from '../view/garage/garage-view';
 
 export class GarageController {
-  public view!: GarageView;
+  public view: GarageView;
   public page: string;
   public carNameToCreate: string;
   public carColorToCreate: string;
@@ -14,6 +23,7 @@ export class GarageController {
   private model: Model;
   private carToUpdate: Car;
   constructor() {
+    this.view = new GarageView(this, new Router(createElement({ element: 'div', classes: ['undefined'] }), this));
     this.carStates = [];
     this.raceField = createElement({ element: 'div', classes: ['undefined'] });
     this.model = new Model();
@@ -130,16 +140,18 @@ export class GarageController {
   }
   public async handleStartEngineClick(id: number, stopButton: HTMLButtonElement) {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
-    const carState = this.carStates.find((carState) => carState.id === id) as CarState;
-    stopButton.disabled = false;
-    if (isCarEngineType(carEngine)) {
-      this.animateCar(id, carEngine);
-    }
-    try {
-      await this.model.startStopDriveEngine(id, 'drive');
-    } catch (error) {
-      carState.isAnimating = false;
-      console.error(error);
+    const carState = this.carStates.find((carState) => carState.id === id);
+    if (isCarState(carState)) {
+      stopButton.disabled = false;
+      if (isCarEngineType(carEngine)) {
+        this.animateCar(id, carEngine);
+      }
+      try {
+        await this.model.startStopDriveEngine(id, 'drive');
+      } catch (error) {
+        carState.isAnimating = false;
+        console.error(error);
+      }
     }
   }
 
@@ -221,29 +233,31 @@ export class GarageController {
   }
 
   private animateCar(id: number, carEngine: CarEngine) {
-    const carState = this.carStates.find((carState) => carState.id === id) as CarState;
-    carState.isAnimating = true;
-    let startTime = 0;
-    let carX = 0;
-    let velocity = 0;
-    const animate = (timestamp: number) => {
-      if (carState.isAnimating) {
-        requestAnimationFrame(animate);
-      }
-      if (startTime === 0) {
-        startTime = timestamp;
-      }
-      const elapsed = (timestamp - startTime) / 1000;
-      const distance = this.raceField.offsetWidth - carState.carSprite.width.baseVal.value;
-      if (carX >= distance || carEngine.velocity === 0) {
-        carState.isAnimating = false;
-      }
-      velocity = distance / (carEngine.distance / carEngine.velocity / 1000);
-      carX = velocity * elapsed;
-      if (carState.isAnimating) {
-        carState.carSprite.setAttribute('transform', `translate(${carX}, 0) matrix(-1, 0, 0, 1, 0, 0)`);
-      }
-    };
-    requestAnimationFrame(animate);
+    const carState = this.carStates.find((carState) => carState.id === id);
+    if (isCarState(carState)) {
+      carState.isAnimating = true;
+      let startTime = 0;
+      let carX = 0;
+      let velocity = 0;
+      const animate = (timestamp: number) => {
+        if (carState.isAnimating) {
+          requestAnimationFrame(animate);
+        }
+        if (startTime === 0) {
+          startTime = timestamp;
+        }
+        const elapsed = (timestamp - startTime) / 1000;
+        const distance = this.raceField.offsetWidth - carState.carSprite.width.baseVal.value;
+        if (carX >= distance || carEngine.velocity === 0) {
+          carState.isAnimating = false;
+        }
+        velocity = distance / (carEngine.distance / carEngine.velocity / 1000);
+        carX = velocity * elapsed;
+        if (carState.isAnimating) {
+          carState.carSprite.setAttribute('transform', `translate(${carX}, 0) matrix(-1, 0, 0, 1, 0, 0)`);
+        }
+      };
+      requestAnimationFrame(animate);
+    }
   }
 }

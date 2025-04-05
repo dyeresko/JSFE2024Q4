@@ -1,4 +1,4 @@
-import { Car, CarEngine, Winner } from '../types/types';
+import { Car, CarEngine, CarState, Winner } from '../types/types';
 
 type Parameters_ = {
   id?: string;
@@ -83,20 +83,6 @@ export function drawButton(button: HTMLButtonElement, handler: () => void): void
   button.addEventListener('click', () => handler());
 }
 
-export function drawWheelButton(button: HTMLButtonElement, handler: (element: HTMLButtonElement) => void): void {
-  button.addEventListener('click', () => handler(button));
-}
-
-export function toDeg(rad: number): number {
-  return rad * (180 / Math.PI);
-}
-
-export function easeOutSine(x: number): number {
-  return Math.sin((x * Math.PI) / 2);
-}
-export function getPercent(input: number, min: number, max: number): number {
-  return ((input - min) * 100) / (max - min) / 100;
-}
 export async function loadSVG(url: string, color?: string) {
   const response = await fetch(url);
   const svgText = await response.text();
@@ -154,6 +140,19 @@ export function isWinner(data: unknown): data is Winner {
     typeof data.wins === 'number' &&
     'time' in data &&
     typeof data.time === 'number' &&
+    (!('isValid' in data) || typeof data.isValid === 'boolean')
+  );
+}
+export function isCarState(data: unknown): data is CarState {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'id' in data &&
+    typeof data.id === 'number' &&
+    'isAnimating' in data &&
+    typeof data.isAnimating === 'boolean' &&
+    'carSprite' in data &&
+    typeof data.carSprite === 'number' &&
     (!('isValid' in data) || typeof data.isValid === 'boolean')
   );
 }
