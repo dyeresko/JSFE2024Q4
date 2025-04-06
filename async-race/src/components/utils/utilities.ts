@@ -152,7 +152,7 @@ export function isCarState(data: unknown): data is CarState {
     'isAnimating' in data &&
     typeof data.isAnimating === 'boolean' &&
     'carSprite' in data &&
-    typeof data.carSprite === 'number' &&
+    data.carSprite instanceof SVGSVGElement &&
     (!('isValid' in data) || typeof data.isValid === 'boolean')
   );
 }
