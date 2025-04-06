@@ -12,12 +12,14 @@ export class GarageView {
   public garage: HTMLElement;
   public router: Router;
   public updateForm: HTMLElement;
+  public modal: Modal;
   private controller: GarageController;
   private garageHeading: HTMLElement;
   private garageHeadingName: string;
   private page: HTMLElement;
   private createForm: HTMLElement;
   constructor(controller: GarageController, router: Router) {
+    this.modal = new Modal();
     this.controller = controller;
     this.router = router;
     this.main = router.main;
@@ -37,7 +39,6 @@ export class GarageView {
     document.body.append(this.main);
     this.drawPagination();
     this.drawCreateForm();
-    this.drawUpdateForm();
     this.drawGenerateCarsButton(this.main);
     this.drawResetButton(this.main);
     this.drawRaceButton(this.main);
@@ -75,7 +76,7 @@ export class GarageView {
   }
 
   private generateUpdateForm(): HTMLElement {
-    const form = createElement({ element: 'div', classes: ['update-form'], parent: this.main });
+    const form = createElement({ element: 'div', classes: ['update-form'] });
     const nameToUpdate = createInput({
       element: 'input',
       classes: ['name-to-update'],
@@ -85,7 +86,6 @@ export class GarageView {
       parent: form,
     });
     nameToUpdate.addEventListener('input', () => this.controller.handleNameToUpdateInput(nameToUpdate.value));
-    nameToUpdate.disabled = true;
     const colorToUpdate = createInput({
       element: 'input',
       classes: ['color-to-update'],
@@ -95,7 +95,6 @@ export class GarageView {
       type: 'color',
     });
     colorToUpdate.addEventListener('input', () => this.controller.handleColorToUpdateInput(colorToUpdate.value));
-    colorToUpdate.disabled = true;
     this.drawUpdateButton(form);
     return form;
   }
@@ -129,9 +128,6 @@ export class GarageView {
       }
     }
   }
-  private drawUpdateForm(): void {
-    this.main.append(this.updateForm);
-  }
   private drawCreateForm(): void {
     this.main.append(this.createForm);
   }
@@ -148,14 +144,16 @@ export class GarageView {
     this.drawNextButton(pagination);
   }
 
-  public drawModal(carName: string, time: number): void {
-    const modal = new Modal();
-    const content = createElement({
-      element: 'div',
-      classes: ['modal-content'],
-      text: `${carName} won this race in ${time} seconds!`,
-    });
-    modal.generateModal(content);
+  public drawModal(textContent?: string, contentToAdd?: HTMLElement): void {
+    const content =
+      contentToAdd === undefined
+        ? createElement({
+            element: 'div',
+            classes: ['modal-content'],
+            text: textContent === undefined ? '' : textContent,
+          })
+        : contentToAdd;
+    this.modal.generateModal(content);
   }
 
   private drawResetButton(parent: HTMLElement): void {
@@ -253,11 +251,10 @@ export class GarageView {
   private drawUpdateButton(parent: HTMLElement): void {
     const button = createButton({
       element: 'button',
-      classes: ['ui-button', 'confirm-button'],
+      classes: ['ui-button', 'update-button'],
       parent: parent,
       text: 'Update',
     });
-    button.disabled = true;
     drawButton(button, () => {
       this.controller.handleUpdateClick();
     });

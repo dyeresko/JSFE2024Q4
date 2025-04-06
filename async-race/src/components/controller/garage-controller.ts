@@ -101,8 +101,7 @@ export class GarageController {
   public handleSelectClick(car: Car) {
     const children = this.view.updateForm.children;
     [...children].forEach((child) => {
-      if (child instanceof HTMLInputElement || child instanceof HTMLButtonElement) {
-        child.disabled = false;
+      if (child instanceof HTMLInputElement) {
         if (child.classList.contains('name-to-update')) {
           child.value = car.name;
         }
@@ -112,6 +111,7 @@ export class GarageController {
       }
     });
     this.carToUpdate = car;
+    this.view.drawModal(undefined, this.view.updateForm);
   }
 
   public handleNameToUpdateInput(name: string) {
@@ -137,6 +137,7 @@ export class GarageController {
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
+    this.view.modal.closeModal();
   }
   public async handleStartEngineClick(id: number, stopButton: HTMLButtonElement) {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
@@ -190,7 +191,7 @@ export class GarageController {
         this.toggleRaceButton(true);
         if (isCarType(carInfo.car) && isCarEngineType(carInfo.engine)) {
           const winnerTime = Number.parseFloat((carInfo.engine.distance / carInfo.engine.velocity / 1000).toFixed(2));
-          this.view.drawModal(carInfo.car.name, winnerTime);
+          this.view.drawModal(`${carInfo.car.name} won this race in ${winnerTime} seconds!`);
           const existingWinner = await this.model.getWinner(carInfo.car.id);
           if (isWinner(existingWinner)) {
             if (existingWinner.time > winnerTime) {
