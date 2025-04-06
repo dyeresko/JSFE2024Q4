@@ -74,7 +74,7 @@ export class WinnersView {
     this.page.textContent = page;
   }
 
-  private drawTableHead() {
+  private drawTableHead(): void {
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
     const headers = ['№', 'Car', 'Name', 'Wins', 'Best time (seconds)'];

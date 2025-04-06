@@ -98,7 +98,7 @@ export class GarageController {
     await this.updateTotalCount();
     this.view.updatePage(this.page);
   }
-  public handleSelectClick(car: Car) {
+  public handleSelectClick(car: Car): void {
     const children = this.view.updateForm.children;
     [...children].forEach((child) => {
       if (child instanceof HTMLInputElement) {
@@ -114,15 +114,15 @@ export class GarageController {
     this.view.drawModal(undefined, this.view.updateForm);
   }
 
-  public handleNameToUpdateInput(name: string) {
+  public handleNameToUpdateInput(name: string): void {
     this.carToUpdate.name = name;
   }
 
-  public handleColorToUpdateInput(color: string) {
+  public handleColorToUpdateInput(color: string): void {
     this.carToUpdate.color = color;
   }
 
-  public async handleDeleteClick(id: number) {
+  public async handleDeleteClick(id: number): Promise<void> {
     await this.model.deleteCar(id);
     if (isWinner(await this.model.getWinner(id))) {
       await this.model.deleteWinner(id);
@@ -132,14 +132,18 @@ export class GarageController {
     this.view.updatePage(this.page);
   }
 
-  public async handleUpdateClick() {
+  public async handleUpdateClick(): Promise<void> {
     await this.model.updateCar(this.carToUpdate);
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
     this.view.modal.closeModal();
   }
-  public async handleStartEngineClick(id: number, stopButton: HTMLButtonElement, startButton: HTMLButtonElement) {
+  public async handleStartEngineClick(
+    id: number,
+    stopButton: HTMLButtonElement,
+    startButton: HTMLButtonElement
+  ): Promise<void> {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
     const carState = this.carStates.find((carState) => carState.id === id);
     startButton.disabled = true;
@@ -158,7 +162,7 @@ export class GarageController {
     }
   }
 
-  public async handleStartRaceButton() {
+  public async handleStartRaceButton(): Promise<void> {
     const promises = [];
     toggleInputs(true);
     for (const carState of this.carStates) {
@@ -183,7 +187,7 @@ export class GarageController {
     }
     this.processWinner(promises);
   }
-  private async processWinner(promises: Promise<{ id: number; engine: unknown }>[]) {
+  private async processWinner(promises: Promise<{ id: number; engine: unknown }>[]): Promise<void> {
     Promise.any(promises)
       .then(async (result) => {
         return { car: await this.model.getCar(result.id), engine: result.engine };
@@ -208,7 +212,11 @@ export class GarageController {
       })
       .catch(console.error);
   }
-  public async handleStopEngineClick(id: number, button: HTMLButtonElement, startButton: HTMLButtonElement) {
+  public async handleStopEngineClick(
+    id: number,
+    button: HTMLButtonElement,
+    startButton: HTMLButtonElement
+  ): Promise<void> {
     const carState = this.carStates.find((carState) => carState.id === id);
     if (carState) {
       this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
@@ -220,7 +228,7 @@ export class GarageController {
     }
   }
 
-  public async handleResetClick() {
+  public async handleResetClick(): Promise<void> {
     for (const carState of this.carStates) {
       await this.model.startStopDriveEngine(carState.id, 'stopped');
       carState.isAnimating = false;
@@ -229,14 +237,14 @@ export class GarageController {
     this.toggleRaceButton(false);
   }
 
-  private toggleRaceButton(disabled: boolean) {
+  private toggleRaceButton(disabled: boolean): void {
     const raceButton = document.querySelector('.race-button');
     if (raceButton instanceof HTMLButtonElement) {
       raceButton.disabled = disabled;
     }
   }
 
-  private animateCar(id: number, carEngine: CarEngine) {
+  private animateCar(id: number, carEngine: CarEngine): void {
     const carState = this.carStates.find((carState) => carState.id === id);
     if (isCarState(carState)) {
       carState.isAnimating = true;

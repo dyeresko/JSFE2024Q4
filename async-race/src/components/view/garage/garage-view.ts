@@ -181,7 +181,7 @@ export class GarageView {
     return button;
   }
 
-  private drawDeleteButton(parent: HTMLElement, id: number) {
+  private drawDeleteButton(parent: HTMLElement, id: number): void {
     drawButton(
       createButton({
         element: 'button',
