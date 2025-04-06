@@ -114,9 +114,11 @@ export class GarageView {
       }
       if (carSprite !== null) {
         const stopButton = this.createStopEngineButton();
-        stopButton.addEventListener('click', () => this.controller.handleStopEngineClick(car.id, stopButton));
+        const startButton = this.drawStartEngineButton(ui, car.id, stopButton);
+        stopButton.addEventListener('click', () =>
+          this.controller.handleStopEngineClick(car.id, stopButton, startButton)
+        );
         stopButton.disabled = true;
-        this.drawStartEngineButton(ui, car.id, stopButton);
         ui.append(stopButton);
         this.controller.carStates.push({ id: car.id, carSprite: carSprite, isAnimating: false });
       }
@@ -193,18 +195,17 @@ export class GarageView {
     );
   }
 
-  private drawStartEngineButton(parent: HTMLElement, id: number, stopButton: HTMLButtonElement): void {
-    drawButton(
-      createButton({
-        element: 'button',
-        classes: ['ui-button', 'start-button'],
-        parent: parent,
-        text: 'A',
-      }),
-      () => {
-        this.controller.handleStartEngineClick(id, stopButton);
-      }
-    );
+  private drawStartEngineButton(parent: HTMLElement, id: number, stopButton: HTMLButtonElement): HTMLButtonElement {
+    const button = createButton({
+      element: 'button',
+      classes: ['ui-button', 'start-button'],
+      parent: parent,
+      text: 'A',
+    });
+    drawButton(button, () => {
+      this.controller.handleStartEngineClick(id, stopButton, button);
+    });
+    return button;
   }
 
   private drawGenerateCarsButton(parent: HTMLElement): void {

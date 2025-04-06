@@ -139,9 +139,10 @@ export class GarageController {
     this.view.updatePage(this.page);
     this.view.modal.closeModal();
   }
-  public async handleStartEngineClick(id: number, stopButton: HTMLButtonElement) {
+  public async handleStartEngineClick(id: number, stopButton: HTMLButtonElement, startButton: HTMLButtonElement) {
     const carEngine = await this.model.startStopDriveEngine(id, 'started');
     const carState = this.carStates.find((carState) => carState.id === id);
+    startButton.disabled = true;
     if (isCarState(carState)) {
       stopButton.disabled = false;
       if (isCarEngineType(carEngine)) {
@@ -149,6 +150,7 @@ export class GarageController {
       }
       try {
         await this.model.startStopDriveEngine(id, 'drive');
+        startButton.disabled = false;
       } catch (error) {
         carState.isAnimating = false;
         console.error(error);
@@ -206,13 +208,14 @@ export class GarageController {
       })
       .catch(console.error);
   }
-  public async handleStopEngineClick(id: number, button: HTMLButtonElement) {
+  public async handleStopEngineClick(id: number, button: HTMLButtonElement, startButton: HTMLButtonElement) {
     const carState = this.carStates.find((carState) => carState.id === id);
     if (carState) {
       this.model.startStopDriveEngine(carState.id, 'stopped').then(() => {
         carState.isAnimating = false;
         carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
         button.disabled = true;
+        startButton.disabled = false;
       });
     }
   }
