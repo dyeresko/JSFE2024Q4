@@ -148,12 +148,12 @@ export class GarageView {
     this.drawNextButton(pagination);
   }
 
-  public drawModal(carName: string): void {
+  public drawModal(carName: string, time: number): void {
     const modal = new Modal();
     const content = createElement({
       element: 'div',
       classes: ['modal-content'],
-      text: `${carName} won this race!`,
+      text: `${carName} won this race in ${time} seconds!`,
     });
     modal.generateModal(content);
   }

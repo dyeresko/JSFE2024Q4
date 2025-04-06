@@ -190,7 +190,7 @@ export class GarageController {
         this.toggleRaceButton(true);
         if (isCarType(carInfo.car) && isCarEngineType(carInfo.engine)) {
           const winnerTime = Number.parseFloat((carInfo.engine.distance / carInfo.engine.velocity / 1000).toFixed(2));
-          this.view.drawModal(carInfo.car.name);
+          this.view.drawModal(carInfo.car.name, winnerTime);
           const existingWinner = await this.model.getWinner(carInfo.car.id);
           if (isWinner(existingWinner)) {
             if (existingWinner.time > winnerTime) {
