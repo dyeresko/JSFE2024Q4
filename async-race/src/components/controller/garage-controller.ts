@@ -124,9 +124,7 @@ export class GarageController {
 
   public async handleDeleteClick(id: number): Promise<void> {
     await this.model.deleteCar(id);
-    if (isWinner(await this.model.getWinner(id))) {
-      await this.model.deleteWinner(id);
-    }
+    await this.model.deleteWinner(id);
     await this.updateCars(Number.parseInt(this.page));
     await this.updateTotalCount();
     this.view.updatePage(this.page);
@@ -155,9 +153,9 @@ export class GarageController {
       try {
         await this.model.startStopDriveEngine(id, 'drive');
         startButton.disabled = false;
-      } catch (error) {
+      } catch {
+        console.log("Car has been stopped suddenly. It's engine was broken down.");
         carState.isAnimating = false;
-        console.error(error);
       }
     }
   }
@@ -228,6 +226,12 @@ export class GarageController {
     }
   }
 
+  private toggleButton(button: Element, disabled: boolean) {
+    if (button instanceof HTMLButtonElement) {
+      button.disabled = disabled;
+    }
+  }
+
   public async handleResetClick(): Promise<void> {
     for (const carState of this.carStates) {
       await this.model.startStopDriveEngine(carState.id, 'stopped');
@@ -235,6 +239,15 @@ export class GarageController {
       carState.carSprite.setAttribute('transform', `translate(0, 0) matrix(-1, 0, 0, 1, 0, 0)`);
     }
     this.toggleRaceButton(false);
+    const startButtons = document.querySelectorAll('.start-button');
+    const stopButtons = document.querySelectorAll('.stop-button');
+    for (const button of startButtons) {
+      this.toggleButton(button, false);
+    }
+
+    for (const button of stopButtons) {
+      this.toggleButton(button, true);
+    }
   }
 
   private toggleRaceButton(disabled: boolean): void {
