@@ -218,7 +218,15 @@ export class GarageController {
           }
         }
       })
-      .catch(console.error);
+      .catch(() => {
+        toggleInputs(false);
+        const raceButton = document.querySelector('.race-button');
+        if (raceButton) this.toggleButton(raceButton, true);
+        const stopStartButtons = document.querySelectorAll('.start-button, .stop-button');
+        for (const button of stopStartButtons) {
+          this.toggleButton(button, true);
+        }
+      });
   }
   public async handleStopEngineClick(
     id: number,
