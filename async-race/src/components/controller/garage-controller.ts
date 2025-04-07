@@ -63,7 +63,7 @@ export class GarageController {
   public async handleNextClick(): Promise<void> {
     this.raceField = createElement({ element: 'div', classes: ['undefined'] });
     const pageNumber =
-      (Number.parseInt(this.page) + 1) * this.model.garageLimit <= Number.parseInt(await this.model.getTotalCars())
+      Number.parseInt(this.page) * this.model.garageLimit < Number.parseInt(await this.model.getTotalCars())
         ? Number.parseInt(this.page) + 1
         : Number.parseInt(this.page);
     if (await this.updateCars(pageNumber)) {
