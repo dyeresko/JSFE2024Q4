@@ -1,6 +1,6 @@
 import { Car, Winner } from '../types/types';
 export class Model {
-  private garageLimit: number;
+  public garageLimit: number;
   private winnersLimit: number;
   private domain: string;
   constructor() {
