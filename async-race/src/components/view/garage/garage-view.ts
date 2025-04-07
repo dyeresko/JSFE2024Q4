@@ -155,6 +155,7 @@ export class GarageView {
             text: textContent === undefined ? '' : textContent,
           })
         : contentToAdd;
+    this.modal = new Modal();
     this.modal.generateModal(content);
   }
 
