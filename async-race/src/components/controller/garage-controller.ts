@@ -51,7 +51,6 @@ export class GarageController {
   }
 
   public async handlePrevClick(): Promise<void> {
-    this.raceField = createElement({ element: 'div', classes: ['undefined'] });
     const pageNumber = Number.parseInt(this.page) - 1;
     if (pageNumber > 0 && (await this.updateCars(pageNumber))) {
       this.page = pageNumber.toString();
@@ -61,12 +60,11 @@ export class GarageController {
     if (raceButton) this.toggleButton(raceButton, false);
   }
   public async handleNextClick(): Promise<void> {
-    this.raceField = createElement({ element: 'div', classes: ['undefined'] });
     const pageNumber =
       Number.parseInt(this.page) * this.model.garageLimit < Number.parseInt(await this.model.getTotalCars())
         ? Number.parseInt(this.page) + 1
         : Number.parseInt(this.page);
-    if (await this.updateCars(pageNumber)) {
+    if (pageNumber !== Number.parseInt(this.page) && (await this.updateCars(pageNumber))) {
       this.page = pageNumber.toString();
       this.view.updatePage(this.page);
     }
@@ -271,6 +269,10 @@ export class GarageController {
 
   private animateCar(id: number, carEngine: CarEngine): void {
     const carState = this.carStates.find((carState) => carState.id === id);
+    const raceField = document.querySelector('.race-field');
+    if (raceField !== null && raceField instanceof HTMLElement) {
+      this.raceField = raceField;
+    }
     if (isCarState(carState)) {
       carState.isAnimating = true;
       let startTime = 0;
@@ -286,6 +288,7 @@ export class GarageController {
         const elapsed = (timestamp - startTime) / 1000;
         const distance = this.raceField.offsetWidth - carState.carSprite.width.baseVal.value;
         if (carX >= distance || carEngine.velocity === 0) {
+          console.log(distance);
           carState.isAnimating = false;
         }
         velocity = distance / (carEngine.distance / carEngine.velocity / 1000);

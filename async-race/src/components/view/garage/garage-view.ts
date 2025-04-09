@@ -109,9 +109,6 @@ export class GarageView {
       const carSprite = await loadSVG(carURL, car.color);
       const finishSprite = await loadSVG(finishURL);
       const raceField = createElement({ element: 'div', classes: ['race-field'] });
-      if (this.controller.raceField.classList.contains('undefined')) {
-        this.controller.raceField = raceField;
-      }
       if (carSprite !== null) {
         const stopButton = this.createStopEngineButton();
         const startButton = this.drawStartEngineButton(ui, car.id, stopButton);
