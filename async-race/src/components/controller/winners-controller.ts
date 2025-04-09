@@ -17,6 +17,21 @@ export class WinnersController {
     this.view = new WinnersView(this, new Router(createElement({ element: 'div', classes: ['undefined'] }), this));
   }
 
+  public async updateSorting(): Promise<void> {
+    const winCell = document.querySelector('.win-cell');
+    const timeCell = document.querySelector('.time-cell');
+    if (timeCell?.textContent === 'Best time (seconds)↓') {
+      await this.updateWinners(Number.parseInt(this.page), 'time', 'DESC');
+    } else if (timeCell?.textContent === 'Best time (seconds)↑') {
+      await this.updateWinners(Number.parseInt(this.page), 'time', 'ASC');
+    }
+    if (winCell?.textContent === 'Wins↓') {
+      await this.updateWinners(Number.parseInt(this.page), 'wins', 'DESC');
+    } else if (winCell?.textContent === 'Wins↑') {
+      await this.updateWinners(Number.parseInt(this.page), 'wins', 'ASC');
+    }
+  }
+
   public async updateWinners(
     page = 1,
     sort: 'id' | 'wins' | 'time' = 'time',
@@ -55,6 +70,7 @@ export class WinnersController {
     const pageNumber = Number.parseInt(this.page) - 1;
     if (pageNumber > 0 && (await this.updateWinners(pageNumber))) {
       this.page = pageNumber.toString();
+      this.updateSorting();
       this.view.updatePage(this.page);
     }
   }
@@ -62,6 +78,7 @@ export class WinnersController {
     const pageNumber = Number.parseInt(this.page) + 1;
     if (await this.updateWinners(pageNumber)) {
       this.page = pageNumber.toString();
+      this.updateSorting();
       this.view.updatePage(this.page);
     }
   }
@@ -80,16 +97,16 @@ export class WinnersController {
     }
   }
   public async handleWinsClick(th: HTMLTableCellElement): Promise<void> {
-    const winCell = document.querySelector('.time-cell');
-    if (winCell !== null) {
-      winCell.textContent = 'Best time (seconds)';
+    const timeCell = document.querySelector('.time-cell');
+    if (timeCell !== null) {
+      timeCell.textContent = 'Best time (seconds)';
     }
-    if (th.textContent === 'Wins' || th.textContent === 'Wins↓') {
+    if (th.textContent === 'Wins' || th.textContent === 'Wins↑') {
       await this.updateWinners(Number.parseInt(this.page), 'wins', 'DESC');
-      th.textContent = 'Wins↑';
-    } else if (th.textContent === 'Wins↑') {
-      await this.updateWinners(Number.parseInt(this.page), 'wins', 'ASC');
       th.textContent = 'Wins↓';
+    } else if (th.textContent === 'Wins↓') {
+      await this.updateWinners(Number.parseInt(this.page), 'wins', 'ASC');
+      th.textContent = 'Wins↑';
     }
   }
 }
