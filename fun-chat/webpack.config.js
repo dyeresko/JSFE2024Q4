@@ -12,7 +12,7 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, "src/index.html"),
       filename: "index.html",
-      favicon: path.join(__dirname, 'src', 'favicon.png'),
+      favicon: path.join(__dirname, 'src', 'icon.png'),
     }),
     new CleanWebpackPlugin(),
   ],
@@ -20,4 +20,12 @@ module.exports = {
     open: true,
     host: 'localhost',
   },
+  module: {
+    rules: [
+      {
+        test: /\.css$/i,
+        use: ['style-loader', 'css-loader'],
+      }
+    ]
+  }
 };
