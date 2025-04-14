@@ -14,5 +14,9 @@ module.exports = {
       filename: "index.html",
       favicon: path.join(__dirname, 'src', 'favicon.png'),
     })
-  ]
+  ],
+  devServer: {
+    open: true,
+    host: 'localhost',
+  },
 };
