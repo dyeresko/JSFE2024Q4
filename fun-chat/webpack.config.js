@@ -1,20 +1,22 @@
-const path = require("path");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
+const path = require('path');
+const HTMLWebpackPlugin = require('html-webpack-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
+const ESlintPlugin = require('eslint-webpack-plugin');
 module.exports = {
   entry: {
-    main: path.resolve(__dirname, "./src/index.ts"),
+    main: path.resolve(__dirname, './src/index.ts'),
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
   },
   plugins: [
-    new HtmlWebpackPlugin({
-      template: path.resolve(__dirname, "src/index.html"),
-      filename: "index.html",
+    new HTMLWebpackPlugin({
+      template: path.resolve(__dirname, 'src/index.html'),
+      filename: 'index.html',
       favicon: path.join(__dirname, 'src', 'icon.png'),
     }),
     new CleanWebpackPlugin(),
+    new ESlintPlugin({ extensions: ['ts'] }),
   ],
   devServer: {
     open: true,
@@ -29,7 +31,10 @@ module.exports = {
       {
         test: /\.ts$/i,
         use: 'ts-loader',
-      }
-    ]
-  }
+      },
+    ],
+  },
+  resolve: {
+    extensions: ['.ts', '.js'],
+  },
 };
