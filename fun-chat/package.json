@@ -3,12 +3,25 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,json,scss,md}": [
+      "eslint --ext .ts,.js --fix",
+      "prettier --write",
+      "git add"
+    ]
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack --mode=production --node-env=production",
     "start": "webpack serve --open --mode=development",
     "format": "npx prettier --write .",
     "ci:format": "npx prettier --check .",
+    "prepare": "cd .. && husky ./fun-chat/.husky",
     "lint": "npx eslint src/**/*.ts"
   },
   "keywords": [],
@@ -28,6 +41,8 @@
     "eslint-webpack-plugin": "^5.0.0",
     "globals": "^16.0.0",
     "html-webpack-plugin": "^5.6.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.1",
     "prettier": "3.5.3",
     "style-loader": "^4.0.0",
     "ts-loader": "^9.5.2",
