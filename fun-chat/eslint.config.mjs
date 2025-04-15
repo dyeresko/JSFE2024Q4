@@ -27,6 +27,7 @@ export default defineConfig([
           semi: true,
           singleQuote: true,
           printWidth: 120,
+          endOfLine: 'auto',
         },
       ],
     },
