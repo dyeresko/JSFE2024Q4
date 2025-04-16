@@ -6,8 +6,8 @@ export class LoginController {
   public view: LoginView;
   private isLoginValid = false;
   private isPasswordValid = false;
-  private passwordLengthText = 'The password length must be more than 6';
-  private loginLengthText = 'The login length must be more than 5';
+  private passwordLengthText = 'The password length must be more than 5';
+  private loginLengthText = 'The login length must be more than 4';
   private passwordCharacterText = 'The password must contain uppercase and lowercase letter';
 
   constructor() {
@@ -29,7 +29,7 @@ export class LoginController {
     } else {
       if (errorLabel === null) {
         container.append(
-          createElement({ element: 'label', classes: ['login-length', 'error'], text: this.loginLengthText })
+          createElement({ element: 'span', classes: ['login-length', 'error'], text: this.loginLengthText })
         );
       }
       input.classList.add('input-error');
@@ -53,7 +53,7 @@ export class LoginController {
       } else {
         if (errorLabelLength === null)
           container.append(
-            createElement({ element: 'label', classes: ['password-length', 'error'], text: this.passwordLengthText })
+            createElement({ element: 'span', classes: ['password-length', 'error'], text: this.passwordLengthText })
           );
       }
       if (this.validatePasswordCharacters(input.value)) {
@@ -62,7 +62,7 @@ export class LoginController {
         if (errorLabelCharacters === null)
           container.append(
             createElement({
-              element: 'label',
+              element: 'span',
               classes: ['password-characters', 'error'],
               text: this.passwordCharacterText,
             })

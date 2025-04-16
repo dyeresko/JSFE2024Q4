@@ -34,9 +34,9 @@ export class LoginView {
   }
 
   private generateSubmitButton(parent: HTMLElement): HTMLButtonElement {
-    const submitButton = createButton({ type: 'submit', classes: ['button', 'submit-button'], parent: parent });
+    const submitButton = createButton({ type: 'submit', classes: ['button', 'sign-in-button'], parent: parent });
     submitButton.disabled = true;
-    submitButton.textContent = 'Submit';
+    submitButton.textContent = 'Sign in';
     submitButton.addEventListener('click', () => this.controller.handleSubmitClick());
     return submitButton;
   }
