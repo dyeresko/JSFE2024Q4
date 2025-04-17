@@ -5,6 +5,7 @@ import { ChatController } from '../controller/chat-controller';
 import { ChatView } from '../view/chat/chat-view';
 import { LoginController } from '../controller/login-controller';
 import { LoginView } from '../view/login/login-view';
+import { WebsocketController } from '../controller/websocket-controller';
 
 type route = {
   path: string;
@@ -20,10 +21,12 @@ export class Router {
   public routes: route[];
   public main: HTMLElement;
   private potentialMatches: match[];
+  private websocketController: WebsocketController;
   constructor(main: HTMLElement) {
     this.main = main;
     this.routes = this.initializeRoutes();
     this.potentialMatches = this.initializePotentialMatches();
+    this.websocketController = new WebsocketController();
   }
   public handleRouterEvents(): void {
     globalThis.addEventListener('hashchange', () => {
@@ -35,9 +38,6 @@ export class Router {
       }
       this.start();
     });
-    if (sessionStorage.getItem('garagePageNumber') !== null) {
-      sessionStorage.setItem('garagePageNumber', '1');
-    }
     globalThis.addEventListener('popstate', () => this.start());
   }
 
@@ -47,13 +47,19 @@ export class Router {
     if (match === undefined) {
       this.main.remove();
       this.main = createElement({ element: 'main', classes: ['main'] });
-      const controller = new ErrorController();
+      const controller = new ErrorController(this);
       const view = new ErrorView(controller, this);
       controller.view = view;
       view.draw();
       return;
     }
-    match?.route.view();
+    if (sessionStorage.getItem('login')) {
+      this.routes.find((route) => route.path === '/chat')?.view();
+      globalThis.location.hash = '/chat';
+      return;
+    }
+    this.routes.find((route) => route.path === '/')?.view();
+    globalThis.location.hash = '/';
   }
 
   private initializePotentialMatches(): match[] {
@@ -71,7 +77,7 @@ export class Router {
         view: (): void => {
           this.main.remove();
           this.main = createElement({ element: 'main', classes: ['main'] });
-          const controller = new LoginController();
+          const controller = new LoginController(this.websocketController, this);
           const view = new LoginView(controller, this);
           controller.view = view;
           view.draw();
@@ -82,7 +88,7 @@ export class Router {
         view: (): void => {
           this.main.remove();
           this.main = createElement({ element: 'main', classes: ['main'] });
-          const controller = new ChatController();
+          const controller = new ChatController(this.websocketController, this);
           const view = new ChatView(controller, this);
           controller.view = view;
           view.draw();

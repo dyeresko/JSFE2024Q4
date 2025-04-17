@@ -1,11 +1,15 @@
 import { Router } from '../router/router';
-import { createElement } from '../utils/utilities';
 import { ChatView } from '../view/chat/chat-view';
+import { WebsocketController } from './websocket-controller';
 
 export class ChatController {
   public view: ChatView;
+  private websocketController: WebsocketController;
+  private router: Router;
 
-  constructor() {
-    this.view = new ChatView(this, new Router(createElement({ element: 'div', classes: ['undefined'] })));
+  constructor(websocketController: WebsocketController, router: Router) {
+    this.router = router;
+    this.websocketController = websocketController;
+    this.view = new ChatView(this, router);
   }
 }

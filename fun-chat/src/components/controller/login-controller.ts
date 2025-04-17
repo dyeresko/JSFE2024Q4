@@ -1,6 +1,9 @@
+import { User } from '../models/user';
+import { UserLoginResponse } from '../models/user-login-response';
 import { Router } from '../router/router';
 import { createElement } from '../utils/utilities';
 import { LoginView } from '../view/login/login-view';
+import { WebsocketController } from './websocket-controller';
 
 export class LoginController {
   public view: LoginView;
@@ -9,23 +12,34 @@ export class LoginController {
   private passwordLengthText = 'The password length must be more than 5';
   private loginLengthText = 'The login length must be more than 4';
   private passwordCharacterText = 'The password must contain uppercase and lowercase letter';
+  private websocketController: WebsocketController;
+  private login: string = '';
+  private password: string = '';
+  private router: Router;
 
-  constructor() {
-    this.view = new LoginView(this, new Router(createElement({ element: 'div', classes: ['undefined'] })));
+  constructor(websocketController: WebsocketController, router: Router) {
+    this.websocketController = websocketController;
+    this.router = router;
+    this.view = new LoginView(this, router);
+    this.websocketController.addHandler((data) => this.handleMessage(data));
   }
 
   public handleSubmitClick() {
-    console.log('Clicked!');
+    const user = new User(this.login, this.password, this.websocketController);
+    user.login();
   }
 
   public handleLoginInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement) {
     const errorLabel = document.querySelector('.login-length');
+    const loginError = document.querySelector('.login-error');
+    loginError?.remove();
     if (this.validateLogin(input.value)) {
       input.classList.remove('input-error');
       if (errorLabel) {
         errorLabel.remove();
       }
       this.isLoginValid = true;
+      this.login = input.value;
     } else {
       if (errorLabel === null) {
         container.append(
@@ -41,11 +55,14 @@ export class LoginController {
   public handlePasswordInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement) {
     const errorLabelLength = document.querySelector('.password-length');
     const errorLabelCharacters = document.querySelector('.password-characters');
+    const loginError = document.querySelector('.login-error');
+    loginError?.remove();
     if (this.validatePasswordLength(input.value) && this.validatePasswordCharacters(input.value)) {
       input.classList.remove('input-error');
       if (errorLabelLength) errorLabelLength.remove();
       if (errorLabelCharacters) errorLabelCharacters.remove();
       this.isPasswordValid = true;
+      this.password = input.value;
     } else {
       input.classList.add('input-error');
       if (this.validatePasswordLength(input.value)) {
@@ -71,6 +88,15 @@ export class LoginController {
       this.isPasswordValid = false;
     }
     this.updateSubmitButton(submitButton);
+  }
+
+  private handleMessage(data: UserLoginResponse) {
+    if (data.type === 'USER_LOGIN') {
+      sessionStorage.setItem('login', data.payload.user.login);
+      globalThis.location.hash = '/chat';
+    } else if (data.type === 'ERROR') {
+      this.view.addError(data.payload.error);
+    }
   }
 
   private validateLogin(loginText: string) {

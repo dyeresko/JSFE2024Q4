@@ -1,12 +1,14 @@
 import { LoginController } from '../../controller/login-controller';
 import { Router } from '../../router/router';
 import { createButton, createElement, createInput } from '../../utils/utilities';
+import { errors } from '../../models/errors';
 import './login.css';
 
 export class LoginView {
   public main: HTMLElement;
   public router: Router;
   private controller: LoginController;
+  private fieldset: HTMLFieldSetElement | undefined = undefined;
 
   constructor(controller: LoginController, router: Router) {
     this.controller = controller;
@@ -17,6 +19,38 @@ export class LoginView {
     document.body.append(this.main);
     const loginForm = this.generateForm();
     this.main.append(loginForm);
+  }
+
+  public addError(error: string) {
+    switch (error) {
+      case errors.CONNECTION_ALREADY_HAS_USER.errorText: {
+        createElement({
+          element: 'span',
+          classes: ['error', 'login-error'],
+          text: errors.CONNECTION_ALREADY_HAS_USER.errorToShow,
+          parent: this.fieldset,
+        });
+        break;
+      }
+      case errors.INCORRECT_PASSWORD.errorText: {
+        createElement({
+          element: 'span',
+          classes: ['error', 'login-error'],
+          text: errors.INCORRECT_PASSWORD.errorToShow,
+          parent: this.fieldset,
+        });
+        break;
+      }
+      case errors.USER_ALREADY_LOGGED_IN.errorText: {
+        createElement({
+          element: 'span',
+          classes: ['error', 'login-error'],
+          text: errors.USER_ALREADY_LOGGED_IN.errorToShow,
+          parent: this.fieldset,
+        });
+        break;
+      }
+    }
   }
 
   private generateLoginInput(parent: HTMLElement, submitButton: HTMLButtonElement) {
@@ -38,15 +72,18 @@ export class LoginView {
     submitButton.disabled = true;
     submitButton.textContent = 'Sign in';
     submitButton.addEventListener('click', () => this.controller.handleSubmitClick());
+    submitButton.addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
     return submitButton;
   }
 
   private generateForm(): HTMLFormElement {
     const form = document.createElement('form');
     form.classList.add('authentication-form');
-    const fieldset = document.createElement('fieldset');
+    this.fieldset = document.createElement('fieldset');
 
-    form.append(fieldset);
+    form.append(this.fieldset);
 
     const loginLabel = document.createElement('label');
     loginLabel.textContent = 'Login';
@@ -67,10 +104,9 @@ export class LoginView {
     passwordContainer.append(passwordLabel);
     passwordContainer.append(passwordInputContainer);
 
-    fieldset.append(createElement({ element: 'legend', classes: [], text: 'Authorization' }));
-    fieldset.append(loginContainer);
-    fieldset.append(passwordContainer);
-
+    this.fieldset.append(createElement({ element: 'legend', classes: [], text: 'Authorization' }));
+    this.fieldset.append(loginContainer);
+    this.fieldset.append(passwordContainer);
     return form;
   }
 }
