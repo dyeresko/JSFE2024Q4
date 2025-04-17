@@ -1,3 +1,5 @@
+import { User } from '../models/user';
+
 type Parameters_ = {
   id?: string;
   element?: string;
@@ -67,4 +69,18 @@ export function createElement(parameters: Parameters_): HTMLElement {
 
 export function drawButton(button: HTMLButtonElement, handler: () => void): void {
   button.addEventListener('click', () => handler());
+}
+
+export function isUserType(data: unknown): data is User {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    'id' in data &&
+    typeof data.id === 'string' &&
+    'name' in data &&
+    typeof data.name === 'string' &&
+    'password' in data &&
+    typeof data.password === 'string' &&
+    (!('isValid' in data) || typeof data.isValid === 'boolean')
+  );
 }

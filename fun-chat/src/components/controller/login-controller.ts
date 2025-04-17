@@ -16,6 +16,7 @@ export class LoginController {
   private login: string = '';
   private password: string = '';
   private router: Router;
+  private user: User | undefined = undefined;
 
   constructor(websocketController: WebsocketController, router: Router) {
     this.websocketController = websocketController;
@@ -24,12 +25,12 @@ export class LoginController {
     this.websocketController.addHandler((data) => this.handleMessage(data));
   }
 
-  public handleSubmitClick() {
-    const user = new User(this.login, this.password, this.websocketController);
-    user.login();
+  public handleSubmitClick(): void {
+    this.user = new User(this.login, this.password, this.websocketController);
+    this.user.login();
   }
 
-  public handleLoginInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement) {
+  public handleLoginInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement): void {
     const errorLabel = document.querySelector('.login-length');
     const loginError = document.querySelector('.login-error');
     loginError?.remove();
@@ -52,7 +53,7 @@ export class LoginController {
     this.updateSubmitButton(submitButton);
   }
 
-  public handlePasswordInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement) {
+  public handlePasswordInput(input: HTMLInputElement, container: HTMLElement, submitButton: HTMLButtonElement): void {
     const errorLabelLength = document.querySelector('.password-length');
     const errorLabelCharacters = document.querySelector('.password-characters');
     const loginError = document.querySelector('.login-error');
@@ -90,34 +91,34 @@ export class LoginController {
     this.updateSubmitButton(submitButton);
   }
 
-  private handleMessage(data: UserLoginResponse) {
+  private handleMessage(data: UserLoginResponse): void {
     if (data.type === 'USER_LOGIN') {
-      sessionStorage.setItem('login', data.payload.user.login);
+      sessionStorage.setItem('user', JSON.stringify(this.user));
       globalThis.location.hash = '/chat';
     } else if (data.type === 'ERROR') {
       this.view.addError(data.payload.error);
     }
   }
 
-  private validateLogin(loginText: string) {
+  private validateLogin(loginText: string): boolean {
     if (loginText.length < 5) {
       return false;
     }
     return true;
   }
 
-  private validatePasswordLength(passwordText: string) {
+  private validatePasswordLength(passwordText: string): boolean {
     if (passwordText.length < 6) {
       return false;
     }
     return true;
   }
 
-  private validatePasswordCharacters(passwordText: string) {
+  private validatePasswordCharacters(passwordText: string): boolean {
     return /[A-Z]/.test(passwordText) && /[a-z]/.test(passwordText);
   }
 
-  private updateSubmitButton(button: HTMLButtonElement) {
+  private updateSubmitButton(button: HTMLButtonElement): void {
     button.disabled = this.isLoginValid && this.isPasswordValid ? false : true;
   }
 }

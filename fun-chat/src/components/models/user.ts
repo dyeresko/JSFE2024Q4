@@ -1,9 +1,9 @@
 import { WebsocketController } from '../controller/websocket-controller';
 
 export class User {
-  private name: string;
-  private password: string;
-  private id: string;
+  public name: string;
+  public password: string;
+  public id: string;
   private websocketController: WebsocketController;
 
   constructor(name: string, password: string, websocketController: WebsocketController) {
@@ -18,6 +18,20 @@ export class User {
       JSON.stringify({
         id: this.id,
         type: 'USER_LOGIN',
+        payload: {
+          user: {
+            login: this.name,
+            password: this.password,
+          },
+        },
+      })
+    );
+  }
+  public logOut() {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'USER_LOGOUT',
         payload: {
           user: {
             login: this.name,

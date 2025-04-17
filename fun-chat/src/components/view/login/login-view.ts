@@ -17,6 +17,8 @@ export class LoginView {
   }
   public draw(): void {
     document.body.append(this.main);
+    this.main.classList.add('login-main');
+    this.main.classList.remove('chat-main');
     const loginForm = this.generateForm();
     this.main.append(loginForm);
   }

@@ -3,7 +3,7 @@ body {
   margin: 0;
 }
 
-.main {
+.login-main {
   display: flex;
   justify-content: center;
   align-items: center;

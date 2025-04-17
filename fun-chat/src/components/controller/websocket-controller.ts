@@ -15,7 +15,7 @@ export class WebsocketController {
           handler(parsed);
         }
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     });
   }

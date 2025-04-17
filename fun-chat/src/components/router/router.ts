@@ -30,6 +30,7 @@ export class Router {
   }
   public handleRouterEvents(): void {
     globalThis.addEventListener('hashchange', () => {
+      console.log('HASH CHANGE');
       this.start();
     });
     globalThis.addEventListener('load', () => {
@@ -38,7 +39,7 @@ export class Router {
       }
       this.start();
     });
-    globalThis.addEventListener('popstate', () => this.start());
+    //globalThis.addEventListener('popstate', () => this.start());
   }
 
   public start(): void {
@@ -53,13 +54,13 @@ export class Router {
       view.draw();
       return;
     }
-    if (sessionStorage.getItem('login')) {
+    if (sessionStorage.getItem('user')) {
       this.routes.find((route) => route.path === '/chat')?.view();
-      globalThis.location.hash = '/chat';
-      return;
+      console.log('REDIRECTING TO CHAT');
+    } else {
+      this.routes.find((route) => route.path === '/')?.view();
+      console.log('REDIRECTING TO MAIN');
     }
-    this.routes.find((route) => route.path === '/')?.view();
-    globalThis.location.hash = '/';
   }
 
   private initializePotentialMatches(): match[] {
