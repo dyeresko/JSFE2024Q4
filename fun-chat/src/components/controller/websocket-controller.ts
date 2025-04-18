@@ -1,8 +1,8 @@
-import { UserLoginResponse } from '../models/user-login-response';
+import { Request } from '../models/request';
 
 export class WebsocketController {
   private socket: WebSocket;
-  private handlers: ((message: UserLoginResponse) => void)[];
+  private handlers: ((message: Request) => void)[];
   private urlToConnect = 'ws://localhost:4000/';
 
   constructor() {
@@ -20,7 +20,7 @@ export class WebsocketController {
     });
   }
 
-  public addHandler(handler: (message: UserLoginResponse) => void) {
+  public addHandler(handler: (message: Request) => void) {
     this.handlers.push(handler);
   }
 

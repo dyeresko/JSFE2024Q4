@@ -1,13 +1,16 @@
 import { ChatController } from '../../controller/chat-controller';
 import { Router } from '../../router/router';
-import { createButton, createElement, drawButton } from '../../utils/utilities';
+import { createButton, createElement, createInput, drawButton } from '../../utils/utilities';
 import rsLogoPath from '../../assets/logo-rs.svg';
 import gitHubLogoPath from '../../assets/github-logo.svg';
 import './chat.css';
+import { IUserStatus } from '../../models/user';
 
 export class ChatView {
   public main: HTMLElement;
   public router: Router;
+  public userList: HTMLUListElement;
+  public userListAside: HTMLElement;
   private controller: ChatController;
   private gitHubLink = 'https://github.com/dyeresko';
   private authorName = 'Denis Yeresko';
@@ -19,13 +22,38 @@ export class ChatView {
     this.controller = controller;
     this.router = router;
     this.main = router.main;
+    this.userList = document.createElement('ul');
+    this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
   }
   public draw(): void {
     document.body.append(this.main);
     this.main.classList.add('chat-main');
     this.main.classList.remove('login-main');
     this.drawHeader();
+    this.drawMainContent();
     this.drawFooter();
+  }
+
+  public renderUsers(users: IUserStatus[]) {
+    for (const user of users) {
+      if (user.isLogined) {
+        const listItem = createElement({
+          element: 'li',
+          classes: ['online-list-item', 'list-item'],
+          text: user.login,
+        });
+        this.userList.append(listItem);
+        this.userListAside.append(this.userList);
+      } else {
+        const listItem = createElement({
+          element: 'li',
+          classes: ['offline-list-item', 'list-item'],
+          text: user.login,
+        });
+        this.userList.append(listItem);
+        this.userListAside.append(this.userList);
+      }
+    }
   }
 
   public drawHeader(): void {
@@ -82,5 +110,21 @@ export class ChatView {
     footerSection.append(authorName);
     footerSection.append(githubProfile);
     footerSection.append(yearOfCreation);
+  }
+
+  private drawMainContent() {
+    const mainContainer = createElement({ element: 'section', classes: ['main-section'] });
+    const userListAside = this.generateUserListAside();
+    mainContainer.append(userListAside);
+    this.main.append(mainContainer);
+  }
+
+  private generateUserListAside(): HTMLElement {
+    this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
+    this.main.append(this.userListAside);
+    const searchInput = createInput({ type: 'text', classes: ['search-input'], parent: this.userListAside });
+    searchInput.addEventListener('input', () => this.controller.handleSearchInput(searchInput.value));
+    this.userListAside.append(this.userList);
+    return this.userListAside;
   }
 }

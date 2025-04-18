@@ -1,5 +1,5 @@
 import { User } from '../models/user';
-import { UserLoginResponse } from '../models/user-login-response';
+import { Request } from '../models/request';
 import { Router } from '../router/router';
 import { createElement } from '../utils/utilities';
 import { LoginView } from '../view/login/login-view';
@@ -91,7 +91,7 @@ export class LoginController {
     this.updateSubmitButton(submitButton);
   }
 
-  private handleMessage(data: UserLoginResponse): void {
+  private handleMessage(data: Request): void {
     if (data.type === 'USER_LOGIN') {
       sessionStorage.setItem('user', JSON.stringify(this.user));
       globalThis.location.hash = '/chat';

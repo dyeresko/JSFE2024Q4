@@ -1,5 +1,10 @@
 import { WebsocketController } from '../controller/websocket-controller';
 
+export interface IUserStatus {
+  login: string;
+  isLogined: boolean;
+}
+
 export class User {
   public name: string;
   public password: string;
@@ -38,6 +43,24 @@ export class User {
             password: this.password,
           },
         },
+      })
+    );
+  }
+  public getActiveUsers() {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'USER_ACTIVE',
+        payload: null,
+      })
+    );
+  }
+  public getInactiveUsers() {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'USER_INACTIVE',
+        payload: null,
       })
     );
   }

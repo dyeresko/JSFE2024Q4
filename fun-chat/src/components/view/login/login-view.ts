@@ -73,10 +73,6 @@ export class LoginView {
     const submitButton = createButton({ type: 'submit', classes: ['button', 'sign-in-button'], parent: parent });
     submitButton.disabled = true;
     submitButton.textContent = 'Sign in';
-    submitButton.addEventListener('click', () => this.controller.handleSubmitClick());
-    submitButton.addEventListener('submit', (event) => {
-      event.preventDefault();
-    });
     return submitButton;
   }
 
@@ -86,6 +82,11 @@ export class LoginView {
     this.fieldset = document.createElement('fieldset');
 
     form.append(this.fieldset);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.controller.handleSubmitClick();
+    });
 
     const loginLabel = document.createElement('label');
     loginLabel.textContent = 'Login';

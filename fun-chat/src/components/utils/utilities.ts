@@ -38,6 +38,9 @@ export function createButton(parameters: Parameters_): HTMLButtonElement {
   if (parameters.name) {
     element.name = parameters.name;
   }
+  if (parameters.type === 'submit' || parameters.type === 'reset' || parameters.type === 'button') {
+    element.type = parameters.type;
+  }
   return element;
 }
 

@@ -32,4 +32,9 @@ export default defineConfig([
       ],
     },
   },
+  {
+    rules: {
+      'unicorn/no-null': 'off',
+    },
+  },
 ]);

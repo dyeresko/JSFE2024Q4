@@ -2,7 +2,8 @@ h2 {
   display: inline-block;
 }
 
-.header, .footer {
+.header,
+.footer {
   display: flex;
   align-items: center;
   justify-content: space-evenly;
@@ -22,4 +23,19 @@ h2 {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+.main-section {
+  height: 70svh;
+  display: flex;
+  border: 1px solid black;
+  border-radius: 10px;
+  margin: 1%;
+}
+.offline-list-item::marker {
+  color: red;
+}
+
+.online-list-item::marker {
+  color: green;
 }
