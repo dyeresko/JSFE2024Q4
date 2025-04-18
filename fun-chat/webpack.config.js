@@ -32,6 +32,10 @@ module.exports = {
         test: /\.ts$/i,
         use: 'ts-loader',
       },
+      {
+        test: /\.(jpg|png|svg|jpeg|gif)$/,
+        type: 'asset/resource',
+      },
     ],
   },
   resolve: {

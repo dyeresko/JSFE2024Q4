@@ -30,7 +30,6 @@ export class Router {
   }
   public handleRouterEvents(): void {
     globalThis.addEventListener('hashchange', () => {
-      console.log('HASH CHANGE');
       this.start();
     });
     globalThis.addEventListener('load', () => {
@@ -56,10 +55,8 @@ export class Router {
     }
     if (sessionStorage.getItem('user')) {
       this.routes.find((route) => route.path === '/chat')?.view();
-      console.log('REDIRECTING TO CHAT');
     } else {
       this.routes.find((route) => route.path === '/')?.view();
-      console.log('REDIRECTING TO MAIN');
     }
   }
 

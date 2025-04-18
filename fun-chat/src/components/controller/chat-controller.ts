@@ -6,16 +6,15 @@ import { WebsocketController } from './websocket-controller';
 
 export class ChatController {
   public view: ChatView;
+  public user: User | undefined = undefined;
   private websocketController: WebsocketController;
   private router: Router;
-  private user: User | undefined = undefined;
 
   constructor(websocketController: WebsocketController, router: Router) {
     this.router = router;
     this.websocketController = websocketController;
     this.view = new ChatView(this, router);
     const userJson = sessionStorage.getItem('user');
-    console.log(userJson);
     if (userJson !== 'undefined' && userJson) {
       const userData = JSON.parse(userJson);
       if (userData && isUserType(userData)) {

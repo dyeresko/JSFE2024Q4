@@ -2,8 +2,24 @@ h2 {
   display: inline-block;
 }
 
-.header {
+.header, .footer {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 50px;
+  border: 1px solid black;
+  border-radius: 10px;
+  margin: 1%;
 }
 
+.log-out-button {
+  height: 30px;
+}
+.rs-logo {
+  height: 32px;
+}
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

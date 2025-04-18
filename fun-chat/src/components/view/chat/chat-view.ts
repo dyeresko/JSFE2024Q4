@@ -1,12 +1,19 @@
 import { ChatController } from '../../controller/chat-controller';
 import { Router } from '../../router/router';
 import { createButton, createElement, drawButton } from '../../utils/utilities';
+import rsLogoPath from '../../assets/logo-rs.svg';
+import gitHubLogoPath from '../../assets/github-logo.svg';
 import './chat.css';
 
 export class ChatView {
   public main: HTMLElement;
   public router: Router;
   private controller: ChatController;
+  private gitHubLink = 'https://github.com/dyeresko';
+  private authorName = 'Denis Yeresko';
+  private schoolName = 'RSSchool';
+  private githubName = 'dyeresko';
+  private creationYear = '2025';
 
   constructor(controller: ChatController, router: Router) {
     this.controller = controller;
@@ -18,6 +25,7 @@ export class ChatView {
     this.main.classList.add('chat-main');
     this.main.classList.remove('login-main');
     this.drawHeader();
+    this.drawFooter();
   }
 
   public drawHeader(): void {
@@ -26,7 +34,7 @@ export class ChatView {
     const userHeader = createElement({
       element: 'h2',
       classes: ['user-header'],
-      text: `Welcome ${sessionStorage.getItem('login')}!`,
+      text: `Welcome ${this.controller.user?.name}!`,
     });
     const appName = createElement({
       element: 'h2',
@@ -39,5 +47,40 @@ export class ChatView {
     drawButton(createButton({ classes: ['log-out-button'], parent: headerSection, text: 'Log out' }), () =>
       this.controller.handleLogOutClick()
     );
+  }
+  public drawFooter(): void {
+    const footerSection = createElement({ element: 'section', classes: ['footer'] });
+    this.main.append(footerSection);
+    const rsLogo = document.createElement('img');
+    rsLogo.classList.add('rs-logo');
+    rsLogo.src = rsLogoPath;
+    const githubLogo = document.createElement('img');
+    githubLogo.classList.add('rs-logo');
+    githubLogo.src = gitHubLogoPath;
+    const logoContainer = createElement({ element: 'div', classes: ['logo-container'] });
+    logoContainer.append(rsLogo);
+    createElement({
+      element: 'h2',
+      classes: ['rs-school-header'],
+      text: this.schoolName,
+      parent: logoContainer,
+    });
+    const authorName = createElement({
+      element: 'h2',
+      classes: ['author-name'],
+      text: this.authorName,
+    });
+    const githubProfile = document.createElement('a');
+    githubProfile.append(githubLogo);
+    githubProfile.href = this.gitHubLink;
+    const yearOfCreation = createElement({
+      element: 'h2',
+      classes: ['year-of-creation'],
+      text: this.creationYear,
+    });
+    footerSection.append(logoContainer);
+    footerSection.append(authorName);
+    footerSection.append(githubProfile);
+    footerSection.append(yearOfCreation);
   }
 }
