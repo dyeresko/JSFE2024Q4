@@ -18,16 +18,9 @@ export class ChatController {
     this.websocketController = websocketController;
     websocketController.addHandler((data) => this.handleMessage(data));
     this.view = new ChatView(this, this.router);
-    const userJson = sessionStorage.getItem('user');
-    if (userJson !== 'undefined' && userJson) {
-      const userData = JSON.parse(userJson);
-      if (userData && isUserType(userData)) {
-        this.user = new User(userData.name, userData.password, this.websocketController);
-        this.user.getActiveUsers();
-        this.user.getInactiveUsers();
-      }
-    }
+    this.getUsers();
   }
+
   public handleLogOutClick() {
     this.user?.logOut();
     sessionStorage.removeItem('user');
@@ -53,6 +46,22 @@ export class ChatController {
     this.view.userList = document.createElement('ul');
     this.view.renderUsers(this.onlineUsers);
     this.view.renderUsers(this.offlineUsers);
+  }
+
+  private getUsers() {
+    if (this.websocketController.socket.readyState === WebSocket.OPEN) {
+      const userJson = sessionStorage.getItem('user');
+      if (userJson !== 'undefined' && userJson) {
+        const userData = JSON.parse(userJson);
+        if (userData && isUserType(userData)) {
+          this.user = new User(userData.name, userData.password, this.websocketController);
+          this.user.getActiveUsers();
+          this.user.getInactiveUsers();
+        }
+      }
+    } else {
+      setTimeout(() => this.getUsers(), 1000); // Retry after 1 second
+    }
   }
 
   private handleMessage(data: Request): void {

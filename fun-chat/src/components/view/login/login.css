@@ -17,7 +17,7 @@ body {
   outline: none;
 }
 
-span {
+.login-error, .login-length, .password-length, .password-characters {
   font-size: small;
   color: red;
 }

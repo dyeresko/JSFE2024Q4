@@ -21,7 +21,7 @@ export class LoginController {
   constructor(websocketController: WebsocketController, router: Router) {
     this.websocketController = websocketController;
     this.router = router;
-    this.view = new LoginView(this, router);
+    this.view = new LoginView(this, this.router);
     this.websocketController.addHandler((data) => this.handleMessage(data));
   }
 
@@ -92,6 +92,7 @@ export class LoginController {
   }
 
   private handleMessage(data: Request): void {
+    console.log('MESSAGE');
     if (data.type === 'USER_LOGIN') {
       sessionStorage.setItem('user', JSON.stringify(this.user));
       globalThis.location.hash = '/chat';
