@@ -28,14 +28,62 @@ h2 {
 .main-section {
   height: 70svh;
   display: flex;
-  border: 1px solid black;
-  border-radius: 10px;
   margin: 1%;
+  gap: 10px;
 }
 .offline-list-item::marker {
   color: red;
 }
 
 .online-list-item::marker {
+  color: green;
+}
+
+.user-list-aside {
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: .5%;
+}
+
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  border: 1px solid black;
+  border-radius: 10px;
+  padding: .5%;
+}
+
+ul {
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  height: 90%;
+}
+.list-item {
+  height: 1.5rem;
+  cursor: pointer;
+}
+.list-item:hover {
+  background-color:blanchedalmond;
+}
+
+.chat-header {
+  align-items: center;
+  border-bottom: 1px solid black;
+  display: flex;
+  height: 10%;
+  justify-content: space-around;
+  max-height: 35px;
+  padding: 0, .5%, .5%;
+}
+
+.offline-chat-mate {
+  color: red;
+}
+
+.online-chat-mate {
   color: green;
 }

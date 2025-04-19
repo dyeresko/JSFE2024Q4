@@ -11,11 +11,15 @@ export class ChatView {
   public router: Router;
   public userList: HTMLUListElement;
   public userListAside: HTMLElement;
+  private chatHeader: HTMLElement;
+  private userHeader: HTMLElement;
+  private chatWindow: HTMLElement;
+  private chatMateName: HTMLElement;
+  private chatMateStatus: HTMLElement;
   private controller: ChatController;
   private gitHubLink = 'https://github.com/dyeresko';
   private authorName = 'Denis Yeresko';
   private schoolName = 'RSSchool';
-  private githubName = 'dyeresko';
   private creationYear = '2025';
 
   constructor(controller: ChatController, router: Router) {
@@ -23,7 +27,16 @@ export class ChatView {
     this.router = router;
     this.main = router.main;
     this.userList = document.createElement('ul');
+    this.userHeader = createElement({
+      element: 'h2',
+      classes: ['user-header'],
+      text: `Welcome ${this.controller.user?.name}!`,
+    });
+    this.chatHeader = createElement({ element: 'header', classes: ['chat-header'] });
+    this.chatMateName = createElement({ element: 'span', classes: ['chat-mate-name'] });
+    this.chatMateStatus = createElement({ element: 'span', classes: ['chat-mate-status'] });
     this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
+    this.chatWindow = createElement({ element: 'section', classes: ['chat-window'] });
   }
   public draw(): void {
     document.body.append(this.main);
@@ -42,6 +55,7 @@ export class ChatView {
           classes: ['online-list-item', 'list-item'],
           text: user.login,
         });
+        listItem.addEventListener('click', () => this.controller.handleListItemClick(listItem));
         this.userList.append(listItem);
         this.userListAside.append(this.userList);
       } else {
@@ -50,27 +64,27 @@ export class ChatView {
           classes: ['offline-list-item', 'list-item'],
           text: user.login,
         });
+        listItem.addEventListener('click', () => this.controller.handleListItemClick(listItem));
         this.userList.append(listItem);
         this.userListAside.append(this.userList);
       }
     }
   }
 
+  public updateUserHeaderText() {
+    this.userHeader.textContent = `Welcome ${this.controller.user?.name}!`;
+  }
+
   public drawHeader(): void {
     const headerSection = createElement({ element: 'section', classes: ['header'] });
     this.main.append(headerSection);
-    const userHeader = createElement({
-      element: 'h2',
-      classes: ['user-header'],
-      text: `Welcome ${this.controller.user?.name}!`,
-    });
     const appName = createElement({
       element: 'h2',
       classes: ['chat-name'],
       text: 'Fun Chat',
     });
 
-    headerSection.append(userHeader);
+    headerSection.append(this.userHeader);
     headerSection.append(appName);
     drawButton(createButton({ classes: ['log-out-button'], parent: headerSection, text: 'Log out' }), () =>
       this.controller.handleLogOutClick()
@@ -116,12 +130,32 @@ export class ChatView {
     const mainContainer = createElement({ element: 'section', classes: ['main-section'] });
     const userListAside = this.generateUserListAside();
     mainContainer.append(userListAside);
+    this.generateChatWindow();
+    mainContainer.append(this.chatWindow);
     this.main.append(mainContainer);
+  }
+
+  public updateChatMate() {
+    this.chatMateName.textContent = this.controller.currentChatMate;
+    this.chatMateStatus.textContent = this.controller.currentChatMateStatus;
+    if (this.controller.currentChatMateStatus === 'online') {
+      this.chatMateStatus.classList.add('online-chat-mate');
+      this.chatMateStatus.classList.remove('offline-chat-mate');
+    } else {
+      this.chatMateStatus.classList.add('offline-chat-mate');
+      this.chatMateStatus.classList.remove('online-chat-mate');
+    }
+  }
+
+  private generateChatWindow(): HTMLElement {
+    this.chatWindow.append(this.chatHeader);
+    this.chatHeader.append(this.chatMateName);
+    this.chatHeader.append(this.chatMateStatus);
+    return this.chatWindow;
   }
 
   private generateUserListAside(): HTMLElement {
     this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
-    this.main.append(this.userListAside);
     const searchInput = createInput({ type: 'text', classes: ['search-input'], parent: this.userListAside });
     searchInput.addEventListener('input', () => this.controller.handleSearchInput(searchInput.value));
     this.userListAside.append(this.userList);

@@ -8,6 +8,8 @@ import { Request } from '../models/request';
 export class ChatController {
   public view: ChatView;
   public user: User | undefined = undefined;
+  public currentChatMate: string = '';
+  public currentChatMateStatus: string = '';
   private onlineUsers: IUserStatus[] = [];
   private offlineUsers: IUserStatus[] = [];
   private websocketController: WebsocketController;
@@ -34,6 +36,12 @@ export class ChatController {
     this.view.renderUsers(users.filter((user) => user.login.toLowerCase().includes(value.toLocaleLowerCase())));
   }
 
+  public handleListItemClick(listItem: HTMLElement) {
+    this.currentChatMate = listItem.textContent ?? '';
+    this.currentChatMateStatus = listItem.classList.contains('online-list-item') ? 'online' : 'offline';
+    this.view.updateChatMate();
+  }
+
   private addUser(user: IUserStatus) {
     if (user.isLogined) {
       this.offlineUsers = this.offlineUsers.filter((offlineUser) => offlineUser.login !== user.login);
@@ -57,10 +65,11 @@ export class ChatController {
           this.user = new User(userData.name, userData.password, this.websocketController);
           this.user.getActiveUsers();
           this.user.getInactiveUsers();
+          this.view.updateUserHeaderText();
         }
       }
     } else {
-      setTimeout(() => this.getUsers(), 1000); // Retry after 1 second
+      setTimeout(() => this.getUsers(), 1000);
     }
   }
 
@@ -68,10 +77,18 @@ export class ChatController {
     switch (data.type) {
       case 'USER_EXTERNAL_LOGIN': {
         this.addUser(data.payload.user);
+        if (data.payload.user.login === this.currentChatMate) {
+          this.currentChatMateStatus = 'online';
+        }
+        this.view.updateChatMate();
         break;
       }
       case 'USER_EXTERNAL_LOGOUT': {
         this.addUser(data.payload.user);
+        if (data.payload.user.login === this.currentChatMate) {
+          this.currentChatMateStatus = 'offline';
+        }
+        this.view.updateChatMate();
         break;
       }
       case 'USER_ACTIVE': {
