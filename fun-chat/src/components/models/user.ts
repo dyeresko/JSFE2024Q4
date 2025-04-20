@@ -64,4 +64,31 @@ export class User {
       })
     );
   }
+  public sendMessage(to: string, text: string) {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'MSG_SEND',
+        payload: {
+          message: {
+            to: to,
+            text: text,
+          },
+        },
+      })
+    );
+  }
+  public getMessagesFromUser(username: string) {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'MSG_FROM_USER',
+        payload: {
+          user: {
+            login: username,
+          },
+        },
+      })
+    );
+  }
 }

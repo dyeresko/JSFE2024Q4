@@ -10,6 +10,7 @@ export class ChatController {
   public user: User | undefined = undefined;
   public currentChatMate: string = '';
   public currentChatMateStatus: string = '';
+  public message: string = '';
   private onlineUsers: IUserStatus[] = [];
   private offlineUsers: IUserStatus[] = [];
   private websocketController: WebsocketController;
@@ -29,6 +30,11 @@ export class ChatController {
     globalThis.location.hash = '/';
   }
 
+  public handleChatSubmitClick() {
+    this.user?.sendMessage(this.currentChatMate, this.message);
+    this.view.updateChatInput('');
+  }
+
   public handleSearchInput(value: string) {
     const users = [...this.onlineUsers, ...this.offlineUsers];
     this.view.userList.remove();
@@ -40,15 +46,26 @@ export class ChatController {
     this.currentChatMate = listItem.textContent ?? '';
     this.currentChatMateStatus = listItem.classList.contains('online-list-item') ? 'online' : 'offline';
     this.view.updateChatMate();
+    this.user?.getMessagesFromUser(this.currentChatMate);
+    this.view.enableFormInput();
+  }
+
+  public handleChatInput(chatInput: HTMLTextAreaElement) {
+    this.message = chatInput.value;
+    if (chatInput.value.length === 0) {
+      this.view.updateSubmitButton(true);
+    } else {
+      this.view.updateSubmitButton(false);
+    }
   }
 
   private addUser(user: IUserStatus) {
     if (user.isLogined) {
-      this.offlineUsers = this.offlineUsers.filter((offlineUser) => offlineUser.login !== user.login);
       this.onlineUsers.push(user);
+      this.offlineUsers = this.offlineUsers.filter((offlineUser) => offlineUser.login !== user.login);
     } else {
-      this.onlineUsers = this.onlineUsers.filter((offlineUser) => offlineUser.login !== user.login);
       this.offlineUsers.push(user);
+      this.onlineUsers = this.onlineUsers.filter((onlineUser) => onlineUser.login !== user.login);
     }
     this.view.userList.remove();
     this.view.userList = document.createElement('ul');
@@ -73,53 +90,101 @@ export class ChatController {
     }
   }
 
-  private handleMessage(data: Request): void {
-    switch (data.type) {
-      case 'USER_EXTERNAL_LOGIN': {
-        this.addUser(data.payload.user);
-        if (data.payload.user.login === this.currentChatMate) {
-          this.currentChatMateStatus = 'online';
-        }
-        this.view.updateChatMate();
-        break;
+  private handleExternalLoginMessage(data: Request): void {
+    if (
+      data.type === 'USER_EXTERNAL_LOGIN' &&
+      !this.onlineUsers.some((user) => user.login === data.payload.user.login)
+    ) {
+      this.addUser(data.payload.user);
+      if (data.payload.user.login === this.currentChatMate) {
+        this.currentChatMateStatus = 'online';
       }
-      case 'USER_EXTERNAL_LOGOUT': {
-        this.addUser(data.payload.user);
-        if (data.payload.user.login === this.currentChatMate) {
-          this.currentChatMateStatus = 'offline';
-        }
-        this.view.updateChatMate();
-        break;
-      }
-      case 'USER_ACTIVE': {
-        if (data.payload?.users) {
-          this.onlineUsers = data.payload?.users.filter((onlineUser) => {
-            if (this.user?.name) {
-              return onlineUser.login !== this.user.name;
-            }
-          });
-        }
-        this.view.userList.remove();
-        this.view.userList = document.createElement('ul');
-        this.view.renderUsers(this.onlineUsers);
-        this.view.renderUsers(this.offlineUsers);
-        break;
-      }
-      case 'USER_INACTIVE': {
-        if (data.payload?.users) {
-          this.offlineUsers = data.payload?.users.filter((offlineUser) => {
-            if (this.user?.name) {
-              return offlineUser.login !== this.user.name;
-            }
-          });
-        }
-        this.view.userList.remove();
-        this.view.userList = document.createElement('ul');
-        this.view.renderUsers(this.onlineUsers);
-        this.view.renderUsers(this.offlineUsers);
-        break;
-      }
-      // No default
+      this.view.updateChatMate();
     }
+  }
+  private handleExternalLogoutMessage(data: Request): void {
+    if (data.type === 'USER_EXTERNAL_LOGOUT') {
+      this.addUser(data.payload.user);
+      if (data.payload.user.login === this.currentChatMate) {
+        this.currentChatMateStatus = 'offline';
+      }
+      this.view.updateChatMate();
+    }
+  }
+
+  private handleUserActiveMessage(data: Request) {
+    if (data.type === 'USER_ACTIVE') {
+      if (data.payload?.users) {
+        this.onlineUsers = data.payload?.users.filter((onlineUser) => {
+          if (this.user?.name) {
+            return onlineUser.login !== this.user.name;
+          }
+        });
+      }
+      this.view.userList.remove();
+      this.view.userList = document.createElement('ul');
+      this.view.renderUsers(this.onlineUsers);
+      this.view.renderUsers(this.offlineUsers);
+    }
+  }
+
+  private handleUserInactiveMessage(data: Request) {
+    if (data.type === 'USER_INACTIVE') {
+      if (data.payload?.users) {
+        this.offlineUsers = data.payload?.users.filter((offlineUser) => {
+          if (this.user?.name) {
+            return offlineUser.login !== this.user.name;
+          }
+        });
+      }
+      this.view.userList.remove();
+      this.view.userList = document.createElement('ul');
+      this.view.renderUsers(this.onlineUsers);
+      this.view.renderUsers(this.offlineUsers);
+    }
+  }
+
+  private handleMessageSendMessage(data: Request): void {
+    if (data.type === 'MSG_SEND') {
+      this.view.removeMessagesHistoryWindowText();
+      if (data.id) {
+        this.view.drawMessage(data.payload.message, 'to');
+      } else {
+        if (data.payload.message.from === this.currentChatMate) {
+          this.view.drawMessage(data.payload.message, 'from');
+        }
+      }
+      this.scrollToBottom();
+    }
+  }
+
+  private handleMessagesFromUserMessage(data: Request): void {
+    if (data.type === 'MSG_FROM_USER') {
+      if (data.payload.messages.length === 0) {
+        this.view.updateMessagesHistoryWindowText('Send your first message...');
+      } else {
+        this.view.cleanMessagesHistoryWindow();
+        for (const message of data.payload.messages) {
+          if (message.from === this.user?.name) {
+            this.view.drawMessage(message, 'to');
+          } else if (message.from === this.currentChatMate) {
+            this.view.drawMessage(message, 'from');
+          }
+        }
+      }
+    }
+  }
+
+  private scrollToBottom(): void {
+    this.view.messagesHistoryWindow.scrollTop = this.view.messagesHistoryWindow.scrollHeight;
+  }
+
+  private handleMessage(data: Request): void {
+    this.handleExternalLoginMessage(data);
+    this.handleExternalLogoutMessage(data);
+    this.handleUserActiveMessage(data);
+    this.handleUserInactiveMessage(data);
+    this.handleMessageSendMessage(data);
+    this.handleMessagesFromUserMessage(data);
   }
 }

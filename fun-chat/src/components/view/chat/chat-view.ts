@@ -5,12 +5,14 @@ import rsLogoPath from '../../assets/logo-rs.svg';
 import gitHubLogoPath from '../../assets/github-logo.svg';
 import './chat.css';
 import { IUserStatus } from '../../models/user';
+import { IMessage } from '../../models/request';
 
 export class ChatView {
   public main: HTMLElement;
   public router: Router;
   public userList: HTMLUListElement;
   public userListAside: HTMLElement;
+  public messagesHistoryWindow: HTMLElement;
   private chatHeader: HTMLElement;
   private userHeader: HTMLElement;
   private chatWindow: HTMLElement;
@@ -21,6 +23,9 @@ export class ChatView {
   private authorName = 'Denis Yeresko';
   private schoolName = 'RSSchool';
   private creationYear = '2025';
+  private submitButton: HTMLButtonElement;
+  private chatInput: HTMLTextAreaElement;
+  private form: HTMLElement;
 
   constructor(controller: ChatController, router: Router) {
     this.controller = controller;
@@ -37,6 +42,36 @@ export class ChatView {
     this.chatMateStatus = createElement({ element: 'span', classes: ['chat-mate-status'] });
     this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
     this.chatWindow = createElement({ element: 'section', classes: ['chat-window'] });
+    this.form = createElement({ element: 'form', classes: ['chat-form'] });
+    this.submitButton = createButton({
+      type: 'submit',
+      classes: ['button', 'send-button'],
+      text: 'Send',
+    });
+    this.submitButton.disabled = true;
+    this.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      this.controller.handleChatSubmitClick();
+    });
+    this.chatInput = document.createElement('textarea');
+    this.chatInput.disabled = true;
+    this.chatInput.placeholder = 'Your message...';
+    this.chatInput.classList.add('chat-input');
+    this.chatInput.addEventListener('input', () => this.controller.handleChatInput(this.chatInput));
+    this.chatInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        if (this.controller.message.length > 0) {
+          this.controller.handleChatSubmitClick();
+        }
+      }
+    });
+    this.messagesHistoryWindow = createElement({
+      element: 'section',
+      classes: ['messages-history-window', 'center'],
+      text: 'Choose user you want to chat',
+    });
+    this.generateMessageForm();
   }
   public draw(): void {
     document.body.append(this.main);
@@ -73,6 +108,14 @@ export class ChatView {
 
   public updateUserHeaderText() {
     this.userHeader.textContent = `Welcome ${this.controller.user?.name}!`;
+  }
+
+  public updateChatInput(value: string) {
+    this.chatInput.value = value;
+  }
+
+  public updateSubmitButton(disabled: boolean): void {
+    this.submitButton.disabled = disabled;
   }
 
   public drawHeader(): void {
@@ -135,6 +178,32 @@ export class ChatView {
     this.main.append(mainContainer);
   }
 
+  public drawMessage(message: IMessage, messageStatus: 'to' | 'from') {
+    const messageContainer = createElement({ element: 'div', classes: ['message-container'] });
+    const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
+    const senderName = createElement({ element: 'span', classes: ['message-sender-name'], parent: messageInfo });
+    const time = new Date(message.datetime);
+    createElement({
+      element: 'span',
+      classes: ['message-send-date'],
+      parent: messageInfo,
+      text: `${time.toLocaleDateString()}, ${time.toLocaleTimeString()}`,
+    });
+    senderName.textContent = message.from;
+    if (messageStatus === 'to') {
+      messageContainer.classList.add('sender');
+    } else {
+      messageContainer.classList.add('receiver');
+    }
+    createElement({
+      element: 'div',
+      classes: ['message-to-show'],
+      text: message.text,
+      parent: messageContainer,
+    });
+    this.messagesHistoryWindow.prepend(messageContainer);
+  }
+
   public updateChatMate() {
     this.chatMateName.textContent = this.controller.currentChatMate;
     this.chatMateStatus.textContent = this.controller.currentChatMateStatus;
@@ -147,11 +216,39 @@ export class ChatView {
     }
   }
 
+  public enableFormInput() {
+    this.chatInput.disabled = false;
+  }
+
+  public cleanMessagesHistoryWindow() {
+    while (this.messagesHistoryWindow.firstChild) {
+      this.messagesHistoryWindow.firstChild.remove();
+    }
+  }
+
+  public updateMessagesHistoryWindowText(text: string) {
+    this.messagesHistoryWindow.classList.add('center');
+    this.messagesHistoryWindow.textContent = text;
+  }
+
+  public removeMessagesHistoryWindowText() {
+    if (this.messagesHistoryWindow.firstElementChild?.classList.contains('message-container')) return;
+    this.messagesHistoryWindow.textContent = '';
+    this.messagesHistoryWindow.classList.remove('center');
+  }
+
   private generateChatWindow(): HTMLElement {
     this.chatWindow.append(this.chatHeader);
     this.chatHeader.append(this.chatMateName);
     this.chatHeader.append(this.chatMateStatus);
+    this.chatWindow.append(this.messagesHistoryWindow);
+    this.chatWindow.append(this.form);
     return this.chatWindow;
+  }
+
+  private generateMessageForm() {
+    this.form.append(this.chatInput);
+    this.form.append(this.submitButton);
   }
 
   private generateUserListAside(): HTMLElement {

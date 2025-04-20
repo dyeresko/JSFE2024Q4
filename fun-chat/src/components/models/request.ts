@@ -62,6 +62,37 @@ interface IUserInactiveResponse {
   };
 }
 
+export interface IMessage {
+  id: string;
+  from: string;
+  to: string;
+  text: string;
+  datetime: number;
+  status: IStatus;
+}
+
+interface IStatus {
+  isDelivered: boolean;
+  isReaded: boolean;
+  isEdited: boolean;
+}
+
+interface IMessagesFromUser {
+  id: string;
+  type: 'MSG_FROM_USER';
+  payload: {
+    messages: IMessage[];
+  };
+}
+
+interface IMessageSend {
+  id: string;
+  type: 'MSG_SEND';
+  payload: {
+    message: IMessage;
+  };
+}
+
 export type Request =
   | IUserLoginError
   | IUserLoginSuccess
@@ -70,4 +101,6 @@ export type Request =
   | IUserActive
   | IUserActiveResponse
   | IUserInactive
-  | IUserInactiveResponse;
+  | IUserInactiveResponse
+  | IMessageSend
+  | IMessagesFromUser;
