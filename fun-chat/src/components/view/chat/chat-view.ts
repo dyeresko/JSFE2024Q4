@@ -179,7 +179,8 @@ export class ChatView {
   }
 
   public drawMessage(message: IMessage, messageStatus: 'to' | 'from') {
-    const messageContainer = createElement({ element: 'div', classes: ['message-container'] });
+    const messageSpace = createElement({ element: 'div', classes: ['message-space'] });
+    const messageContainer = createElement({ element: 'div', classes: ['message-container'], parent: messageSpace });
     const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
     const senderName = createElement({ element: 'span', classes: ['message-sender-name'], parent: messageInfo });
     const time = new Date(message.datetime);
@@ -191,9 +192,9 @@ export class ChatView {
     });
     senderName.textContent = message.from;
     if (messageStatus === 'to') {
-      messageContainer.classList.add('sender');
+      messageSpace.classList.add('sender');
     } else {
-      messageContainer.classList.add('receiver');
+      messageSpace.classList.add('receiver');
     }
     createElement({
       element: 'div',
@@ -201,7 +202,7 @@ export class ChatView {
       text: message.text,
       parent: messageContainer,
     });
-    this.messagesHistoryWindow.prepend(messageContainer);
+    this.messagesHistoryWindow.prepend(messageSpace);
   }
 
   public updateChatMate() {
@@ -224,6 +225,7 @@ export class ChatView {
     while (this.messagesHistoryWindow.firstChild) {
       this.messagesHistoryWindow.firstChild.remove();
     }
+    this.messagesHistoryWindow.classList.remove('center');
   }
 
   public updateMessagesHistoryWindowText(text: string) {
@@ -232,7 +234,7 @@ export class ChatView {
   }
 
   public removeMessagesHistoryWindowText() {
-    if (this.messagesHistoryWindow.firstElementChild?.classList.contains('message-container')) return;
+    if (this.messagesHistoryWindow.firstElementChild?.classList.contains('message-space')) return;
     this.messagesHistoryWindow.textContent = '';
     this.messagesHistoryWindow.classList.remove('center');
   }
