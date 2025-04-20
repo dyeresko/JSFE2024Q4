@@ -73,6 +73,7 @@ export class Router {
       {
         path: '/',
         view: (): void => {
+          globalThis.location.hash = '/';
           this.main.remove();
           this.main = createElement({ element: 'main', classes: ['main'] });
           const controller = new LoginController(this.websocketController, this);
@@ -84,6 +85,7 @@ export class Router {
       {
         path: '/chat',
         view: (): void => {
+          globalThis.location.hash = '/chat';
           this.main.remove();
           this.main = createElement({ element: 'main', classes: ['main'] });
           const controller = new ChatController(this.websocketController, this);
