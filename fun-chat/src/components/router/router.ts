@@ -6,6 +6,8 @@ import { ChatView } from '../view/chat/chat-view';
 import { LoginController } from '../controller/login-controller';
 import { LoginView } from '../view/login/login-view';
 import { WebsocketController } from '../controller/websocket-controller';
+import { InfoController } from '../controller/info-controller';
+import { InfoView } from '../view/info/info-view';
 
 type route = {
   path: string;
@@ -53,7 +55,9 @@ export class Router {
       view.draw();
       return;
     }
-    if (sessionStorage.getItem('user')) {
+    if (match.route.path === '/info') {
+      this.routes.find((route) => route.path === '/info')?.view();
+    } else if (sessionStorage.getItem('user')) {
       this.routes.find((route) => route.path === '/chat')?.view();
     } else {
       this.routes.find((route) => route.path === '/')?.view();
@@ -90,6 +94,18 @@ export class Router {
           this.main = createElement({ element: 'main', classes: ['main'] });
           const controller = new ChatController(this.websocketController, this);
           const view = new ChatView(controller, this);
+          controller.view = view;
+          view.draw();
+        },
+      },
+      {
+        path: '/info',
+        view: (): void => {
+          globalThis.location.hash = '/info';
+          this.main.remove();
+          this.main = createElement({ element: 'main', classes: ['main'] });
+          const controller = new InfoController(this);
+          const view = new InfoView(controller, this);
           controller.view = view;
           view.draw();
         },

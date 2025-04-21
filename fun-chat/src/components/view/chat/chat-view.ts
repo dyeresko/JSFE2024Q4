@@ -134,6 +134,8 @@ export class ChatView {
     drawButton(createButton({ classes: ['log-out-button'], parent: headerSection, text: 'Log out' }), () =>
       this.controller.handleLogOutClick()
     );
+    const infoButton = this.generateInfoButton(headerSection);
+    infoButton.addEventListener('click', () => (globalThis.location.hash = '/info'));
   }
   public drawFooter(): void {
     const footerSection = createElement({ element: 'section', classes: ['footer'] });
@@ -169,10 +171,6 @@ export class ChatView {
     footerSection.append(authorName);
     footerSection.append(githubProfile);
     footerSection.append(yearOfCreation);
-  }
-
-  public drawMessageToEdit() {
-    console.log('meesss');
   }
 
   private drawMainContent() {
@@ -292,5 +290,10 @@ export class ChatView {
     searchInput.addEventListener('input', () => this.controller.handleSearchInput(searchInput.value));
     this.userListAside.append(this.userList);
     return this.userListAside;
+  }
+  private generateInfoButton(parent: HTMLElement): HTMLButtonElement {
+    const submitButton = createButton({ type: 'button', classes: ['button', 'info-button'], parent: parent });
+    submitButton.textContent = 'Info';
+    return submitButton;
   }
 }

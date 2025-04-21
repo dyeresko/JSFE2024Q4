@@ -91,6 +91,10 @@ export class LoginController {
     this.updateSubmitButton(submitButton);
   }
 
+  public handleInfoClick() {
+    globalThis.location.hash = '/info';
+  }
+
   private handleMessage(data: Request): void {
     console.log('MESSAGE');
     if (data.type === 'USER_LOGIN') {

@@ -1,0 +1,17 @@
+.main-info-content {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  border-radius: 5px;
+  min-width: 300px;
+  flex-wrap: wrap;
+  width: 50%;
+  align-items: center;
+}
+
+.info-text {
+  width: 80%;
+  display: flex;
+  text-align: center;
+  padding-bottom: 5px;
+}

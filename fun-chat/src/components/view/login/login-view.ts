@@ -76,6 +76,12 @@ export class LoginView {
     return submitButton;
   }
 
+  private generateInfoButton(parent: HTMLElement): HTMLButtonElement {
+    const submitButton = createButton({ type: 'button', classes: ['button', 'info-button'], parent: parent });
+    submitButton.textContent = 'Info';
+    return submitButton;
+  }
+
   private generateForm(): HTMLFormElement {
     const form = document.createElement('form');
     form.classList.add('authentication-form');
@@ -94,6 +100,8 @@ export class LoginView {
     passwordLabel.textContent = 'Password';
 
     const submitButton = this.generateSubmitButton(form);
+    const infoButton = this.generateInfoButton(form);
+    infoButton.addEventListener('click', () => this.controller.handleInfoClick());
 
     const loginContainer = createElement({ classes: ['login-container'], element: 'div' });
     const loginInputContainer = createElement({ element: 'div', classes: ['login-input-container'] });
