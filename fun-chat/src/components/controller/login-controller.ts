@@ -9,8 +9,8 @@ export class LoginController {
   public view: LoginView;
   private isLoginValid = false;
   private isPasswordValid = false;
-  private passwordLengthText = 'The password length must be more than 5';
-  private loginLengthText = 'The login length must be more than 4';
+  private passwordLengthText = 'The password must contain at least 5 characters.';
+  private loginLengthText = 'The name must consist of 5 - 10 characters';
   private passwordCharacterText = 'The password must contain uppercase and lowercase letter';
   private websocketController: WebsocketController;
   private login: string = '';
@@ -43,7 +43,7 @@ export class LoginController {
       this.login = input.value;
     } else {
       if (errorLabel === null) {
-        container.append(
+        container.parentElement?.append(
           createElement({ element: 'span', classes: ['login-length', 'error'], text: this.loginLengthText })
         );
       }
@@ -70,7 +70,7 @@ export class LoginController {
         if (errorLabelLength) errorLabelLength.remove();
       } else {
         if (errorLabelLength === null)
-          container.append(
+          container.parentElement?.append(
             createElement({ element: 'span', classes: ['password-length', 'error'], text: this.passwordLengthText })
           );
       }
@@ -78,7 +78,7 @@ export class LoginController {
         if (errorLabelCharacters) errorLabelCharacters.remove();
       } else {
         if (errorLabelCharacters === null)
-          container.append(
+          container.parentElement?.append(
             createElement({
               element: 'span',
               classes: ['password-characters', 'error'],
@@ -102,7 +102,7 @@ export class LoginController {
   }
 
   private validateLogin(loginText: string): boolean {
-    if (loginText.length < 5) {
+    if (loginText.length < 5 || loginText.length > 10) {
       return false;
     }
     return true;

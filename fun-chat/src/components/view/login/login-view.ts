@@ -97,14 +97,14 @@ export class LoginView {
 
     const loginContainer = createElement({ classes: ['login-container'], element: 'div' });
     const loginInputContainer = createElement({ element: 'div', classes: ['login-input-container'] });
+    loginInputContainer.append(loginLabel);
     this.generateLoginInput(loginInputContainer, submitButton);
-    loginContainer.append(loginLabel);
     loginContainer.append(loginInputContainer);
 
     const passwordContainer = createElement({ classes: ['password-container'], element: 'div' });
     const passwordInputContainer = createElement({ element: 'div', classes: ['password-input-container'] });
+    passwordInputContainer.append(passwordLabel);
     this.generatePasswordInput(passwordInputContainer, submitButton);
-    passwordContainer.append(passwordLabel);
     passwordContainer.append(passwordInputContainer);
 
     this.fieldset.append(createElement({ element: 'legend', classes: [], text: 'Authorization' }));

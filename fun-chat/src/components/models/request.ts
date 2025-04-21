@@ -106,6 +106,17 @@ interface IDeleteMessage {
   };
 }
 
+interface IEditMessage {
+  id: null;
+  type: 'MSG_EDIT';
+  payload: {
+    message: {
+      id: string;
+      text: string;
+    };
+  };
+}
+
 export type Request =
   | IUserLoginError
   | IUserLoginSuccess
@@ -117,4 +128,5 @@ export type Request =
   | IUserInactiveResponse
   | IMessageSend
   | IMessagesFromUser
-  | IDeleteMessage;
+  | IDeleteMessage
+  | IEditMessage;

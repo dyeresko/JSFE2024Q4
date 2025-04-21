@@ -34,7 +34,7 @@ export class ChatView {
     this.main = router.main;
     this.userList = document.createElement('ul');
     this.userHeader = createElement({
-      element: 'h2',
+      element: 'h4',
       classes: ['user-header'],
       text: `Welcome ${this.controller.user?.name}!`,
     });
@@ -124,7 +124,7 @@ export class ChatView {
     const headerSection = createElement({ element: 'section', classes: ['header'] });
     this.main.append(headerSection);
     const appName = createElement({
-      element: 'h2',
+      element: 'h4',
       classes: ['chat-name'],
       text: 'Fun Chat',
     });
@@ -147,13 +147,13 @@ export class ChatView {
     const logoContainer = createElement({ element: 'div', classes: ['logo-container'] });
     logoContainer.append(rsLogo);
     createElement({
-      element: 'h2',
+      element: 'h4',
       classes: ['rs-school-header'],
       text: this.schoolName,
       parent: logoContainer,
     });
     const authorName = createElement({
-      element: 'h2',
+      element: 'h4',
       classes: ['author-name'],
       text: this.authorName,
     });
@@ -161,7 +161,7 @@ export class ChatView {
     githubProfile.append(githubLogo);
     githubProfile.href = this.gitHubLink;
     const yearOfCreation = createElement({
-      element: 'h2',
+      element: 'h4',
       classes: ['year-of-creation'],
       text: this.creationYear,
     });

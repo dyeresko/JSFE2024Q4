@@ -223,6 +223,23 @@ export class ChatController {
     }
   }
 
+  private handleEditMessage(data: Request) {
+    if (data.type === 'MSG_EDIT' && !data.id) {
+      const message = document.querySelector(`#${data.payload.message.id}`);
+      if (message !== null) {
+        const editedLabel = message.querySelector('.edited-label');
+        console.log(editedLabel);
+        if (editedLabel) {
+          editedLabel.textContent = 'edited';
+        }
+        const messageToShow = message.querySelector('.message-to-show');
+        if (messageToShow) {
+          messageToShow.textContent = data.payload.message.text;
+        }
+      }
+    }
+  }
+
   private scrollToBottom(): void {
     this.view.messagesHistoryWindow.scrollTop = this.view.messagesHistoryWindow.scrollHeight;
   }
@@ -235,5 +252,6 @@ export class ChatController {
     this.handleMessageSendMessage(data);
     this.handleMessagesFromUserMessage(data);
     this.handleDeleteMessage(data);
+    this.handleEditMessage(data);
   }
 }
