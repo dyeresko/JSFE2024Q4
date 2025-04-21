@@ -23,7 +23,7 @@ export class LoginView {
     this.main.append(loginForm);
   }
 
-  public addError(error: string) {
+  public addError(error: string): void {
     switch (error) {
       case errors.CONNECTION_ALREADY_HAS_USER.errorText: {
         createElement({
@@ -55,13 +55,13 @@ export class LoginView {
     }
   }
 
-  private generateLoginInput(parent: HTMLElement, submitButton: HTMLButtonElement) {
+  private generateLoginInput(parent: HTMLElement, submitButton: HTMLButtonElement): HTMLInputElement {
     const loginInput = createInput({ classes: ['login-input'], type: 'text', parent: parent });
     loginInput.addEventListener('input', () => this.controller.handleLoginInput(loginInput, parent, submitButton));
     return loginInput;
   }
 
-  private generatePasswordInput(parent: HTMLElement, submitButton: HTMLButtonElement) {
+  private generatePasswordInput(parent: HTMLElement, submitButton: HTMLButtonElement): HTMLInputElement {
     const passwordInput = createInput({ classes: ['password-input'], type: 'password', parent: parent });
     passwordInput.addEventListener('input', () =>
       this.controller.handlePasswordInput(passwordInput, parent, submitButton)

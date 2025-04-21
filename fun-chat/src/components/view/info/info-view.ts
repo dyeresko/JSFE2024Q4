@@ -23,7 +23,7 @@ export class InfoView {
     this.drawMainContent();
   }
 
-  private drawMainContent() {
+  private drawMainContent(): void {
     const content = createElement({ element: 'div', classes: ['main-info-content'] });
     createElement({ element: 'h3', classes: ['info-header'], text: 'Fun Chat', parent: content });
     for (const message of this.infoText) {

@@ -27,13 +27,13 @@ export class ChatController {
     this.getUsers();
   }
 
-  public handleLogOutClick() {
+  public handleLogOutClick(): void {
     this.user?.logOut();
     sessionStorage.removeItem('user');
     globalThis.location.hash = '/';
   }
 
-  public handleChatSubmitClick() {
+  public handleChatSubmitClick(): void {
     if (this.editMode) {
       this.handleCancelClick();
       if (this.messageElementToEdit.textContent !== this.message) {
@@ -51,14 +51,14 @@ export class ChatController {
     }
   }
 
-  public handleSearchInput(value: string) {
+  public handleSearchInput(value: string): void {
     const users = [...this.onlineUsers, ...this.offlineUsers];
     this.view.userList.remove();
     this.view.userList = document.createElement('ul');
     this.view.renderUsers(users.filter((user) => user.login.toLowerCase().includes(value.toLocaleLowerCase())));
   }
 
-  public handleListItemClick(listItem: HTMLElement) {
+  public handleListItemClick(listItem: HTMLElement): void {
     this.currentChatMate = listItem.textContent ?? '';
     this.currentChatMateStatus = listItem.classList.contains('online-list-item') ? 'online' : 'offline';
     this.view.updateChatMate();
@@ -66,7 +66,7 @@ export class ChatController {
     this.view.enableFormInput();
   }
 
-  public handleChatInput(chatInput: HTMLTextAreaElement) {
+  public handleChatInput(chatInput: HTMLTextAreaElement): void {
     this.message = chatInput.value;
     if (chatInput.value.length === 0) {
       this.view.updateSubmitButton(true);
@@ -75,13 +75,13 @@ export class ChatController {
     }
   }
 
-  public handleCancelClick() {
+  public handleCancelClick(): void {
     this.editMode = false;
     this.view.removeCancelButton();
     this.view.updateChatInput('');
   }
 
-  public handleEditClick(messageElement: HTMLElement, messageID: string) {
+  public handleEditClick(messageElement: HTMLElement, messageID: string): void {
     this.editMode = true;
     if (messageElement.textContent) {
       this.view.updateChatInput(messageElement.textContent);
@@ -92,13 +92,13 @@ export class ChatController {
     this.view.updateSubmitButton(false);
     this.view.drawCancelButton();
   }
-  public handleDeleteClick(messageElement: HTMLElement, messageID: string) {
+  public handleDeleteClick(messageElement: HTMLElement, messageID: string): void {
     this.messageIdToEdit = messageID;
     this.messageElementToEdit = messageElement;
     messageElement.remove();
     this.user?.deleteMessage(messageID);
   }
-  private addUser(user: IUserStatus) {
+  private addUser(user: IUserStatus): void {
     if (user.isLogined) {
       this.onlineUsers.push(user);
       this.offlineUsers = this.offlineUsers.filter((offlineUser) => offlineUser.login !== user.login);
@@ -112,7 +112,7 @@ export class ChatController {
     this.view.renderUsers(this.offlineUsers);
   }
 
-  private getUsers() {
+  private getUsers(): void {
     if (this.websocketController.socket.readyState === WebSocket.OPEN) {
       const userJson = sessionStorage.getItem('user');
       if (userJson !== 'undefined' && userJson) {
@@ -151,7 +151,7 @@ export class ChatController {
     }
   }
 
-  private handleDeleteMessage(data: Request) {
+  private handleDeleteMessage(data: Request): void {
     if (data.type === 'MSG_DELETE' && !data.id) {
       const message = document.querySelector(`#${data.payload.message.id}`);
       if (message) {
@@ -160,7 +160,7 @@ export class ChatController {
     }
   }
 
-  private handleUserActiveMessage(data: Request) {
+  private handleUserActiveMessage(data: Request): void {
     if (data.type === 'USER_ACTIVE') {
       if (data.payload?.users) {
         this.onlineUsers = data.payload?.users.filter((onlineUser) => {
@@ -176,7 +176,7 @@ export class ChatController {
     }
   }
 
-  private handleUserInactiveMessage(data: Request) {
+  private handleUserInactiveMessage(data: Request): void {
     if (data.type === 'USER_INACTIVE') {
       if (data.payload?.users) {
         this.offlineUsers = data.payload?.users.filter((offlineUser) => {
@@ -223,7 +223,7 @@ export class ChatController {
     }
   }
 
-  private handleEditMessage(data: Request) {
+  private handleEditMessage(data: Request): void {
     if (data.type === 'MSG_EDIT' && !data.id) {
       const message = document.querySelector(`#${data.payload.message.id}`);
       if (message !== null) {

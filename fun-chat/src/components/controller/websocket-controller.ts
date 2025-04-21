@@ -23,15 +23,15 @@ export class WebsocketController {
     this.handlers = [];
   }
 
-  public addHandler(handler: (message: Request) => void) {
+  public addHandler(handler: (message: Request) => void): void {
     this.handlers.push(handler);
   }
 
-  public send(message: string) {
+  public send(message: string): void {
     this.socket.send(message);
   }
 
-  private clearWebsocket() {
+  private clearWebsocket(): void {
     if (this.socket) {
       this.socket.removeEventListener('open', this.websocketHandlers.open);
       this.socket.removeEventListener('close', this.websocketHandlers.close);
@@ -40,7 +40,7 @@ export class WebsocketController {
     }
   }
 
-  private connect() {
+  private connect(): void {
     this.clearWebsocket();
     this.socket = new WebSocket(this.urlToConnect);
     this.socket.addEventListener('open', this.websocketHandlers.open);
@@ -49,7 +49,7 @@ export class WebsocketController {
     this.socket.addEventListener('message', this.websocketHandlers.message);
   }
 
-  private onMessage(event: MessageEvent) {
+  private onMessage(event: MessageEvent): void {
     try {
       const parsed = JSON.parse(event.data);
       for (const handler of this.handlers) {
@@ -60,7 +60,7 @@ export class WebsocketController {
     }
   }
 
-  private reLogin() {
+  private reLogin(): void {
     this.bannerView.hide();
     const userJson = sessionStorage.getItem('user');
     if (userJson !== 'undefined' && userJson) {
@@ -72,7 +72,7 @@ export class WebsocketController {
     }
   }
 
-  private reconnect() {
+  private reconnect(): void {
     this.bannerView.display();
     setTimeout(() => this.connect(), 1000);
   }

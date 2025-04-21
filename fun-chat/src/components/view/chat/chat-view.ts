@@ -84,7 +84,7 @@ export class ChatView {
     this.drawFooter();
   }
 
-  public renderUsers(users: IUserStatus[]) {
+  public renderUsers(users: IUserStatus[]): void {
     for (const user of users) {
       if (user.isLogined) {
         const listItem = createElement({
@@ -108,11 +108,11 @@ export class ChatView {
     }
   }
 
-  public updateUserHeaderText() {
+  public updateUserHeaderText(): void {
     this.userHeader.textContent = `Welcome ${this.controller.user?.name}!`;
   }
 
-  public updateChatInput(value: string) {
+  public updateChatInput(value: string): void {
     this.chatInput.value = value;
   }
 
@@ -173,7 +173,7 @@ export class ChatView {
     footerSection.append(yearOfCreation);
   }
 
-  private drawMainContent() {
+  private drawMainContent(): void {
     const mainContainer = createElement({ element: 'section', classes: ['main-section'] });
     const userListAside = this.generateUserListAside();
     mainContainer.append(userListAside);
@@ -182,7 +182,7 @@ export class ChatView {
     this.main.append(mainContainer);
   }
 
-  public drawMessage(message: IMessage, messageStatus: 'to' | 'from') {
+  public drawMessage(message: IMessage, messageStatus: 'to' | 'from'): void {
     const messageSpace = createElement({ element: 'div', classes: ['message-space'], id: message.id });
     const messageContainer = createElement({ element: 'div', classes: ['message-container'], parent: messageSpace });
     const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
@@ -227,7 +227,7 @@ export class ChatView {
     this.messagesHistoryWindow.prepend(messageSpace);
   }
 
-  public updateChatMate() {
+  public updateChatMate(): void {
     this.chatMateName.textContent = this.controller.currentChatMate;
     this.chatMateStatus.textContent = this.controller.currentChatMateStatus;
     if (this.controller.currentChatMateStatus === 'online') {
@@ -239,32 +239,32 @@ export class ChatView {
     }
   }
 
-  public drawCancelButton() {
+  public drawCancelButton(): void {
     this.cancelButton.addEventListener('click', () => this.controller.handleCancelClick());
     this.form.insertBefore(this.cancelButton, this.form.children[1]);
   }
 
-  public removeCancelButton() {
+  public removeCancelButton(): void {
     this.cancelButton.remove();
   }
 
-  public enableFormInput() {
+  public enableFormInput(): void {
     this.chatInput.disabled = false;
   }
 
-  public cleanMessagesHistoryWindow() {
+  public cleanMessagesHistoryWindow(): void {
     while (this.messagesHistoryWindow.firstChild) {
       this.messagesHistoryWindow.firstChild.remove();
     }
     this.messagesHistoryWindow.classList.remove('center');
   }
 
-  public updateMessagesHistoryWindowText(text: string) {
+  public updateMessagesHistoryWindowText(text: string): void {
     this.messagesHistoryWindow.classList.add('center');
     this.messagesHistoryWindow.textContent = text;
   }
 
-  public removeMessagesHistoryWindowText() {
+  public removeMessagesHistoryWindowText(): void {
     if (this.messagesHistoryWindow.firstElementChild?.classList.contains('message-space')) return;
     this.messagesHistoryWindow.textContent = '';
     this.messagesHistoryWindow.classList.remove('center');
@@ -279,7 +279,7 @@ export class ChatView {
     return this.chatWindow;
   }
 
-  private generateMessageForm() {
+  private generateMessageForm(): void {
     this.form.append(this.chatInput);
     this.form.append(this.submitButton);
   }

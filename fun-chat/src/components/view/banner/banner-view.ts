@@ -15,15 +15,15 @@ export class BannerView {
     createElement({ element: 'span', classes: ['banner-content-text'], text: this.bannerText, parent: content });
   }
 
-  public draw() {
+  public draw(): void {
     document.body.append(this.banner);
   }
 
-  public hide() {
+  public hide(): void {
     this.banner.classList.add('hidden');
   }
 
-  public display() {
+  public display(): void {
     this.banner.classList.remove('hidden');
   }
 }
