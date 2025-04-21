@@ -91,4 +91,19 @@ export class User {
       })
     );
   }
+
+  public updateMessage(id: string, text: string): void {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'MSG_EDIT',
+        payload: {
+          message: {
+            id: id,
+            text: text,
+          },
+        },
+      })
+    );
+  }
 }

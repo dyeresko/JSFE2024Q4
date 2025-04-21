@@ -26,6 +26,7 @@ export class ChatView {
   private submitButton: HTMLButtonElement;
   private chatInput: HTMLTextAreaElement;
   private form: HTMLElement;
+  private cancelButton: HTMLButtonElement;
 
   constructor(controller: ChatController, router: Router) {
     this.controller = controller;
@@ -43,6 +44,7 @@ export class ChatView {
     this.userListAside = createElement({ element: 'aside', classes: ['user-list-aside'] });
     this.chatWindow = createElement({ element: 'section', classes: ['chat-window'] });
     this.form = createElement({ element: 'form', classes: ['chat-form'] });
+    this.cancelButton = createButton({ classes: ['cancel-button'], text: 'x' });
     this.submitButton = createButton({
       type: 'submit',
       classes: ['button', 'send-button'],
@@ -169,6 +171,10 @@ export class ChatView {
     footerSection.append(yearOfCreation);
   }
 
+  public drawMessageToEdit() {
+    console.log('meesss');
+  }
+
   private drawMainContent() {
     const mainContainer = createElement({ element: 'section', classes: ['main-section'] });
     const userListAside = this.generateUserListAside();
@@ -184,6 +190,14 @@ export class ChatView {
     const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
     const senderName = createElement({ element: 'span', classes: ['message-sender-name'], parent: messageInfo });
     const time = new Date(message.datetime);
+    const changeMessageContainer = createElement({
+      element: 'div',
+      classes: ['change-message-container'],
+    });
+    const editedLabel = createElement({ element: 'label', classes: ['edited-label'], parent: changeMessageContainer });
+    if (message.status.isEdited) {
+      editedLabel.textContent = 'edited';
+    }
     createElement({
       element: 'span',
       classes: ['message-send-date'],
@@ -191,17 +205,25 @@ export class ChatView {
       text: `${time.toLocaleDateString()}, ${time.toLocaleTimeString()}`,
     });
     senderName.textContent = message.from;
-    if (messageStatus === 'to') {
-      messageSpace.classList.add('sender');
-    } else {
-      messageSpace.classList.add('receiver');
-    }
-    createElement({
+    const messageToShow = createElement({
       element: 'div',
       classes: ['message-to-show'],
       text: message.text,
       parent: messageContainer,
     });
+    if (messageStatus === 'to') {
+      messageSpace.classList.add('sender');
+      const changeMessageButtons = createElement({
+        element: 'div',
+        classes: ['change-message-buttons'],
+        parent: changeMessageContainer,
+      });
+      const editButton = createButton({ classes: ['edit-button'], text: 'Edit', parent: changeMessageButtons });
+      editButton.addEventListener('click', () => this.controller.handleEditClick(messageToShow, message.id));
+    } else {
+      messageSpace.classList.add('receiver');
+    }
+    messageContainer.append(changeMessageContainer);
     this.messagesHistoryWindow.prepend(messageSpace);
   }
 
@@ -215,6 +237,15 @@ export class ChatView {
       this.chatMateStatus.classList.add('offline-chat-mate');
       this.chatMateStatus.classList.remove('online-chat-mate');
     }
+  }
+
+  public drawCancelButton() {
+    this.cancelButton.addEventListener('click', () => this.controller.handleCancelClick());
+    this.form.insertBefore(this.cancelButton, this.form.children[1]);
+  }
+
+  public removeCancelButton() {
+    this.cancelButton.remove();
   }
 
   public enableFormInput() {

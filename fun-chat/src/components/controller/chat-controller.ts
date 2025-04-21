@@ -15,6 +15,9 @@ export class ChatController {
   private offlineUsers: IUserStatus[] = [];
   private websocketController: WebsocketController;
   private router: Router;
+  private editMode: boolean = false;
+  private messageIdToEdit = '';
+  private messageElementToEdit: HTMLElement = document.createElement('span');
 
   constructor(websocketController: WebsocketController, router: Router) {
     this.router = router;
@@ -31,8 +34,21 @@ export class ChatController {
   }
 
   public handleChatSubmitClick() {
-    this.user?.sendMessage(this.currentChatMate, this.message);
-    this.view.updateChatInput('');
+    if (this.editMode) {
+      this.handleCancelClick();
+      if (this.messageElementToEdit.textContent !== this.message) {
+        this.messageElementToEdit.textContent = this.message;
+        const editedLabel = document.querySelector('.edited-label');
+        if (editedLabel) {
+          editedLabel.textContent = 'edited';
+        }
+        this.user?.updateMessage(this.messageIdToEdit, this.message);
+      }
+      this.view.updateSubmitButton(true);
+    } else {
+      this.user?.sendMessage(this.currentChatMate, this.message);
+      this.view.updateChatInput('');
+    }
   }
 
   public handleSearchInput(value: string) {
@@ -57,6 +73,24 @@ export class ChatController {
     } else {
       this.view.updateSubmitButton(false);
     }
+  }
+
+  public handleCancelClick() {
+    this.editMode = false;
+    this.view.removeCancelButton();
+    this.view.updateChatInput('');
+  }
+
+  public handleEditClick(messageElement: HTMLElement, messageID: string) {
+    this.editMode = true;
+    if (messageElement.textContent) {
+      this.view.updateChatInput(messageElement.textContent);
+      this.message = messageElement.textContent;
+    }
+    this.messageIdToEdit = messageID;
+    this.messageElementToEdit = messageElement;
+    this.view.updateSubmitButton(false);
+    this.view.drawCancelButton();
   }
 
   private addUser(user: IUserStatus) {

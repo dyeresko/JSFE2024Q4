@@ -108,12 +108,13 @@ ul {
 .message-container {
   background-color: #c7b095;
   border-radius: 5px;
-  width: 30%;
+  width: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
 
 }
+
 .message-to-show {
   background-color: #fff0de;
   border-radius: 5px;
@@ -121,6 +122,22 @@ ul {
 }
 
 .message-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: small;
+}
+
+.cancel-button {
+  border-radius: 50%;
+  border: 1px solid black;
+}
+
+button {
+  cursor: pointer;
+}
+
+.change-message-container {
   display: flex;
   justify-content: space-between;
   width: 100%;
