@@ -93,6 +93,19 @@ interface IMessageSend {
   };
 }
 
+interface IDeleteMessage {
+  id: null;
+  type: 'MSG_DELETE';
+  payload: {
+    message: {
+      id: string;
+      status: {
+        isDeleted: boolean;
+      };
+    };
+  };
+}
+
 export type Request =
   | IUserLoginError
   | IUserLoginSuccess
@@ -103,4 +116,5 @@ export type Request =
   | IUserInactive
   | IUserInactiveResponse
   | IMessageSend
-  | IMessagesFromUser;
+  | IMessagesFromUser
+  | IDeleteMessage;

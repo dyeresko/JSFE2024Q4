@@ -92,6 +92,20 @@ export class User {
     );
   }
 
+  public deleteMessage(id: string) {
+    this.websocketController.send(
+      JSON.stringify({
+        id: this.id,
+        type: 'MSG_DELETE',
+        payload: {
+          message: {
+            id: id,
+          },
+        },
+      })
+    );
+  }
+
   public updateMessage(id: string, text: string): void {
     this.websocketController.send(
       JSON.stringify({

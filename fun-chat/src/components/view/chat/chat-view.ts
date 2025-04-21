@@ -185,7 +185,7 @@ export class ChatView {
   }
 
   public drawMessage(message: IMessage, messageStatus: 'to' | 'from') {
-    const messageSpace = createElement({ element: 'div', classes: ['message-space'] });
+    const messageSpace = createElement({ element: 'div', classes: ['message-space'], id: message.id });
     const messageContainer = createElement({ element: 'div', classes: ['message-container'], parent: messageSpace });
     const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
     const senderName = createElement({ element: 'span', classes: ['message-sender-name'], parent: messageInfo });
@@ -220,6 +220,8 @@ export class ChatView {
       });
       const editButton = createButton({ classes: ['edit-button'], text: 'Edit', parent: changeMessageButtons });
       editButton.addEventListener('click', () => this.controller.handleEditClick(messageToShow, message.id));
+      const deleteButton = createButton({ classes: ['delete-button'], text: 'Delete', parent: changeMessageButtons });
+      deleteButton.addEventListener('click', () => this.controller.handleDeleteClick(messageSpace, message.id));
     } else {
       messageSpace.classList.add('receiver');
     }

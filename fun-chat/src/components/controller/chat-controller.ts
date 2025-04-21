@@ -38,7 +38,7 @@ export class ChatController {
       this.handleCancelClick();
       if (this.messageElementToEdit.textContent !== this.message) {
         this.messageElementToEdit.textContent = this.message;
-        const editedLabel = document.querySelector('.edited-label');
+        const editedLabel = this.messageElementToEdit.parentElement?.querySelector('.edited-label');
         if (editedLabel) {
           editedLabel.textContent = 'edited';
         }
@@ -92,7 +92,12 @@ export class ChatController {
     this.view.updateSubmitButton(false);
     this.view.drawCancelButton();
   }
-
+  public handleDeleteClick(messageElement: HTMLElement, messageID: string) {
+    this.messageIdToEdit = messageID;
+    this.messageElementToEdit = messageElement;
+    messageElement.remove();
+    this.user?.deleteMessage(messageID);
+  }
   private addUser(user: IUserStatus) {
     if (user.isLogined) {
       this.onlineUsers.push(user);
@@ -143,6 +148,15 @@ export class ChatController {
         this.currentChatMateStatus = 'offline';
       }
       this.view.updateChatMate();
+    }
+  }
+
+  private handleDeleteMessage(data: Request) {
+    if (data.type === 'MSG_DELETE' && !data.id) {
+      const message = document.querySelector(`#${data.payload.message.id}`);
+      if (message) {
+        message.remove();
+      }
     }
   }
 
@@ -220,5 +234,6 @@ export class ChatController {
     this.handleUserInactiveMessage(data);
     this.handleMessageSendMessage(data);
     this.handleMessagesFromUserMessage(data);
+    this.handleDeleteMessage(data);
   }
 }
