@@ -28,6 +28,9 @@ export class ChatController {
   }
 
   public handleLogOutClick(): void {
+    if (this.user) {
+      this.websocketController.logoutAccounts.push(this.user);
+    }
     this.user?.logOut();
     sessionStorage.removeItem('user');
     globalThis.location.hash = '/';
@@ -48,6 +51,8 @@ export class ChatController {
     } else {
       this.user?.sendMessage(this.currentChatMate, this.message);
       this.view.updateChatInput('');
+      this.message = '';
+      this.view.updateSubmitButton(true);
     }
   }
 
@@ -153,7 +158,7 @@ export class ChatController {
 
   private handleDeleteMessage(data: Request): void {
     if (data.type === 'MSG_DELETE' && !data.id) {
-      const message = document.querySelector(`#${data.payload.message.id}`);
+      const message = document.querySelector(`[data-message-id="${data.payload.message.id}"]`);
       if (message) {
         message.remove();
       }
@@ -225,7 +230,7 @@ export class ChatController {
 
   private handleEditMessage(data: Request): void {
     if (data.type === 'MSG_EDIT' && !data.id) {
-      const message = document.querySelector(`#${data.payload.message.id}`);
+      const message = document.querySelector(`[data-message-id="${data.payload.message.id}"]`);
       if (message !== null) {
         const editedLabel = message.querySelector('.edited-label');
         console.log(editedLabel);

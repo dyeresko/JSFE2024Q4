@@ -183,7 +183,8 @@ export class ChatView {
   }
 
   public drawMessage(message: IMessage, messageStatus: 'to' | 'from'): void {
-    const messageSpace = createElement({ element: 'div', classes: ['message-space'], id: message.id });
+    const messageSpace = createElement({ element: 'div', classes: ['message-space'] });
+    messageSpace.dataset.messageId = message.id;
     const messageContainer = createElement({ element: 'div', classes: ['message-container'], parent: messageSpace });
     const messageInfo = createElement({ element: 'div', classes: ['message-info'], parent: messageContainer });
     const senderName = createElement({ element: 'span', classes: ['message-sender-name'], parent: messageInfo });

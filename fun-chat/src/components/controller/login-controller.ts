@@ -96,7 +96,6 @@ export class LoginController {
   }
 
   private handleMessage(data: Request): void {
-    console.log('MESSAGE');
     if (data.type === 'USER_LOGIN') {
       sessionStorage.setItem('user', JSON.stringify(this.user));
       globalThis.location.hash = '/chat';

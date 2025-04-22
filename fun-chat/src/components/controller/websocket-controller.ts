@@ -6,6 +6,7 @@ import { BannerView } from '../view/banner/banner-view';
 export class WebsocketController {
   public socket: WebSocket;
   public handlers: ((message: Request) => void)[];
+  public logoutAccounts: User[] = [];
   private urlToConnect = 'ws://localhost:4000/';
   private bannerView: BannerView;
   private websocketHandlers = {
@@ -63,6 +64,10 @@ export class WebsocketController {
   private reLogin(): void {
     this.bannerView.hide();
     const userJson = sessionStorage.getItem('user');
+    for (const user of this.logoutAccounts) {
+      user.login();
+      user.logOut();
+    }
     if (userJson !== 'undefined' && userJson) {
       const userData = JSON.parse(userJson);
       if (userData && isUserType(userData)) {
