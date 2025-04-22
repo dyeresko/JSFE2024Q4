@@ -28,9 +28,6 @@ export class ChatController {
   }
 
   public handleLogOutClick(): void {
-    if (this.user) {
-      this.websocketController.logoutAccounts.push(this.user);
-    }
     this.user?.logOut();
     sessionStorage.removeItem('user');
     globalThis.location.hash = '/';
